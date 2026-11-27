@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SDD workbench",
+    "description": "Browse mai-specs features, read their spec documents, and copy the next stage command.",
+    "detail": "docs/DETAIL.md"
+  }
+}

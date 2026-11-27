@@ -14,6 +14,20 @@ DeepSeek Harness is in _developer preview_ and iterating rapidly. **THERE WILL B
 
 Review the [safety notice](SAFETY.md) before running the project.
 
+## 作业：my-ai-infra SDD 工作台 / Homework: my-ai-infra SDD workbench
+
+本 Fork 的作业入口。插件在 `plugins/sdd-workbench/`，SDD 过程产物在 `mai-specs/999-sdd-workbench/`，分支 `feat/sdd-workbench`。
+
+插件用途：在 DSH Web 左侧栏浏览当前工作区的 `mai-specs/` Feature、查看规格文档、复制阶段启动命令。只读，不写仓库，不自动启动会话。
+
+```sh
+pnpm install && pnpm run build && pnpm dsh web
+```
+
+启动后打开 **Plugins → Add plugin**，选择 `plugins/sdd-workbench`，再点左侧栏「SDD 工作台」。详细说明见 [插件 README](plugins/sdd-workbench/README.md)。
+
+SDD 入口：[BRIEF](mai-specs/999-sdd-workbench/BRIEF.md) · [PRD](mai-specs/999-sdd-workbench/spec/PRD.md) · [技术设计](mai-specs/999-sdd-workbench/design/TECH_DESIGN.md) · [设计评审](mai-specs/999-sdd-workbench/review/design_review.md) · [测试计划](mai-specs/999-sdd-workbench/test/TEST_PLAN.md) · [验收结果](mai-specs/999-sdd-workbench/test/ACCEPTANCE.md)
+
 ## Run
 
 ### Run from `npm`

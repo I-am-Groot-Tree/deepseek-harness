@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SDD 工作台",
+    "description": "浏览当前工作区的 mai-specs Feature、查看规格文档并复制阶段启动命令。",
+    "detail": "docs/DETAIL.md"
+  }
+}
