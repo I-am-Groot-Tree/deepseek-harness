@@ -1,6 +1,6 @@
 # SDD 工作台 技术方案
 
-> Feature：999 | 有效需求来源：[PRD](../spec/PRD.md) | Profile：standard | 模板：项目 `mai-specs/_templates/TECH_DESIGN.tmpl.md` | 代码基线：`master@4b399c39a6` | 状态：待评审
+> Feature：999 | 有效需求来源：[PRD](../spec/PRD.md) | Profile：standard | 模板：项目 `mai-specs/_templates/TECH_DESIGN.tmpl.md` | 代码基线：DSH `0.2.3-alpha.2` | 状态：待评审
 
 ## 需求依据与验收
 
@@ -47,7 +47,7 @@ flowchart LR
 | Host 用 `webServer` 路由而非自定义 Remote 服务 | 只读 GET 数据，路由契约简单、可直接用同源 `fetch`；不涉及 typert 生成与 Remote 注册 | 需要自己做 JSON 序列化与鉴权检查；备选是 `@Remote` 服务，当前收益不足 | 已确认 | 2.3 |
 | 文档用固定键而非路径参数 | 从根上消除 `../` 路径注入；只允许六类登记文档 | 新增文档类型要改键表；备选是传相对路径 + realpath 校验 | 已确认 | 2.3、BR-04 |
 | Client 自带 `marked` + `DOMPurify` | 规格文档含表格/列表/代码块，手写渲染器成本高且易错；DOMPurify 处理 HTML | `client.js` 体积增加；React 仍由宿主提供 | 已确认 | 2.5 |
-| 本次只读当前工作区 | 与作业范围一致；DSH 从仓库根启动时直接命中 `mai-specs/` | 多项目需要项目注册与状态存储，列为后续 | 已确认 | 1.1、7 |
+| 本次只读当前工作区 | 工作台使用主会话所属的已登记 Workspace，切换项目后随之更新 | 多项目需要项目注册与状态存储，列为后续 | 已确认 | 1.1、7 |
 | 产物存在 ≠ 阶段通过 | SDD 契约明确“目录或文档存在也不代表阶段完成”；工作台不能撒谎 | UI 信息量少于完整状态机；完整状态机需要手动门与状态文件 | 已确认 | 2.1、BR-02 |
 | 提交构建后的 `client.js` | 评审者无需安装构建链即可加载插件；源码与构建脚本仍保留 | 构建产物入库；改动需同步重建 | 已确认 | 2.5 |
 
@@ -78,9 +78,9 @@ interface FeatureSummary {
 
 #### 2.1.2 数据流设计
 
-1. Client 加载 → `GET /sdd-workbench/features`。
-2. Host 读取 `workingDirectory.defaultDirectory/mai-specs`，遍历 `^\d{3}-` 目录，解析 `BRIEF.md`，检查六类文档是否存在，返回 JSON。
-3. 用户点选 Feature → Client 默认加载 `brief`；切换标签 → `GET /sdd-workbench/doc?feature=<name>&doc=<key>`。
+1. Client 从主会话确定 Workspace ID，以 Web 应用根为基准请求 `sdd-workbench/features?workspaceId=<id>`。
+2. Host 通过 `workspaceRegistry.get(id).path` 定位已登记工作区，读取其 `mai-specs/`，遍历 `^\d{3}-` 目录，解析 `BRIEF.md`，检查六类文档是否存在，返回 JSON。
+3. 用户点选 Feature → Client 默认加载 `brief`；切换标签 → `GET sdd-workbench/doc?workspaceId=<id>&feature=<name>&doc=<key>`。
 4. Host 校验 feature 名、doc 键、真实路径与符号链接，读取 UTF-8 文本，返回 `{ content, path, mtime, bytes }`。
 5. Client 用 `marked` 渲染、`DOMPurify` 清洗后展示；复制命令只写剪贴板，不发请求。
 
@@ -88,19 +88,26 @@ interface FeatureSummary {
 
 #### 2.1.3 接口设计
 
-**GET `/sdd-workbench/features`**
+**GET `sdd-workbench/features?workspaceId=<id>`**
 
 ```json
 {
   "root": "/path/to/workspace",
   "specsRoot": "/path/to/workspace/mai-specs",
-  "features": [FeatureSummary],
-  "layout": "project" | "default",
-  "layoutWarning": "optional"
+  "features": [],
+  "paths": {
+    "brief": "BRIEF.md",
+    "prd": "spec/PRD.md",
+    "design": "design/TECH_DESIGN.md",
+    "testPlan": "test/TEST_PLAN.md",
+    "designReview": "review/design_review.md",
+    "codeReview": "review/code_review.md"
+  },
+  "layout": "default"
 }
 ```
 
-**GET `/sdd-workbench/doc?feature=999-sdd-workbench&doc=prd`**
+**GET `sdd-workbench/doc?workspaceId=<id>&feature=999-sdd-workbench&doc=prd`**
 
 ```json
 {
@@ -117,81 +124,34 @@ interface FeatureSummary {
 
 ### 2.2 配置变更
 
-无新增配置项。`maxDocBytes = 1 MiB`、feature 名正则、文档键表属于安全/协议常量，不随部署变化；工作区根来自 `ctx.workingDirectory.defaultDirectory`。
+无新增配置项。`maxDocBytes = 1 MiB`、feature 名正则、文档键表属于安全/协议常量，不随部署变化；工作区根来自 Workspace 注册表中对应 ID 的规范路径。
 
 ### 2.3 分模块详细设计
 
 #### 2.3.1 Host 扫描与读取（`lib/sdd.js`）
 
-- `resolveSpecsRoot(root)`：拼接 `mai-specs`，`stat` 确认目录存在。
-- `loadLayout(specsRoot)`：读取 `FEATURE_LAYOUT.json`；校验 `version === 1` 与 `artifacts` 数组；返回 `{ paths, source, warning }`。任何异常回退默认路径并给出 warning。
-- `scanFeatures(specsRoot)`：`readdir` 过滤 `^\d{3}-[a-z0-9][a-z0-9-]*$`，逐个读取 `BRIEF.md`，解析标题/元数据/一句话描述，检查六类文档 `lstat` 存在且不是符号链接。
-- `readFeatureDoc(specsRoot, featureName, docKey)`：feature 名必须在扫描结果中；doc 键必须在键表中；目标路径 resolve 后必须位于 feature 目录内；`lstat` 拒绝符号链接；`realpath` 再次确认 containment；大小 ≤ 1 MiB。
-- 所有读取失败返回结构化 `SddError`（`code`, `status`, `message`），路由层映射为 JSON。
+- `listFeatures(workspaceRoot)` 校验工作区与规格目录，返回可读取的 Feature 摘要和完整的生效路径表。布局校验全部通过后才采用覆盖值。
+- `readFeatureDoc(workspaceRoot, featureName, docKey)` 按固定文档键解析路径。布局、摘要与正文使用同一个普通文件读取函数，检查实际位置、文件身份与大小，并在打开的文件句柄上限量读取。
+- Host 通过稳定错误码区分未知工作区、无效路径、缺失文档和超限文件，Client 按当前界面语言显示提示。
 
 #### 2.3.2 Host 路由（`index.js`）
 
-`export const inject = ['webServer', 'workingDirectory']`；`apply` 内用 `ctx.effect(() => ctx.webServer.register(...), label)` 注册两个路由；路由闭包捕获 `ctx.workingDirectory.defaultDirectory`。所有文件读取在 `try/catch` 中转换为明确状态码，不把异常栈返回给浏览器。
+通过 `webServer` 注册两个 owner-only GET 路由。每个请求携带 `workspaceId`，Host 通过 `workspaceRegistry` 解析目录。缺少 ID 返回 400，未知 ID 返回 404。
 
 #### 2.3.3 Client 注册与页面（`src/client/`）
 
-- `index.jsx`：`module.exports = { inject: ['slots'], apply(ctx) { ... } }`；注册 `main` key `sdd-workbench` 与 `sidebar.panellist` id `sdd-workbench`。
-- `WorkbenchPage`：拉取 features；左侧列表、右侧标签与文档；刷新、复制命令、空/错误状态；`AbortController` 取消过期请求。
-- `markdown.js`：`marked.parse` + `DOMPurify.sanitize`；相对链接点击映射到六个标签，外部链接新窗口打开。
-- `styles.js`：CSS 字符串，使用 `--dsw-alias-*` token；页面顶部使用 `--dsh-frame-top-clearance` 对齐主面板。
-- `icon.jsx`：侧栏 SVG 图标，接收 `size`。
+- `index.cjs` 注册中英文字典、主面板和侧栏入口。
+- `workbench.cjs` 使用主会话所属 Workspace 的 ID 请求列表与文档。切换工作区时重置选择并取消旧请求。自动阶段建议随产物更新，手动选择在同一 Feature 内保留。
+- `markdown.cjs` 渲染并清洗 Markdown。工作台根据 Host 返回的文档路径表处理相对链接和缺失提示。
+- `styles.cjs` 使用 DSH 主题变量，`icon.cjs` 提供侧栏图标。
 
 #### 2.3.4 构建（`build-client.mjs`）
 
-`esbuild` 以 CJS 打包 `src/client/index.jsx`，`external: ['react']`，`marked`/`dompurify` 打入包内；构建结果包进 `window.__ModuleLoader__.load({ id, factory(require) { ... return module.exports } })` 的外壳，输出 `client.js`。React 由宿主模块表提供。
+`esbuild` 以 CJS 打包 `src/client/index.cjs`，`external: ['react']`，`marked`/`dompurify` 打入包内；构建结果包进 `window.__ModuleLoader__.load({ id, factory(require) { ... return module.exports } })` 的外壳，输出 `client.js`。React 由宿主模块表提供。
 
-### 2.4 供评审的代码设计（for review check）
+### 2.4 实现与验证
 
-```js
-// lib/sdd.js — 安全读取的核心分支
-export async function readFeatureDoc(specsRoot, featureName, docKey) {
-  assertFeatureName(featureName)
-  const docPath = DOC_PATHS[docKey]              // 固定键表，不接受调用方路径
-  if (docPath === undefined) throw sddError(400, 'unknown-doc', `unknown doc: ${docKey}`)
-  const featureDir = path.join(specsRoot, featureName)
-  const target = path.resolve(featureDir, docPath)
-  if (!target.startsWith(featureDir + path.sep)) throw sddError(400, 'invalid-path')
-  const info = await lstat(target)                // 存在且不是符号链接
-  if (!info.isFile() || info.isSymbolicLink()) throw sddError(404, 'not-file')
-  const real = await realpath(target)
-  if (!real.startsWith(featureDir + path.sep)) throw sddError(400, 'invalid-path')
-  if (info.size > MAX_DOC_BYTES) throw sddError(413, 'too-large')
-  return { content: await readFile(real, 'utf8'), bytes: info.size }
-}
-```
-
-```js
-// index.js — 路由鉴权与只读约束
-ctx.effect(() => ctx.webServer.register({
-  kind: 'exact', path: '/sdd-workbench/features', auth: 'required',
-  handler: async (req, res, peer) => {
-    if (peer?.principal.kind !== 'owner') return sendJson(res, 403, { code: 'forbidden' })
-    if (req.method !== 'GET') return sendJson(res, 405, { code: 'method-not-allowed' })
-    try { return sendJson(res, 200, await listFeatures(root)) }
-    catch (error) { return sendError(res, error) }
-  },
-}), 'sdd-workbench: features')
-```
-
-```js
-// src/client/index.jsx — 注册全局面板
-module.exports = {
-  inject: ['slots'],
-  apply(ctx) {
-    ctx.slots.inject('main', () => ctx.slots.register({
-      name: 'main', key: 'sdd-workbench',
-    }, WorkbenchPage))
-    ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
-      name: 'sidebar.panellist', id: 'sdd-workbench', order: 30, label: 'SDD 工作台',
-    }, NavIcon))
-  },
-}
-```
+[Host 路由](../../../plugins/sdd-workbench/index.js) 和[文件读取](../../../plugins/sdd-workbench/lib/sdd.js)负责鉴权、定位和读取。[浏览器回归](../../../apps/web/tests/sdd-workbench.e2e.ts)通过真实 Web profile 验证工作区选择、前缀部署、文档导航和刷新。
 
 ## 3. 风险评估
 
@@ -218,7 +178,7 @@ module.exports = {
 | ---- | ------------- | -------------------------- | -------- | ---------------- |
 | T1 插件骨架与元数据 | 1.2、1.3 | `plugins/sdd-workbench/package.json`、`cordis.patch.yml`、`locale/*.json`、`icon.svg`、`docs/DETAIL.md` | 无 | 可被 `install_bundle` 识别，显示标题/图标/详情 |
 | T2 Host 扫描与路由 | 2.3.1、2.3.2 | `plugins/sdd-workbench/index.js`、`lib/sdd.js` | T1 | `GET /sdd-workbench/features`、`doc` 返回正确 JSON；安全用例通过 |
-| T3 Client 页面 | 2.3.3 | `src/client/index.jsx`、`WorkbenchPage.jsx`、`markdown.js`、`styles.js`、`icon.jsx` | T1 | 侧栏入口、Feature 列表、标签、复制命令可用 |
+| T3 Client 页面 | 2.3.3 | `src/client/index.cjs`、`workbench.cjs`、`markdown.cjs`、`styles.cjs`、`icon.cjs` | T1 | 侧栏入口、Feature 列表、标签、复制命令可用 |
 | T4 构建与安装 | 2.3.4 | `build-client.mjs`、`client.js` | T2、T3 | `install_bundle` 成功；slot 注册可见 |
 | T5 测试与验收 | 3 | `tests/sdd.test.mjs`、`test/TEST_PLAN.md`、`test/ACCEPTANCE.md` | T2、T3、T4 | 单元测试通过；页面人工验证；验收结果落盘 |
 | T6 文档与提交 | 作业要求 | 根 `README.md`、`plugins/sdd-workbench/README.md`、`mai-specs/999-sdd-workbench/**` | T5 | README 可复现；分支提交并推送 |

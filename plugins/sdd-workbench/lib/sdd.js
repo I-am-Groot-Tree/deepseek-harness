@@ -1,45 +1,31 @@
-/**
- * Read-only access to a my-ai-infra `mai-specs/` workspace.
- *
- * Every exported read takes a feature directory name and a fixed document key;
- * callers never supply a file path. Path containment and symlink rejection are
- * part of the read operation, not a separate validation step.
- */
+/** Workspace-relative, bounded reads for the SDD workbench. */
+import { constants } from 'node:fs'
+import { lstat, open, readdir, realpath } from 'node:fs/promises'
+import { join, posix, relative, win32 } from 'node:path'
 
-import { lstat, readdir, readFile, realpath } from 'node:fs/promises'
-import { join, resolve, sep } from 'node:path'
-
-/** Document keys the workbench can display, in tab order. */
-export const DOC_KEYS = ['brief', 'prd', 'design', 'testPlan', 'designReview', 'codeReview']
-
-/** Default artifact paths, matching `my-create-feature/template/FEATURE_LAYOUT.json`. */
-export const DEFAULT_DOC_PATHS = {
+/** Registered artifact keys and default paths relative to a Feature. */
+export const DEFAULT_DOC_PATHS = Object.freeze({
   brief: 'BRIEF.md',
   prd: 'spec/PRD.md',
   design: 'design/TECH_DESIGN.md',
   testPlan: 'test/TEST_PLAN.md',
   designReview: 'review/design_review.md',
   codeReview: 'review/code_review.md',
-}
-
-/** Largest document the workbench will return. */
+})
+/** Document keys accepted by the Host. */
+export const DOC_KEYS = Object.freeze(Object.keys(DEFAULT_DOC_PATHS))
+/** Maximum UTF-8 input bytes for a layout, summary or document. */
 export const MAX_DOC_BYTES = 1024 * 1024
 
 const FEATURE_NAME = /^\d{3}-[a-z0-9][a-z0-9-]*$/
-const LAYOUT_IDS = {
-  prd: 'prd',
-  design: 'design',
-  'test-plan': 'testPlan',
-  'design-review': 'designReview',
-  'code-review': 'codeReview',
-}
+const LAYOUT_IDS = { prd: 'prd', design: 'design', 'test-plan': 'testPlan', 'design-review': 'designReview', 'code-review': 'codeReview' }
 
-/** Structured failure mapped to an HTTP status and JSON error body. */
+/** Failure exposed to clients by its stable code and HTTP status. */
 export class SddError extends Error {
   /**
-   * @param {number} status - HTTP status the route should send.
-   * @param {string} code - Stable machine-readable failure code.
-   * @param {string} message - Human-readable explanation.
+   * @param {number} status - HTTP response status.
+   * @param {string} code - Machine-readable error.
+   * @param {string} message - Diagnostic for API clients.
    */
   constructor(status, code, message) {
     super(message)
@@ -50,212 +36,200 @@ export class SddError extends Error {
 }
 
 /**
- * @param {unknown} error - Failure thrown by a read operation.
- * @returns {{ status: number, code: string, message: string }} HTTP-safe payload.
+ * @param {unknown} error - Failure raised by a read operation.
+ * @returns {{ status: number, code: string, message: string }} HTTP-safe error.
  */
 export function toErrorPayload(error) {
-  if (error instanceof SddError) {
-    return { status: error.status, code: error.code, message: error.message }
-  }
-  return { status: 500, code: 'internal-error', message: '读取 SDD 文档失败' }
+  if (error instanceof SddError) return { status: error.status, code: error.code, message: error.message }
+  return { status: 500, code: 'internal-error', message: 'Unable to read workspace documents.' }
 }
 
-/**
- * List the features of one workspace without touching any file outside `mai-specs/`.
- *
- * @param {string} workspaceRoot - Absolute workspace directory.
- * @returns {Promise<object>} Feature summaries, the resolved specs root, and layout source.
- */
-export async function listFeatures(workspaceRoot) {
-  const specsRoot = join(workspaceRoot, 'mai-specs')
-  let entries
+function missing(error) {
+  return error?.code === 'ENOENT' || error?.code === 'ENOTDIR'
+}
+
+function permissionDenied(error) {
+  return error?.code === 'EACCES' || error?.code === 'EPERM'
+}
+
+function unavailable() {
+  return new SddError(404, 'doc-not-generated', 'The document is unavailable.')
+}
+
+function invalidPath() {
+  return new SddError(400, 'invalid-path', 'The path must remain inside the registered workspace without symbolic links.')
+}
+
+function tooLarge() {
+  return new SddError(413, 'doc-too-large', 'The file exceeds 1 MiB.')
+}
+
+/** All callers construct the expected path below the registry's canonical workspace root. */
+async function checkLocation(path) {
+  if (relative(path, await realpath(path)) !== '') throw invalidPath()
+}
+
+async function checkDirectory(path) {
+  if (!(await lstat(path)).isDirectory()) throw invalidPath()
+  await checkLocation(path)
+}
+
+async function specsDirectory(workspaceRoot) {
   try {
-    entries = await readdir(specsRoot, { withFileTypes: true })
+    await checkDirectory(workspaceRoot)
   } catch (error) {
-    if (error?.code === 'ENOENT') {
-      return {
-        root: workspaceRoot,
-        specsRoot,
-        features: [],
-        layout: 'default',
-        layoutWarning: '当前工作区没有 mai-specs/ 目录',
+    if (missing(error)) throw new SddError(404, 'workspace-unavailable', 'The workspace directory is unavailable.')
+    throw error
+  }
+  return join(workspaceRoot, 'mai-specs')
+}
+
+async function fileEntry(path) {
+  const info = await lstat(path, { bigint: true })
+  if (!info.isFile()) throw unavailable()
+  await checkLocation(path)
+  return info
+}
+
+/** Read and measure the same open file; one extra byte detects growth without an unbounded read. */
+async function readText(path) {
+  const before = await fileEntry(path)
+  const file = await open(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
+  try {
+    const info = await file.stat({ bigint: true })
+    await checkLocation(path)
+    const current = await lstat(path, { bigint: true })
+    if (!info.isFile() || before.dev !== info.dev || before.ino !== info.ino ||
+      current.dev !== info.dev || current.ino !== info.ino) throw invalidPath()
+    if (info.size > BigInt(MAX_DOC_BYTES)) throw tooLarge()
+    const buffer = Buffer.alloc(Number(info.size) + 1)
+    let bytes = 0
+    while (bytes < buffer.length) {
+      const read = await file.read(buffer, bytes, buffer.length - bytes, null)
+      if (read.bytesRead === 0) break
+      bytes += read.bytesRead
+    }
+    const after = await file.stat({ bigint: true })
+    if (bytes > MAX_DOC_BYTES || after.size > BigInt(MAX_DOC_BYTES)) throw tooLarge()
+    if (bytes !== Number(info.size) || after.size !== info.size || after.mtimeNs !== info.mtimeNs || after.ctimeNs !== info.ctimeNs) {
+      throw new SddError(409, 'file-changed', 'The file changed while reading. Refresh to try again.')
+    }
+    return { content: buffer.toString('utf8', 0, bytes), bytes, mtime: info.mtime.toISOString() }
+  } finally {
+    await file.close()
+  }
+}
+
+async function layoutFor(specsRoot) {
+  const defaults = { paths: DEFAULT_DOC_PATHS, source: 'default' }
+  try {
+    const { content } = await readText(join(specsRoot, 'FEATURE_LAYOUT.json'))
+    const layout = JSON.parse(content)
+    if (layout?.version !== 1 || !Array.isArray(layout.artifacts)) throw new TypeError('Invalid layout')
+    const paths = { ...DEFAULT_DOC_PATHS }
+    for (const artifact of layout.artifacts) {
+      if (!Object.hasOwn(LAYOUT_IDS, artifact?.id)) continue
+      const path = artifact.path
+      if (typeof path !== 'string' || !path || win32.parse(path).root || path.includes('\\') ||
+        path.includes('\0') || path.split('/').includes('..') || posix.normalize(path) === '.' || path.endsWith('/')) {
+        throw new TypeError('Invalid artifact path')
       }
+      paths[LAYOUT_IDS[artifact.id]] = posix.normalize(path)
+    }
+    return { paths, source: 'project' }
+  } catch (error) {
+    if (missing(error)) return defaults
+    if (error instanceof SddError || error instanceof SyntaxError || error instanceof TypeError ||
+      permissionDenied(error) || error?.code === 'ELOOP') {
+      return { ...defaults, warning: 'invalid-layout' }
     }
     throw error
   }
+}
 
-  const layout = await loadLayout(specsRoot)
+async function artifactExists(path) {
+  try {
+    await fileEntry(path)
+    return true
+  } catch (error) {
+    if (missing(error) || permissionDenied(error) || error instanceof SddError) return false
+    throw error
+  }
+}
+
+async function readFeatureSummary(specsRoot, name, paths) {
+  const dir = join(specsRoot, name)
+  let brief
+  try {
+    await checkDirectory(dir)
+    brief = (await readText(join(dir, paths.brief))).content
+  } catch (error) {
+    if (missing(error) || permissionDenied(error) || error instanceof SddError) return undefined
+    throw error
+  }
+  const docs = { brief: true }
+  for (const key of DOC_KEYS) {
+    if (key !== 'brief') docs[key] = await artifactExists(join(dir, paths[key]))
+  }
+  return {
+    name, id: name.slice(0, 3), slug: name.slice(4), title: readTitle(brief, name.slice(4)),
+    phase: readTableValue(brief, 'Phase'), profile: readTableValue(brief, 'Profile'),
+    priority: readTableValue(brief, '优先级'), owner: readTableValue(brief, '负责人'),
+    summary: readSectionLine(brief, '一句话描述'), docs,
+  }
+}
+
+/**
+ * @param {string} workspaceRoot - Canonical directory supplied by the Workspace registry.
+ * @returns {Promise<object>} Feature summaries and the relative document paths used for this list.
+ */
+export async function listFeatures(workspaceRoot) {
+  const specsRoot = await specsDirectory(workspaceRoot)
+  let entries
+  try {
+    await checkDirectory(specsRoot)
+    entries = await readdir(specsRoot, { withFileTypes: true })
+    await checkDirectory(specsRoot)
+  } catch (error) {
+    if (!missing(error)) throw error
+    return { root: workspaceRoot, specsRoot, features: [], paths: DEFAULT_DOC_PATHS, layout: 'default', layoutWarning: 'missing-mai-specs' }
+  }
+  const layout = await layoutFor(specsRoot)
   const features = []
   for (const entry of entries) {
     if (!entry.isDirectory() || !FEATURE_NAME.test(entry.name)) continue
     const feature = await readFeatureSummary(specsRoot, entry.name, layout.paths)
-    if (feature !== undefined) features.push(feature)
+    if (feature) features.push(feature)
   }
   features.sort((left, right) => Number(right.id) - Number(left.id) || left.name.localeCompare(right.name))
-  return {
-    root: workspaceRoot,
-    specsRoot,
-    features,
-    layout: layout.source,
-    ...(layout.warning === undefined ? {} : { layoutWarning: layout.warning }),
-  }
+  return { root: workspaceRoot, specsRoot, features, paths: layout.paths, layout: layout.source, layoutWarning: layout.warning }
 }
 
 /**
- * Read one registered document of one feature.
- *
- * @param {string} specsRoot - Absolute `mai-specs/` directory.
- * @param {string} featureName - `NNN-slug` directory name.
- * @param {string} docKey - One of {@link DOC_KEYS}.
- * @returns {Promise<{ feature: string, doc: string, path: string, content: string, mtime: string, bytes: number }>}
+ * @param {string} workspaceRoot - Canonical directory supplied by the Workspace registry.
+ * @param {string} featureName - Registered Feature directory name.
+ * @param {string} docKey - One of the workbench's fixed document keys.
+ * @returns {Promise<object>} UTF-8 content, effective path, modification time and bytes read.
  */
-export async function readFeatureDoc(specsRoot, featureName, docKey) {
-  assertFeatureName(featureName)
-  const layout = await loadLayout(specsRoot)
-  const relativePath = layout.paths[docKey]
-  if (relativePath === undefined) {
-    throw new SddError(400, 'unknown-doc', `未知文档键：${docKey}`)
-  }
-
-  const featureDir = join(specsRoot, featureName)
-  const featureInfo = await lstat(featureDir).catch((error) => {
-    if (error?.code === 'ENOENT') throw new SddError(404, 'feature-not-found', `Feature 不存在：${featureName}`)
-    throw error
-  })
-  if (!featureInfo.isDirectory() || featureInfo.isSymbolicLink()) {
-    throw new SddError(404, 'feature-not-found', `Feature 目录不可读取：${featureName}`)
-  }
-
-  const target = resolve(featureDir, relativePath)
-  if (!isInside(featureDir, target)) {
-    throw new SddError(400, 'invalid-path', '文档路径超出 Feature 目录')
-  }
-  const info = await lstat(target).catch((error) => {
-    if (error?.code === 'ENOENT') throw new SddError(404, 'doc-not-generated', '文档尚未生成')
-    throw error
-  })
-  if (!info.isFile() || info.isSymbolicLink()) {
-    throw new SddError(404, 'doc-not-generated', '文档不是普通文件')
-  }
-  if (info.size > MAX_DOC_BYTES) {
-    throw new SddError(413, 'doc-too-large', `文档超过 ${MAX_DOC_BYTES} 字节`)
-  }
-
-  const realFeatureDir = await realpath(featureDir)
-  const realTarget = await realpath(target)
-  if (!isInside(realFeatureDir, realTarget)) {
-    throw new SddError(400, 'invalid-path', '文档真实路径超出 Feature 目录')
-  }
-
-  const content = await readFile(realTarget, 'utf8').catch((error) => {
-    if (error?.code === 'ENOENT') throw new SddError(404, 'doc-not-generated', '文档尚未生成')
-    throw error
-  })
-  return {
-    feature: featureName,
-    doc: docKey,
-    path: relativePath,
-    content,
-    mtime: info.mtime.toISOString(),
-    bytes: info.size,
-  }
-}
-
-/**
- * @param {string} specsRoot - Absolute `mai-specs/` directory.
- * @param {string} name - Directory name.
- * @param {Record<string, string>} paths - Active document path table.
- * @returns {Promise<object | undefined>} Summary, or undefined when BRIEF.md is unreadable.
- */
-async function readFeatureSummary(specsRoot, name, paths) {
-  const featureDir = join(specsRoot, name)
-  let brief
+export async function readFeatureDoc(workspaceRoot, featureName, docKey) {
+  if (!FEATURE_NAME.test(featureName)) throw new SddError(400, 'invalid-feature', 'Invalid Feature name.')
+  if (!DOC_KEYS.includes(docKey)) throw new SddError(400, 'unknown-doc', 'Unknown document key.')
+  const specsRoot = await specsDirectory(workspaceRoot)
+  const dir = join(specsRoot, featureName)
   try {
-    brief = await readFile(join(featureDir, 'BRIEF.md'), 'utf8')
+    await checkDirectory(specsRoot)
+    await checkDirectory(dir)
   } catch (error) {
-    if (error?.code === 'ENOENT') return undefined
-    return undefined
+    if (missing(error)) throw new SddError(404, 'feature-not-found', 'Feature not found.')
+    throw error
   }
-  const docs = {}
-  for (const key of DOC_KEYS) {
-    docs[key] = await isRegularFile(join(featureDir, paths[key]))
-  }
-  return {
-    name,
-    id: name.slice(0, 3),
-    slug: name.slice(4),
-    title: readTitle(brief, name.slice(4)),
-    phase: readTableValue(brief, 'Phase') || '未标注',
-    profile: readTableValue(brief, 'Profile') || '未标注',
-    priority: readTableValue(brief, '优先级') || '未标注',
-    owner: readTableValue(brief, '负责人') || '未标注',
-    summary: readSectionLine(brief, '一句话描述'),
-    docs,
-  }
-}
-
-/**
- * @param {string} specsRoot - Absolute `mai-specs/` directory.
- * @returns {Promise<{ paths: Record<string, string>, source: 'project' | 'default', warning?: string }>}
- */
-async function loadLayout(specsRoot) {
-  const paths = { ...DEFAULT_DOC_PATHS }
-  let raw
+  const layout = await layoutFor(specsRoot)
+  const path = layout.paths[docKey]
   try {
-    raw = await readFile(join(specsRoot, 'FEATURE_LAYOUT.json'), 'utf8')
+    return { feature: featureName, doc: docKey, path, ...await readText(join(dir, path)) }
   } catch (error) {
-    if (error?.code === 'ENOENT') return { paths, source: 'default' }
-    return { paths, source: 'default', warning: `FEATURE_LAYOUT.json 读取失败，已回退默认路径：${error.message}` }
-  }
-  try {
-    const parsed = JSON.parse(raw)
-    if (parsed?.version !== 1 || !Array.isArray(parsed.artifacts)) {
-      throw new Error('version 必须为 1 且 artifacts 必须是数组')
-    }
-    for (const artifact of parsed.artifacts) {
-      const key = LAYOUT_IDS[artifact?.id]
-      if (key === undefined) continue
-      const path = artifact?.path
-      if (typeof path !== 'string' || path === '' || path.startsWith('/') || path.includes('..')) {
-        throw new Error(`artifact ${artifact?.id} 的 path 不合法`)
-      }
-      paths[key] = path
-    }
-    return { paths, source: 'project' }
-  } catch (error) {
-    return { paths, source: 'default', warning: `FEATURE_LAYOUT.json 无法使用，已回退默认路径：${error.message}` }
-  }
-}
-
-/**
- * @param {string} spec - Feature directory name.
- * @returns {void}
- */
-function assertFeatureName(spec) {
-  if (!FEATURE_NAME.test(spec)) {
-    throw new SddError(400, 'invalid-feature', 'Feature 名必须是 NNN-slug')
-  }
-}
-
-/**
- * @param {string} parent - Directory that must contain the target.
- * @param {string} target - Resolved candidate path.
- * @returns {boolean} Whether target is strictly inside parent.
- */
-function isInside(parent, target) {
-  return target.startsWith(parent + sep)
-}
-
-/**
- * @param {string} path - Candidate file.
- * @returns {Promise<boolean>} Whether path is a regular, non-symlink file.
- */
-async function isRegularFile(path) {
-  try {
-    const info = await lstat(path)
-    return info.isFile() && !info.isSymbolicLink()
-  } catch {
-    return false
+    if (missing(error)) throw unavailable()
+    throw error
   }
 }
 

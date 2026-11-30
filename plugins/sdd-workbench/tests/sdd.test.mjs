@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -11,7 +11,7 @@ import { listFeatures, MAX_DOC_BYTES, readFeatureDoc, SddError } from '../lib/sd
  * @returns {Promise<{ root: string, specs: string, feature: string }>} Fixture paths.
  */
 async function fixture(t) {
-  const root = await mkdtemp(join(tmpdir(), 'sdd-workbench-'))
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'sdd-workbench-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const specs = join(root, 'mai-specs')
   const feature = join(specs, '999-sdd-workbench')
@@ -65,7 +65,7 @@ test('lists a feature and parses its BRIEF metadata and artifacts', async (t) =>
 })
 
 test('returns an empty list when mai-specs is absent', async (t) => {
-  const root = await mkdtemp(join(tmpdir(), 'sdd-workbench-empty-'))
+  const root = await mkdtemp(join(await realpath(tmpdir()), 'sdd-workbench-empty-'))
   t.after(() => rm(root, { recursive: true, force: true }))
   const result = await listFeatures(root)
   assert.deepEqual(result.features, [])
@@ -73,8 +73,8 @@ test('returns an empty list when mai-specs is absent', async (t) => {
 })
 
 test('reads a registered document by key', async (t) => {
-  const { specs } = await fixture(t)
-  const doc = await readFeatureDoc(specs, '999-sdd-workbench', 'prd')
+  const { root } = await fixture(t)
+  const doc = await readFeatureDoc(root, '999-sdd-workbench', 'prd')
   assert.equal(doc.doc, 'prd')
   assert.equal(doc.path, 'spec/PRD.md')
   assert.match(doc.content, /# PRD/)
@@ -82,8 +82,8 @@ test('reads a registered document by key', async (t) => {
 })
 
 test('returns 404 for a document that is not generated', async (t) => {
-  const { specs } = await fixture(t)
-  await assert.rejects(readFeatureDoc(specs, '999-sdd-workbench', 'codeReview'), error => {
+  const { root } = await fixture(t)
+  await assert.rejects(readFeatureDoc(root, '999-sdd-workbench', 'codeReview'), error => {
     assert.ok(error instanceof SddError)
     assert.equal(error.status, 404)
     return true
@@ -91,8 +91,8 @@ test('returns 404 for a document that is not generated', async (t) => {
 })
 
 test('rejects an unknown document key', async (t) => {
-  const { specs } = await fixture(t)
-  await assert.rejects(readFeatureDoc(specs, '999-sdd-workbench', '../../BRIEF.md'), error => {
+  const { root } = await fixture(t)
+  await assert.rejects(readFeatureDoc(root, '999-sdd-workbench', '../../BRIEF.md'), error => {
     assert.ok(error instanceof SddError)
     assert.equal(error.status, 400)
     return true
@@ -100,8 +100,8 @@ test('rejects an unknown document key', async (t) => {
 })
 
 test('rejects a feature name that is not NNN-slug', async (t) => {
-  const { specs } = await fixture(t)
-  await assert.rejects(readFeatureDoc(specs, '../999-sdd-workbench', 'brief'), error => {
+  const { root } = await fixture(t)
+  await assert.rejects(readFeatureDoc(root, '../999-sdd-workbench', 'brief'), error => {
     assert.ok(error instanceof SddError)
     assert.equal(error.status, 400)
     return true
@@ -109,7 +109,7 @@ test('rejects a feature name that is not NNN-slug', async (t) => {
 })
 
 test('rejects a symlinked document instead of following it', async (t) => {
-  const { specs, feature } = await fixture(t)
+  const { root, specs, feature } = await fixture(t)
   const outside = join(specs, 'outside.md')
   await writeFile(outside, '# outside\n')
   await symlink(outside, join(feature, 'spec/link.md'))
@@ -117,7 +117,7 @@ test('rejects a symlinked document instead of following it', async (t) => {
     version: 1,
     artifacts: [{ id: 'prd', path: 'spec/link.md' }],
   }))
-  await assert.rejects(readFeatureDoc(specs, '999-sdd-workbench', 'prd'), error => {
+  await assert.rejects(readFeatureDoc(root, '999-sdd-workbench', 'prd'), error => {
     assert.ok(error instanceof SddError)
     assert.equal(error.status, 404)
     return true
@@ -125,22 +125,22 @@ test('rejects a symlinked document instead of following it', async (t) => {
 })
 
 test('falls back to default paths when FEATURE_LAYOUT.json escapes the feature', async (t) => {
-  const { specs } = await fixture(t)
+  const { root, specs } = await fixture(t)
   await writeFile(join(specs, 'FEATURE_LAYOUT.json'), JSON.stringify({
     version: 1,
     artifacts: [{ id: 'prd', path: '../../outside.md' }],
   }))
   const result = await listFeatures(join(specs, '..'))
   assert.equal(result.layout, 'default')
-  assert.match(result.layoutWarning, /FEATURE_LAYOUT/)
-  const doc = await readFeatureDoc(specs, '999-sdd-workbench', 'prd')
+  assert.equal(result.layoutWarning, 'invalid-layout')
+  const doc = await readFeatureDoc(root, '999-sdd-workbench', 'prd')
   assert.equal(doc.path, 'spec/PRD.md')
 })
 
 test('rejects documents over the size limit', async (t) => {
-  const { specs, feature } = await fixture(t)
+  const { root, feature } = await fixture(t)
   await writeFile(join(feature, 'spec/PRD.md'), 'x'.repeat(MAX_DOC_BYTES + 1))
-  await assert.rejects(readFeatureDoc(specs, '999-sdd-workbench', 'prd'), error => {
+  await assert.rejects(readFeatureDoc(root, '999-sdd-workbench', 'prd'), error => {
     assert.ok(error instanceof SddError)
     assert.equal(error.status, 413)
     return true
@@ -149,7 +149,7 @@ test('rejects documents over the size limit', async (t) => {
 
 test('does not treat a symlinked feature directory as a feature', async (t) => {
   const { root, specs } = await fixture(t)
-  const target = await mkdtemp(join(tmpdir(), 'sdd-workbench-target-'))
+  const target = await mkdtemp(join(await realpath(tmpdir()), 'sdd-workbench-target-'))
   t.after(() => rm(target, { recursive: true, force: true }))
   await symlink(target, join(specs, '998-linked'))
   const result = await listFeatures(root)
@@ -157,8 +157,53 @@ test('does not treat a symlinked feature directory as a feature', async (t) => {
 })
 
 test('keeps BRIEF.md as the fixed brief document', async (t) => {
-  const { specs } = await fixture(t)
-  const brief = await readFeatureDoc(specs, '999-sdd-workbench', 'brief')
+  const { root } = await fixture(t)
+  const brief = await readFeatureDoc(root, '999-sdd-workbench', 'brief')
   assert.equal(brief.path, 'BRIEF.md')
-  assert.match(await readFile(join(specs, '999-sdd-workbench', 'BRIEF.md'), 'utf8'), /SDD 工作台/)
+  assert.match(await readFile(join(root, 'mai-specs/999-sdd-workbench/BRIEF.md'), 'utf8'), /SDD 工作台/)
+})
+
+test('uses one complete path table for discovery and reads after a rejected layout', async (t) => {
+  const { root, specs } = await fixture(t)
+  const artifacts = [{ id: 'prd', path: 'test/TEST_PLAN.md' }]
+  const layout = join(specs, 'FEATURE_LAYOUT.json')
+  await writeFile(layout, JSON.stringify({ version: 1, artifacts }))
+  assert.equal((await listFeatures(root)).paths.prd, 'test/TEST_PLAN.md')
+  assert.equal((await readFeatureDoc(root, '999-sdd-workbench', 'prd')).path, 'test/TEST_PLAN.md')
+  await writeFile(layout, JSON.stringify({ version: 1, artifacts: [...artifacts, { id: 'design', path: null }] }))
+  const fallback = await listFeatures(root)
+  assert.equal(fallback.layoutWarning, 'invalid-layout')
+  assert.equal(fallback.paths.prd, 'spec/PRD.md')
+  assert.equal((await readFeatureDoc(root, '999-sdd-workbench', 'prd')).path, fallback.paths.prd)
+})
+
+test('applies the byte limit to summaries, layout configuration and document content', async (t) => {
+  const { root, specs, feature } = await fixture(t)
+  const content = 'x'.repeat(MAX_DOC_BYTES)
+  await writeFile(join(feature, 'BRIEF.md'), content)
+  assert.equal((await readFeatureDoc(root, '999-sdd-workbench', 'brief')).bytes, MAX_DOC_BYTES)
+  await writeFile(join(specs, 'FEATURE_LAYOUT.json'), content + 'x')
+  assert.equal((await listFeatures(root)).layoutWarning, 'invalid-layout')
+  await writeFile(join(feature, 'BRIEF.md'), content + 'x')
+  assert.deepEqual((await listFeatures(root)).features, [])
+  await assert.rejects(readFeatureDoc(root, '999-sdd-workbench', 'brief'), { status: 413 })
+})
+
+test('refuses linked summaries, layout files and specs directories', async (t) => {
+  const { root, specs, feature } = await fixture(t)
+  const alias = join(specs, '998-alias')
+  await mkdir(alias)
+  await symlink(join(feature, 'BRIEF.md'), join(alias, 'BRIEF.md'))
+  assert.deepEqual((await listFeatures(root)).features.map(item => item.name), ['999-sdd-workbench'])
+  const config = join(specs, 'project-layout.json')
+  await writeFile(config, JSON.stringify({ version: 1, artifacts: [{ id: 'prd', path: 'test/TEST_PLAN.md' }] }))
+  await symlink(config, join(specs, 'FEATURE_LAYOUT.json'))
+  const layout = await listFeatures(root)
+  assert.equal(layout.layoutWarning, 'invalid-layout')
+  assert.equal(layout.paths.prd, 'spec/PRD.md')
+  const nested = join(root, 'nested')
+  await mkdir(nested)
+  await symlink(specs, join(nested, 'mai-specs'), 'dir')
+  await assert.rejects(listFeatures(nested), { code: 'invalid-path' })
+  await assert.rejects(readFeatureDoc(nested, '999-sdd-workbench', 'brief'), { code: 'invalid-path' })
 })

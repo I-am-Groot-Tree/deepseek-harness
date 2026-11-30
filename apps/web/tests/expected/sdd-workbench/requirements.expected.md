@@ -1,0 +1,28 @@
+- banner:
+  - heading "SDD workbench" [level=1]
+  - paragraph: Read-only · Selected workspace’s mai-specs
+  - button "Refresh"
+- complementary "Features":
+  - button "001 · Example Unspecified Unspecified Unspecified"
+- heading "001 · Example" [level=2]
+- paragraph: No summary
+- text: Profile Unspecified Phase Unspecified Priority Unspecified Owner Unspecified Stage command
+- combobox "Select a stage command":
+  - option "Full workflow · my-auto-feature"
+  - option "PRD · my-create-prd"
+  - option "Technical design · my-create-design" [selected]
+  - option "Design review · my-review-design"
+  - option "Test plan · my-create-test-plan"
+  - option "Implementation · my-implement-code"
+  - option "Code review · my-review-code"
+- button "Copy command"
+- code: /my-create-design 001-example
+- paragraph: The suggested command uses the files present. Review approval is recorded separately. Paste the command into the conversation to run it.
+- tablist:
+  - tab "BRIEF"
+  - tab "PRD" [selected]
+  - tab "Technical design"
+  - tab "Test plan"
+  - tab "Design review"
+  - tab "Code review"
+- heading "Requirements overview" [level=1]

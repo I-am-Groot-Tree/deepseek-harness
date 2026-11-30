@@ -14,22 +14,15 @@ var __commonJS = (cb, mod) => function __require() {
 var require_styles = __commonJS({
   "src/client/styles.cjs"(exports2, module2) {
     "use strict";
-    var DOC_TABS = [
-      { key: "brief", label: "BRIEF", path: "BRIEF.md" },
-      { key: "prd", label: "PRD", path: "spec/PRD.md" },
-      { key: "design", label: "\u6280\u672F\u8BBE\u8BA1", path: "design/TECH_DESIGN.md" },
-      { key: "testPlan", label: "\u6D4B\u8BD5\u8BA1\u5212", path: "test/TEST_PLAN.md" },
-      { key: "designReview", label: "\u8BBE\u8BA1\u8BC4\u5BA1", path: "review/design_review.md" },
-      { key: "codeReview", label: "\u4EE3\u7801\u8BC4\u5BA1", path: "review/code_review.md" }
-    ];
+    var DOC_TABS = ["brief", "prd", "design", "testPlan", "designReview", "codeReview"];
     var STAGE_COMMANDS = [
-      { id: "my-auto-feature", label: "\u6574\u6761\u6D41\u7A0B \xB7 my-auto-feature" },
-      { id: "my-create-prd", label: "PRD \xB7 my-create-prd" },
-      { id: "my-create-design", label: "\u6280\u672F\u8BBE\u8BA1 \xB7 my-create-design" },
-      { id: "my-review-design", label: "\u8BBE\u8BA1\u8BC4\u5BA1 \xB7 my-review-design" },
-      { id: "my-create-test-plan", label: "\u6D4B\u8BD5\u8BA1\u5212 \xB7 my-create-test-plan" },
-      { id: "my-implement-code", label: "\u5B9E\u73B0 \xB7 my-implement-code" },
-      { id: "my-review-code", label: "\u4EE3\u7801\u8BC4\u5BA1 \xB7 my-review-code" }
+      "my-auto-feature",
+      "my-create-prd",
+      "my-create-design",
+      "my-review-design",
+      "my-create-test-plan",
+      "my-implement-code",
+      "my-review-code"
     ];
     function suggestStage(docs) {
       if (!docs.prd) return "my-create-prd";
@@ -83,7 +76,7 @@ var require_styles = __commonJS({
 .sddwb-button[data-primary="true"] {
   background: var(--dsw-alias-brand-primary);
   border-color: var(--dsw-alias-brand-primary);
-  color: #fff;
+  color: var(--dsw-alias-label-primary-inverted);
 }
 .sddwb-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
 .sddwb-list { overflow: auto; padding: 10px; border-right: 1px solid var(--dsw-alias-border-l1); }
@@ -237,8 +230,7 @@ var require_styles = __commonJS({
   .sddwb-detail { padding: 16px 18px 32px; }
 }
 `;
-    var DOC_PATHS = Object.fromEntries(DOC_TABS.map((tab) => [tab.key, tab.path]));
-    module2.exports = { CSS, DOC_TABS, DOC_PATHS, STAGE_COMMANDS, suggestStage };
+    module2.exports = { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage };
   }
 });
 
@@ -4593,347 +4585,347 @@ var require_markdown = __commonJS({
   }
 });
 
+// locale/en.json
+var require_en = __commonJS({
+  "locale/en.json"(exports2, module2) {
+    module2.exports = {
+      meta: {
+        title: "SDD workbench",
+        description: "Browse mai-specs features, read their spec documents, and copy the next stage command.",
+        detail: "docs/DETAIL.md"
+      },
+      ui: {
+        title: "SDD workbench",
+        subtitle: "Read-only \xB7 Selected workspace\u2019s mai-specs",
+        loading: "Loading\u2026",
+        refresh: "Refresh",
+        refreshing: "Refreshing\u2026",
+        retry: "Retry",
+        chooseWorkspace: "Select a workspace to view its features.",
+        chooseFeature: "Select a feature.",
+        empty: "This workspace has no features to display.",
+        emptyHint: "Create a feature with my-create-feature, then refresh.",
+        scanPath: "Scan path",
+        list: "Features",
+        noSummary: "No summary",
+        unspecified: "Unspecified",
+        profile: "Profile {value}",
+        phase: "Phase {value}",
+        priority: "Priority {value}",
+        owner: "Owner {value}",
+        stage: "Stage command",
+        selectStage: "Select a stage command",
+        copy: "Copy command",
+        copied: "Copied",
+        copyFailed: "Copy failed. Retry",
+        note: "The suggested command uses the files present. Review approval is recorded separately. Paste the command into the conversation to run it.",
+        missing: "Not generated",
+        layoutWarning: "Invalid or unreadable FEATURE_LAYOUT.json. Using the default document paths.",
+        "tab.brief": "BRIEF",
+        "tab.prd": "PRD",
+        "tab.design": "Technical design",
+        "tab.testPlan": "Test plan",
+        "tab.designReview": "Design review",
+        "tab.codeReview": "Code review",
+        "stage.my-auto-feature": "Full workflow",
+        "stage.my-create-prd": "PRD",
+        "stage.my-create-design": "Technical design",
+        "stage.my-review-design": "Design review",
+        "stage.my-create-test-plan": "Test plan",
+        "stage.my-implement-code": "Implementation",
+        "stage.my-review-code": "Code review",
+        "error.network": "Unable to load workspace data. Retry the request.",
+        "error.http": "Request failed (HTTP {status}).",
+        "error.forbidden": "Owner access is required.",
+        "error.workspace-not-found": "This workspace is no longer registered.",
+        "error.missing-parameter": "The workspace request is incomplete.",
+        "error.invalid-feature": "Invalid feature name.",
+        "error.unknown-doc": "Unknown document key.",
+        "error.invalid-path": "The workspace path is not a permitted local path.",
+        "error.feature-not-found": "Feature not found. Refresh the list.",
+        "error.doc-not-generated": "This document is unavailable. Refresh the list.",
+        "error.doc-too-large": "The file exceeds 1 MiB.",
+        "error.file-changed": "The file changed while reading. Retry the request.",
+        "error.internal-error": "Unable to read the workspace files.",
+        "error.workspace-unavailable": "The workspace directory is unavailable."
+      }
+    };
+  }
+});
+
 // src/client/workbench.cjs
 var require_workbench = __commonJS({
   "src/client/workbench.cjs"(exports2, module2) {
     "use strict";
     var React = require("react");
-    var { useCallback, useEffect, useMemo, useState } = React;
-    var { CSS, DOC_TABS, DOC_PATHS, STAGE_COMMANDS, suggestStage } = require_styles();
+    var { createElement: h, useEffect, useState } = React;
+    var { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage } = require_styles();
     var { renderMarkdown } = require_markdown();
-    async function getJson(path, signal) {
-      const response = await fetch(path, { signal, headers: { accept: "application/json" } });
-      const body = await response.json().catch(() => null);
-      if (!response.ok) {
-        throw new Error(body?.message ?? `\u8BF7\u6C42\u5931\u8D25\uFF08HTTP ${response.status}\uFF09`);
-      }
-      return body;
+    var messages = require_en().ui;
+    function endpoint(route, params) {
+      const url = new URL("sdd-workbench/" + route, document.baseURI);
+      url.search = new URLSearchParams(params).toString();
+      return url.href;
+    }
+    function useJson(url, revision) {
+      const [state, setState] = useState(null);
+      useEffect(() => {
+        const controller = new AbortController();
+        setState((previous) => ({ url, status: "loading", data: previous?.url === url ? previous.data : null }));
+        async function load() {
+          const response = await fetch(url, { signal: controller.signal, headers: { accept: "application/json" } });
+          if (!response.ok) {
+            const body = await response.json().catch(() => null);
+            const key = "error." + body?.code;
+            throw Object.assign(new Error("Workspace request failed"), {
+              key: Object.hasOwn(messages, key) ? key : "error.http",
+              status: response.status
+            });
+          }
+          const data = await response.json();
+          if (!controller.signal.aborted) setState({ url, status: "ready", data });
+        }
+        load().catch((error) => {
+          if (!controller.signal.aborted) setState({ url, status: "error", error, data: null });
+        });
+        return () => controller.abort();
+      }, [url, revision]);
+      return state?.url === url ? state : { status: "loading", data: null };
+    }
+    function errorText(t, error) {
+      return t(error.key ?? "error.network", { status: error.status });
     }
     async function copyText(text) {
-      if (navigator.clipboard?.writeText !== void 0) {
+      if (navigator.clipboard?.writeText) {
         try {
           await navigator.clipboard.writeText(text);
           return;
-        } catch {
+        } catch (clipboardDenied) {
         }
       }
       const area = document.createElement("textarea");
       area.value = text;
-      area.setAttribute("readonly", "");
-      area.style.position = "fixed";
-      area.style.opacity = "0";
+      area.readOnly = true;
+      area.style.cssText = "position:fixed;opacity:0";
       document.body.appendChild(area);
-      area.select();
-      const copied = document.execCommand("copy");
-      document.body.removeChild(area);
-      if (!copied) throw new Error("\u6D4F\u89C8\u5668\u672A\u5141\u8BB8\u5199\u5165\u526A\u8D34\u677F");
-    }
-    function formatCommand(stage, featureName) {
-      return `/${stage} ${featureName}`;
-    }
-    function resolveDocKey(href, currentKey) {
-      if (href.startsWith("#")) return null;
-      const base = DOC_PATHS[currentKey];
-      if (base === void 0) return null;
-      const slash = base.lastIndexOf("/");
-      const baseDir = slash < 0 ? "" : base.slice(0, slash + 1);
-      let resolved;
       try {
-        resolved = decodeURIComponent(new URL(href, `http://local/${baseDir}`).pathname.replace(/^\//, ""));
-      } catch {
-        return null;
+        area.select();
+        if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
+      } finally {
+        area.remove();
       }
-      const match = DOC_TABS.find((tab) => tab.path === resolved || resolved.endsWith(`/${tab.path}`));
-      return match?.key ?? null;
+    }
+    function linkedTab(href, currentPath, paths) {
+      if (/^(?:[#/\\]|[a-z][a-z\d+.-]*:)/i.test(href)) return void 0;
+      try {
+        const base = new URL(currentPath.split("/").map(encodeURIComponent).join("/"), "https://sdd.invalid/feature/");
+        const target = new URL(href, base);
+        const pathname = decodeURIComponent(target.pathname);
+        return DOC_TABS.find((key) => pathname === "/feature/" + paths[key]);
+      } catch (invalidLink) {
+        return void 0;
+      }
     }
     function chip(text) {
-      return React.createElement("span", { className: "sddwb-chip" }, text);
+      return h("span", { className: "sddwb-chip" }, text);
     }
-    function WorkbenchPage2() {
-      const [featuresState, setFeaturesState] = useState({ status: "loading", data: null, error: "" });
-      const [selectedName, setSelectedName] = useState(null);
-      const [docKey, setDocKey] = useState("brief");
-      const [docState, setDocState] = useState({ status: "idle", content: "", error: "" });
-      const [stage, setStage] = useState("my-auto-feature");
-      const [copied, setCopied] = useState("idle");
-      const [reloadToken, setReloadToken] = useState(0);
-      const [docReloadToken, setDocReloadToken] = useState(0);
-      const selected = useMemo(() => {
-        const list = featuresState.data?.features ?? [];
-        return list.find((feature) => feature.name === selectedName) ?? null;
-      }, [featuresState.data, selectedName]);
-      useEffect(() => {
-        const controller = new AbortController();
-        setFeaturesState((previous) => ({ status: "loading", data: previous.data, error: "" }));
-        getJson("/sdd-workbench/features", controller.signal).then((data) => {
-          setFeaturesState({ status: "ready", data, error: "" });
-          setSelectedName((previous) => {
-            if (previous !== null && data.features.some((feature) => feature.name === previous)) return previous;
-            return data.features[0]?.name ?? null;
-          });
-        }).catch((error) => {
-          if (error.name === "AbortError") return;
-          setFeaturesState({ status: "error", data: null, error: error.message });
-        });
-        return () => controller.abort();
-      }, [reloadToken]);
-      useEffect(() => {
-        if (selected === null) return;
-        setDocKey("brief");
-        setStage(suggestStage(selected.docs));
-      }, [selected?.name]);
-      useEffect(() => {
-        if (selected === null) {
-          setDocState({ status: "idle", content: "", error: "" });
-          return;
-        }
-        if (selected.docs[docKey] !== true) {
-          setDocState({ status: "missing", content: "", error: "" });
-          return;
-        }
-        const controller = new AbortController();
-        setDocState({ status: "loading", content: "", error: "" });
-        const url = `/sdd-workbench/doc?feature=${encodeURIComponent(selected.name)}&doc=${encodeURIComponent(docKey)}`;
-        getJson(url, controller.signal).then((data) => {
-          setDocState({ status: "ready", content: data.content, error: "" });
-        }).catch((error) => {
-          if (error.name === "AbortError") return;
-          setDocState({ status: "error", content: "", error: error.message });
-        });
-        return () => controller.abort();
-      }, [selected, docKey, docReloadToken]);
-      useEffect(() => {
-        if (copied === "idle") return;
-        const timer = setTimeout(() => setCopied("idle"), 2400);
-        return () => clearTimeout(timer);
-      }, [copied]);
-      const command = selected === null ? "" : formatCommand(stage, selected.name);
-      const handleCopy = useCallback(async () => {
-        if (command === "") return;
-        try {
-          await copyText(command);
-          setCopied("copied");
-        } catch {
-          setCopied("error");
-        }
-      }, [command]);
-      const handleDocClick = useCallback((event) => {
-        const target = event.target;
-        const anchor = target !== null && typeof target.closest === "function" ? target.closest("a") : null;
-        if (anchor === null) return;
-        const href = anchor.getAttribute("href");
-        if (href === null || href === "") {
-          event.preventDefault();
-          return;
-        }
+    function DocumentPane({ workspaceId, featureName, docKey, paths, revision, onSelect, t }) {
+      const [retry, setRetry] = useState(0);
+      const url = endpoint("doc", { workspaceId, feature: featureName, doc: docKey });
+      const result = useJson(url, revision + retry);
+      if (result.status === "loading") return h("div", { className: "sddwb-state" }, t("loading"));
+      if (result.status === "error") {
+        return h(
+          "div",
+          { className: "sddwb-state", "data-kind": "error" },
+          h("p", null, errorText(t, result.error)),
+          h("button", { type: "button", className: "sddwb-button", onClick: () => setRetry((n) => n + 1) }, t("retry"))
+        );
+      }
+      function follow(event) {
+        const anchor = event.target.closest?.("a");
+        if (!anchor) return;
+        const href = anchor.getAttribute("href") ?? "";
+        if (/^(mailto:|tel:)/i.test(href)) return;
+        event.preventDefault();
         if (/^https?:\/\//i.test(href)) {
-          event.preventDefault();
           window.open(href, "_blank", "noopener,noreferrer");
           return;
         }
-        if (/^(mailto:|tel:)/i.test(href)) return;
-        event.preventDefault();
-        const next = resolveDocKey(href, docKey);
-        if (next !== null) setDocKey(next);
-      }, [docKey]);
-      const features = featuresState.data?.features ?? [];
-      const specsRoot = featuresState.data?.specsRoot ?? "";
-      const header = React.createElement(
+        const key = linkedTab(href, result.data.path, paths);
+        if (key) onSelect(key);
+      }
+      return h("div", {
+        className: "sddwb-doc",
+        onClick: follow,
+        dangerouslySetInnerHTML: { __html: renderMarkdown(result.data.content) }
+      });
+    }
+    function FeatureDetail({ feature, workspaceId, paths, revision, t }) {
+      const [docKey, setDocKey] = useState("brief");
+      const [manualStage, setManualStage] = useState(null);
+      const [copyState, setCopyState] = useState("copy");
+      const stage = manualStage ?? suggestStage(feature.docs);
+      const command = "/" + stage + " " + feature.name;
+      useEffect(() => {
+        if (copyState === "copy") return;
+        const timer = setTimeout(() => setCopyState("copy"), 3e3);
+        return () => clearTimeout(timer);
+      }, [copyState]);
+      async function copy() {
+        try {
+          await copyText(command);
+          setCopyState("copied");
+        } catch (clipboardUnavailable) {
+          setCopyState("copyFailed");
+        }
+      }
+      const value = (text) => text || t("unspecified");
+      return h(
+        React.Fragment,
+        null,
+        h("h2", { className: "sddwb-detail-title" }, feature.id + " \xB7 " + feature.title),
+        h("p", { className: "sddwb-detail-summary" }, feature.summary || t("noSummary")),
+        h(
+          "div",
+          { className: "sddwb-detail-meta" },
+          chip(t("profile", { value: value(feature.profile) })),
+          chip(t("phase", { value: value(feature.phase) })),
+          chip(t("priority", { value: value(feature.priority) })),
+          chip(t("owner", { value: value(feature.owner) }))
+        ),
+        h(
+          "div",
+          { className: "sddwb-command" },
+          h("span", { className: "sddwb-command-label" }, t("stage")),
+          h(
+            "select",
+            {
+              className: "sddwb-select",
+              "aria-label": t("selectStage"),
+              value: stage,
+              onChange: (event) => {
+                setManualStage(event.target.value);
+                setCopyState("copy");
+              }
+            },
+            STAGE_COMMANDS.map((id) => h("option", { key: id, value: id }, t("stage." + id) + " \xB7 " + id))
+          ),
+          h("button", { type: "button", className: "sddwb-button", "data-primary": "true", onClick: copy }, t(copyState)),
+          h("code", { className: "sddwb-command-code" }, command)
+        ),
+        h("p", { className: "sddwb-note" }, t("note")),
+        h("div", { className: "sddwb-tabs", role: "tablist" }, DOC_TABS.map((key) => h(
+          "button",
+          {
+            key,
+            type: "button",
+            role: "tab",
+            className: "sddwb-tab",
+            "aria-selected": key === docKey,
+            "data-active": key === docKey,
+            onClick: () => setDocKey(key)
+          },
+          t("tab." + key),
+          h("span", { className: "sddwb-tab-dot", "data-on": feature.docs[key], "aria-hidden": true })
+        ))),
+        feature.docs[docKey] ? h(DocumentPane, { workspaceId, featureName: feature.name, docKey, paths, revision, onSelect: setDocKey, t }) : h("div", { className: "sddwb-missing" }, t("missing"), " \xB7 ", h("code", null, paths[docKey]))
+      );
+    }
+    function WorkspaceView({ workspace, t }) {
+      const [revision, setRevision] = useState(0);
+      const [name, setName] = useState(null);
+      const { status, data, error } = useJson(endpoint("features", { workspaceId: workspace.workspaceId }), revision);
+      const refresh = () => setRevision((n) => n + 1);
+      const header = h(
         "header",
         { className: "sddwb-header" },
-        React.createElement(
+        h(
           "div",
           null,
-          React.createElement("h1", { className: "sddwb-heading" }, "SDD \u5DE5\u4F5C\u53F0"),
-          React.createElement("p", { className: "sddwb-subtitle" }, "\u53EA\u8BFB \xB7 \u5F53\u524D\u5DE5\u4F5C\u533A\u7684 mai-specs")
+          h("h1", { className: "sddwb-heading" }, t("title")),
+          h("p", { className: "sddwb-subtitle" }, t("subtitle"))
         ),
-        React.createElement(
-          "div",
-          { className: "sddwb-actions" },
-          React.createElement("button", {
-            type: "button",
-            className: "sddwb-button",
-            onClick: () => setReloadToken((value) => value + 1),
-            disabled: featuresState.status === "loading"
-          }, featuresState.status === "loading" ? "\u5237\u65B0\u4E2D\u2026" : "\u5237\u65B0")
+        h(
+          "button",
+          { type: "button", className: "sddwb-button", disabled: status === "loading", onClick: refresh },
+          t(status === "loading" ? "refreshing" : "refresh")
         )
       );
-      if (featuresState.status === "loading" && features.length === 0) {
-        return React.createElement(
+      const features = data?.features ?? [];
+      const selected = features.find((row) => row.name === name) ?? features[0];
+      let body;
+      if (status === "loading" && !data) {
+        body = h("div", { className: "sddwb-state" }, t("loading"));
+      } else if (status === "error" || !selected) {
+        const path = data?.specsRoot ?? workspace.path.replace(/[\\/]$/, "") + "/mai-specs";
+        body = h(
           "div",
-          { className: "sddwb-root" },
-          React.createElement("style", null, CSS),
-          header,
-          React.createElement("div", { className: "sddwb-state" }, "\u52A0\u8F7D\u4E2D\u2026")
+          { className: "sddwb-state", "data-kind": status },
+          h("p", null, error ? errorText(t, error) : t("empty")),
+          h("p", null, t("scanPath"), " \xB7 ", h("code", null, path)),
+          error ? null : h("p", null, t("emptyHint")),
+          h("button", { type: "button", className: "sddwb-button", onClick: refresh }, t("retry"))
         );
-      }
-      if (featuresState.status === "error") {
-        return React.createElement(
-          "div",
-          { className: "sddwb-root" },
-          React.createElement("style", null, CSS),
-          header,
-          React.createElement(
-            "div",
-            { className: "sddwb-state", "data-kind": "error" },
-            React.createElement("p", null, featuresState.error || "\u52A0\u8F7D Feature \u5931\u8D25"),
-            specsRoot === "" ? null : React.createElement("p", null, "\u626B\u63CF\u8DEF\u5F84\uFF1A", React.createElement("code", null, specsRoot)),
-            React.createElement("button", {
-              type: "button",
-              className: "sddwb-button",
-              onClick: () => setReloadToken((value) => value + 1)
-            }, "\u91CD\u8BD5")
-          )
-        );
-      }
-      if (features.length === 0) {
-        return React.createElement(
-          "div",
-          { className: "sddwb-root" },
-          React.createElement("style", null, CSS),
-          header,
-          React.createElement(
-            "div",
-            { className: "sddwb-state" },
-            React.createElement("p", null, "\u5F53\u524D\u5DE5\u4F5C\u533A\u6CA1\u6709\u53EF\u5C55\u793A\u7684 Feature\u3002"),
-            specsRoot === "" ? null : React.createElement("p", null, "\u626B\u63CF\u8DEF\u5F84\uFF1A", React.createElement("code", null, specsRoot)),
-            React.createElement("p", null, "\u7528 my-create-feature \u521B\u5EFA Feature \u540E\u70B9\u51FB\u5237\u65B0\u3002"),
-            React.createElement("button", {
-              type: "button",
-              className: "sddwb-button",
-              onClick: () => setReloadToken((value) => value + 1)
-            }, "\u91CD\u8BD5")
-          )
-        );
-      }
-      return React.createElement(
-        "div",
-        { className: "sddwb-root" },
-        React.createElement("style", null, CSS),
-        header,
-        React.createElement(
+      } else {
+        body = h(
           "div",
           { className: "sddwb-body" },
-          React.createElement(
+          h(
             "aside",
-            { className: "sddwb-list", "aria-label": "Feature \u5217\u8868" },
-            features.map((feature) => React.createElement(
+            { className: "sddwb-list", "aria-label": t("list") },
+            features.map((feature) => h(
               "button",
               {
                 key: feature.name,
                 type: "button",
                 className: "sddwb-feature",
-                "data-active": feature.name === selectedName ? "true" : "false",
-                "aria-current": feature.name === selectedName ? "true" : void 0,
-                onClick: () => {
-                  setSelectedName(feature.name);
-                  setDocKey("brief");
-                }
+                "data-active": feature === selected,
+                "aria-current": feature === selected || void 0,
+                onClick: () => setName(feature.name)
               },
-              React.createElement("span", { className: "sddwb-feature-title" }, `${feature.id} \xB7 ${feature.title}`),
-              feature.summary === "" ? null : React.createElement("span", { className: "sddwb-feature-summary" }, feature.summary),
-              React.createElement(
+              h("span", { className: "sddwb-feature-title" }, feature.id + " \xB7 " + feature.title),
+              feature.summary && h("span", { className: "sddwb-feature-summary" }, feature.summary),
+              h(
                 "span",
                 { className: "sddwb-feature-meta" },
-                chip(feature.profile),
-                chip(feature.phase),
-                chip(feature.priority)
+                chip(feature.profile || t("unspecified")),
+                chip(feature.phase || t("unspecified")),
+                chip(feature.priority || t("unspecified"))
               ),
-              React.createElement(
+              h(
                 "span",
                 { className: "sddwb-dots", "aria-hidden": true },
-                DOC_TABS.map((tab) => React.createElement("span", {
-                  key: tab.key,
-                  className: "sddwb-dot",
-                  "data-on": feature.docs[tab.key] === true ? "true" : "false"
-                }))
+                DOC_TABS.map((key) => h("span", { key, className: "sddwb-dot", "data-on": feature.docs[key] }))
               )
             ))
           ),
-          React.createElement(
+          h(
             "section",
             { className: "sddwb-detail" },
-            featuresState.data?.layoutWarning === void 0 ? null : React.createElement("p", { className: "sddwb-warning" }, featuresState.data.layoutWarning),
-            selected === null ? React.createElement("div", { className: "sddwb-state" }, "\u9009\u62E9\u4E00\u4E2A Feature") : React.createElement(
-              React.Fragment,
-              null,
-              React.createElement("h2", { className: "sddwb-detail-title" }, `${selected.id} \xB7 ${selected.title}`),
-              React.createElement("p", { className: "sddwb-detail-summary" }, selected.summary === "" ? "\uFF08\u65E0\u4E00\u53E5\u8BDD\u63CF\u8FF0\uFF09" : selected.summary),
-              React.createElement(
-                "div",
-                { className: "sddwb-detail-meta" },
-                chip(`Profile ${selected.profile}`),
-                chip(`Phase ${selected.phase}`),
-                chip(`\u4F18\u5148\u7EA7 ${selected.priority}`),
-                chip(`\u8D1F\u8D23\u4EBA ${selected.owner}`)
-              ),
-              React.createElement(
-                "div",
-                { className: "sddwb-command" },
-                React.createElement("span", { className: "sddwb-command-label" }, "\u9636\u6BB5\u547D\u4EE4"),
-                React.createElement("select", {
-                  className: "sddwb-select",
-                  value: stage,
-                  "aria-label": "\u9009\u62E9\u9636\u6BB5\u547D\u4EE4",
-                  onChange: (event) => setStage(event.target.value)
-                }, STAGE_COMMANDS.map((option) => React.createElement("option", { key: option.id, value: option.id }, option.label))),
-                React.createElement("button", {
-                  type: "button",
-                  className: "sddwb-button",
-                  "data-primary": "true",
-                  onClick: handleCopy
-                }, copied === "copied" ? "\u5DF2\u590D\u5236" : copied === "error" ? "\u590D\u5236\u5931\u8D25\uFF0C\u91CD\u8BD5" : "\u590D\u5236\u547D\u4EE4"),
-                React.createElement("code", { className: "sddwb-command-code" }, command)
-              ),
-              React.createElement(
-                "p",
-                { className: "sddwb-note" },
-                "\u6309\u4EA7\u7269\u63A8\u65AD\u7684\u4E0B\u4E00\u6B65\u53EA\u662F\u63D0\u793A\uFF1B\u4EA7\u7269\u5B58\u5728 \u2260 \u8BC4\u5BA1\u901A\u8FC7\u3002\u590D\u5236\u540E\u7C98\u8D34\u5230\u5BF9\u8BDD\u8F93\u5165\u6846\u6267\u884C\u3002"
-              ),
-              React.createElement(
-                "div",
-                { className: "sddwb-tabs", role: "tablist" },
-                DOC_TABS.map((tab) => React.createElement(
-                  "button",
-                  {
-                    key: tab.key,
-                    type: "button",
-                    role: "tab",
-                    className: "sddwb-tab",
-                    "data-active": docKey === tab.key ? "true" : "false",
-                    "aria-selected": docKey === tab.key ? "true" : "false",
-                    onClick: () => setDocKey(tab.key)
-                  },
-                  tab.label,
-                  React.createElement("span", {
-                    className: "sddwb-tab-dot",
-                    "data-on": selected.docs[tab.key] === true ? "true" : "false",
-                    "aria-hidden": true
-                  })
-                ))
-              ),
-              docState.status === "missing" ? React.createElement(
-                "div",
-                { className: "sddwb-missing" },
-                "\u5C1A\u672A\u751F\u6210\uFF1A",
-                React.createElement("code", null, DOC_PATHS[docKey])
-              ) : docState.status === "loading" ? React.createElement("div", { className: "sddwb-state" }, "\u52A0\u8F7D\u4E2D\u2026") : docState.status === "error" ? React.createElement(
-                "div",
-                { className: "sddwb-state", "data-kind": "error" },
-                React.createElement("p", null, docState.error || "\u8BFB\u53D6\u6587\u6863\u5931\u8D25"),
-                React.createElement("button", {
-                  type: "button",
-                  className: "sddwb-button",
-                  onClick: () => setDocReloadToken((value) => value + 1)
-                }, "\u91CD\u8BD5")
-              ) : docState.status === "ready" ? React.createElement("div", {
-                className: "sddwb-doc",
-                onClick: handleDocClick,
-                dangerouslySetInnerHTML: { __html: renderMarkdown(docState.content) }
-              }) : null
-            )
+            data.layoutWarning && h("p", { className: "sddwb-warning" }, t("layoutWarning")),
+            h(FeatureDetail, {
+              key: selected.name,
+              feature: selected,
+              workspaceId: workspace.workspaceId,
+              paths: data.paths,
+              revision,
+              t
+            })
           )
-        )
+        );
+      }
+      return h(React.Fragment, null, header, body);
+    }
+    function WorkbenchPage2({ useSessions, useWorkspaces, t }) {
+      const sessionId = useSessions((state) => Object.values(state.byId).find((row) => row.retainedBy.mainView > 0)?.id);
+      const workspaces = useWorkspaces((state) => state);
+      const workspace = workspaces.items.find((row) => row.sessionIds.includes(sessionId));
+      return h(
+        "div",
+        { className: "sddwb-root" },
+        h("style", null, CSS),
+        workspace ? h(WorkspaceView, { key: workspace.workspaceId, workspace, t }) : h("div", { className: "sddwb-state" }, t(workspaces.phase === "ready" ? "chooseWorkspace" : "loading"))
       );
     }
     module2.exports = { WorkbenchPage: WorkbenchPage2 };
@@ -4980,25 +4972,97 @@ var require_icon = __commonJS({
   }
 });
 
+// locale/zh.json
+var require_zh = __commonJS({
+  "locale/zh.json"(exports2, module2) {
+    module2.exports = {
+      meta: {
+        title: "SDD \u5DE5\u4F5C\u53F0",
+        description: "\u6D4F\u89C8\u5F53\u524D\u5DE5\u4F5C\u533A\u7684 mai-specs Feature\u3001\u67E5\u770B\u89C4\u683C\u6587\u6863\u5E76\u590D\u5236\u9636\u6BB5\u542F\u52A8\u547D\u4EE4\u3002",
+        detail: "docs/DETAIL.zh.md"
+      },
+      ui: {
+        title: "SDD \u5DE5\u4F5C\u53F0",
+        subtitle: "\u53EA\u8BFB \xB7 \u5DF2\u9009\u5DE5\u4F5C\u533A\u7684 mai-specs",
+        loading: "\u52A0\u8F7D\u4E2D\u2026",
+        refresh: "\u5237\u65B0",
+        refreshing: "\u5237\u65B0\u4E2D\u2026",
+        retry: "\u91CD\u8BD5",
+        chooseWorkspace: "\u8BF7\u5148\u9009\u62E9\u5DE5\u4F5C\u533A\uFF0C\u518D\u67E5\u770B\u5176\u4E2D\u7684 Feature\u3002",
+        chooseFeature: "\u9009\u62E9\u4E00\u4E2A Feature\u3002",
+        empty: "\u5F53\u524D\u5DE5\u4F5C\u533A\u6CA1\u6709\u53EF\u5C55\u793A\u7684 Feature\u3002",
+        emptyHint: "\u4F7F\u7528 my-create-feature \u521B\u5EFA Feature \u540E\u5237\u65B0\u3002",
+        scanPath: "\u626B\u63CF\u8DEF\u5F84",
+        list: "Feature \u5217\u8868",
+        noSummary: "\u65E0\u4E00\u53E5\u8BDD\u63CF\u8FF0",
+        unspecified: "\u672A\u6807\u6CE8",
+        profile: "\u89C4\u683C {value}",
+        phase: "\u9636\u6BB5 {value}",
+        priority: "\u4F18\u5148\u7EA7 {value}",
+        owner: "\u8D1F\u8D23\u4EBA {value}",
+        stage: "\u9636\u6BB5\u547D\u4EE4",
+        selectStage: "\u9009\u62E9\u9636\u6BB5\u547D\u4EE4",
+        copy: "\u590D\u5236\u547D\u4EE4",
+        copied: "\u5DF2\u590D\u5236",
+        copyFailed: "\u590D\u5236\u5931\u8D25\uFF0C\u91CD\u8BD5",
+        note: "\u63A8\u8350\u547D\u4EE4\u6839\u636E\u5DF2\u6709\u4EA7\u7269\u63A8\u65AD\u3002\u8BC4\u5BA1\u7ED3\u8BBA\u4EE5\u8BC4\u5BA1\u8BB0\u5F55\u4E3A\u51C6\u3002\u590D\u5236\u540E\u7C98\u8D34\u5230\u5BF9\u8BDD\u8F93\u5165\u6846\u6267\u884C\u3002",
+        missing: "\u5C1A\u672A\u751F\u6210",
+        layoutWarning: "FEATURE_LAYOUT.json \u65E0\u6CD5\u4F7F\u7528\uFF0C\u5DF2\u91C7\u7528\u9ED8\u8BA4\u6587\u6863\u8DEF\u5F84\u3002",
+        "tab.brief": "BRIEF",
+        "tab.prd": "PRD",
+        "tab.design": "\u6280\u672F\u8BBE\u8BA1",
+        "tab.testPlan": "\u6D4B\u8BD5\u8BA1\u5212",
+        "tab.designReview": "\u8BBE\u8BA1\u8BC4\u5BA1",
+        "tab.codeReview": "\u4EE3\u7801\u8BC4\u5BA1",
+        "stage.my-auto-feature": "\u6574\u6761\u6D41\u7A0B",
+        "stage.my-create-prd": "PRD",
+        "stage.my-create-design": "\u6280\u672F\u8BBE\u8BA1",
+        "stage.my-review-design": "\u8BBE\u8BA1\u8BC4\u5BA1",
+        "stage.my-create-test-plan": "\u6D4B\u8BD5\u8BA1\u5212",
+        "stage.my-implement-code": "\u5B9E\u73B0",
+        "stage.my-review-code": "\u4EE3\u7801\u8BC4\u5BA1",
+        "error.network": "\u65E0\u6CD5\u52A0\u8F7D\u5DE5\u4F5C\u533A\u6570\u636E\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+        "error.http": "\u8BF7\u6C42\u5931\u8D25\uFF08HTTP {status}\uFF09\u3002",
+        "error.forbidden": "\u9700\u8981\u6240\u6709\u8005\u6743\u9650\u3002",
+        "error.workspace-not-found": "\u8BE5\u5DE5\u4F5C\u533A\u5DF2\u4E0D\u5728\u767B\u8BB0\u5217\u8868\u4E2D\u3002",
+        "error.missing-parameter": "\u5DE5\u4F5C\u533A\u8BF7\u6C42\u7F3A\u5C11\u53C2\u6570\u3002",
+        "error.invalid-feature": "Feature \u540D\u79F0\u65E0\u6548\u3002",
+        "error.unknown-doc": "\u672A\u77E5\u6587\u6863\u952E\u3002",
+        "error.invalid-path": "\u5DE5\u4F5C\u533A\u8DEF\u5F84\u4E0D\u7B26\u5408\u8BFB\u53D6\u8981\u6C42\u3002",
+        "error.feature-not-found": "\u627E\u4E0D\u5230 Feature\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
+        "error.doc-not-generated": "\u6587\u6863\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
+        "error.doc-too-large": "\u6587\u4EF6\u8D85\u8FC7 1 MiB\u3002",
+        "error.file-changed": "\u8BFB\u53D6\u671F\u95F4\u6587\u4EF6\u53D1\u751F\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+        "error.internal-error": "\u65E0\u6CD5\u8BFB\u53D6\u5DE5\u4F5C\u533A\u6587\u4EF6\u3002",
+        "error.workspace-unavailable": "\u5DE5\u4F5C\u533A\u76EE\u5F55\u4E0D\u53EF\u7528\u3002"
+      }
+    };
+  }
+});
+
 // src/client/index.cjs
 var { WorkbenchPage } = require_workbench();
 var { NavIcon } = require_icon();
+var en = require_en().ui;
+var zh = require_zh().ui;
+var NS = "sddWorkbench";
 module.exports = {
-  inject: ["slots"],
-  /**
-   * @param {object} ctx - Client context with the slot registry.
-   * @returns {void}
-   */
+  inject: ["slots", "locale"],
+  /** @param {object} ctx - Client context with the slot and locale registries. */
   apply(ctx) {
+    ctx.effect(() => ctx.locale.register(NS, { en, zh }), "SDD workbench translations");
+    const t = ctx.locale.bind(NS);
     ctx.slots.inject("main", () => ctx.slots.register({
       name: "main",
-      key: "sdd-workbench"
+      key: "sdd-workbench",
+      locale: NS
     }, WorkbenchPage));
     ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
       name: "sidebar.panellist",
       id: "sdd-workbench",
       order: 30,
-      label: "SDD \u5DE5\u4F5C\u53F0"
+      locale: NS,
+      label: () => t("title")
     }, NavIcon));
   }
 };

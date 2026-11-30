@@ -1,22 +1,8 @@
-/** Document tabs, stage commands, default artifact paths, and the page stylesheet. */
-
-const DOC_TABS = [
-  { key: 'brief', label: 'BRIEF', path: 'BRIEF.md' },
-  { key: 'prd', label: 'PRD', path: 'spec/PRD.md' },
-  { key: 'design', label: '技术设计', path: 'design/TECH_DESIGN.md' },
-  { key: 'testPlan', label: '测试计划', path: 'test/TEST_PLAN.md' },
-  { key: 'designReview', label: '设计评审', path: 'review/design_review.md' },
-  { key: 'codeReview', label: '代码评审', path: 'review/code_review.md' },
-]
-
+/** Workbench tabs, stage commands and panel styles. */
+const DOC_TABS = ['brief', 'prd', 'design', 'testPlan', 'designReview', 'codeReview']
 const STAGE_COMMANDS = [
-  { id: 'my-auto-feature', label: '整条流程 · my-auto-feature' },
-  { id: 'my-create-prd', label: 'PRD · my-create-prd' },
-  { id: 'my-create-design', label: '技术设计 · my-create-design' },
-  { id: 'my-review-design', label: '设计评审 · my-review-design' },
-  { id: 'my-create-test-plan', label: '测试计划 · my-create-test-plan' },
-  { id: 'my-implement-code', label: '实现 · my-implement-code' },
-  { id: 'my-review-code', label: '代码评审 · my-review-code' },
+  'my-auto-feature', 'my-create-prd', 'my-create-design', 'my-review-design',
+  'my-create-test-plan', 'my-implement-code', 'my-review-code',
 ]
 
 /**
@@ -79,7 +65,7 @@ const CSS = `
 .sddwb-button[data-primary="true"] {
   background: var(--dsw-alias-brand-primary);
   border-color: var(--dsw-alias-brand-primary);
-  color: #fff;
+  color: var(--dsw-alias-label-primary-inverted);
 }
 .sddwb-body { display: grid; grid-template-columns: 300px minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
 .sddwb-list { overflow: auto; padding: 10px; border-right: 1px solid var(--dsw-alias-border-l1); }
@@ -234,6 +220,4 @@ const CSS = `
 }
 `
 
-const DOC_PATHS = Object.fromEntries(DOC_TABS.map(tab => [tab.key, tab.path]))
-
-module.exports = { CSS, DOC_TABS, DOC_PATHS, STAGE_COMMANDS, suggestStage }
+module.exports = { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage }
