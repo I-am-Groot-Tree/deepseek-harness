@@ -18,6 +18,8 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 `plugins/sdd-workbench` 为 DSH Web 提供只读面板，列出所选工作区 `mai-specs/` 中的 Feature，展示其文档，并复制各 Feature 的下一阶段命令。[插件指南](plugins/sdd-workbench/README.zh.md)
 
+> CI 说明：继承的 real-API e2e workflow 需要上游 `DEEPSEEK_API_KEY_EXTERNAL` secret，已在本 fork 禁用；插件自身的 keyless 测试用 `pnpm run test:sdd-workbench` 运行（29 项）。SDD 产物在 `mai-specs/999-sdd-workbench/`，分支 `feat/sdd-workbench`。
+
 <a id="run"></a>
 
 ## 运行
