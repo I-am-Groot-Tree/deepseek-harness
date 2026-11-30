@@ -2,9 +2,11 @@
 
 > Feature：999-sdd-workbench | 验收日期：2026-11-27 | 验收人：I-am-Groot-Tree（AI 辅助） | 依据：[PRD](../spec/PRD.md) / [测试计划](TEST_PLAN.md)
 
-## 2026-11-30 复验
+## 2026-11-30 交付复验（代码提交 42ce9cc8）
 
-- Node 的 21 项 Host 与路由测试通过，覆盖工作区 ID、文件读取上限、符号链接和布局整体回退。
+- 从 fork 的 `feat/sdd-workbench@42ce9cc8` 干净克隆后，`plugins/sdd-workbench/lib/sdd.js` 已被跟踪；`git check-ignore --no-index` 命中插件内 `!/lib/sdd.js` 精确例外，没有被根 `lib/` 规则吞掉。`index.js` 导入成功，没有 `ERR_MODULE_NOT_FOUND`。
+- `node --test tests/*.test.mjs`：29 项通过（21 项 Host/路由 + 8 项 anchor/stage），0 失败；覆盖工作区 ID、读取上限、符号链接、布局回退、锚点和阶段建议。
+- 干净克隆中 `listFeatures(<clone>, { maxDocBytes: 1048576 })` 返回 `999-sdd-workbench`，六类文档均存在（含代码评审）。
 - Chromium 在带路径前缀的真实 DSH Web profile 中选取两个工作区，分别显示项目文档和空状态。自定义 PRD 链接、缺失路径、刷新已有文档、自动推荐与手动阶段选择均通过。
 - 切换中英文后，工作台标题和操作文案随之更新。明暗两种主题下复制按钮的对比度均达到 4.5∶1，复制命令与所选阶段一致。[浏览器回归](../../../apps/web/tests/sdd-workbench.e2e.ts)
 

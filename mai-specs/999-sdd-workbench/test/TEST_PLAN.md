@@ -143,6 +143,19 @@
 | TC-09 | 通过 | `client.js` 190,997 字节，构建无警告；安装成功；插件详情页视觉待确认 | 2026-11-27 |
 | TC-10 | 通过（代码审查） | 插件未注册工具、未写 prompt、未写 session 事件；仅 UI 与只读路由 | 2026-11-27 |
 
+### 2026-11-30 交付复验（代码提交 42ce9cc8）
+
+| 检查 | 结果 |
+|---|---|
+| 干净克隆 `feat/sdd-workbench@42ce9cc8` 后 `git ls-files plugins/sdd-workbench/lib/sdd.js` | 已跟踪 |
+| `git check-ignore -v --no-index plugins/sdd-workbench/lib/sdd.js` | 命中插件内 `!/lib/sdd.js` 精确例外，未被根 `lib/` 规则吞掉 |
+| `node --test tests/*.test.mjs`（干净克隆） | 29 pass / 0 fail |
+| `node --input-type=module -e "import './index.js'"` | 成功，无 `ERR_MODULE_NOT_FOUND` |
+| `listFeatures(<clone>, { maxDocBytes: 1048576 })` | 返回 `999-sdd-workbench`，六类文档均存在 |
+| 浏览器回归 | [e2e](../../../apps/web/tests/sdd-workbench.e2e.ts) 覆盖工作区切换、路径前缀、文档链接、阶段刷新、中英文与明暗主题 |
+
+首次验收表（2026-11-27）保留为历史快照；当前状态以本节为准。
+
 ## 6. 缺陷与风险
 
 - 当前工作区限定：多项目用户需要切换工作区；项目注册列为后续。

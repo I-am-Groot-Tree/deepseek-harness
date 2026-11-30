@@ -31,13 +31,19 @@
 
 ## 验证证据
 
-- `node --test tests/*.test.mjs`：17 项通过，0 失败。
+- `node --test tests/*.test.mjs`：首次验收 17 项通过；2026-11-30 复验 29 项通过，0 失败。
 - `node build-client.mjs`：生成 190,997 字节 `client.js`，无 CJS/ESM 警告。
-- 真实工作区扫描：`listFeatures(repoRoot)` 1.49ms，解析出 `999-sdd-workbench`，`BRIEF` 存在，`codeReview` 缺失；`readFeatureDoc(prd)` 返回 11,209 字节。
+- 首次验收时真实工作区扫描：`listFeatures(repoRoot)` 1.49ms，解析出 `999-sdd-workbench`，`BRIEF` 存在，`codeReview` 缺失；当前已生成代码评审，见 2026-11-30 复验。
 - 安装：`plugin_manager install_bundle` → `application: applied`，bundle `@local/dsh-sdd-workbench@0.1.0`。
 - Slot 注册：`sidebar.panellist` 含 `sdd-workbench`（order 30，active），`main` 含 key `sdd-workbench`（active）。
 - 鉴权：未认证 `curl /sdd-workbench/features` → `401 Unauthorized`；owner/guest 行为由路由单测覆盖。
 - 只读：工作台代码不调用写入 API；测试使用临时目录；仓库 `git status` 仅包含本次交付文件。
+
+## 2026-11-30 交付复验（代码提交 42ce9cc8）
+
+- `plugins/sdd-workbench/lib/sdd.js` 已纳入版本控制；干净克隆的 `node --test tests/*.test.mjs` 29 项通过，`index.js` 导入成功，没有 `ERR_MODULE_NOT_FOUND`。
+- 干净克隆扫描返回 `999-sdd-workbench`，六类文档均存在（含 `review/code_review.md`）；11-27 的“codeReview 缺失”是首次验收快照。
+- 浏览器回归见 [e2e](../../../apps/web/tests/sdd-workbench.e2e.ts)；验收记录见 [ACCEPTANCE](../test/ACCEPTANCE.md)。
 
 ## 残余风险
 
