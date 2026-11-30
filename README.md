@@ -16,15 +16,7 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 ## SDD workbench
 
-This fork includes the my-ai-infra SDD workbench on `feat/sdd-workbench`. Open it in DSH Web to browse the selected workspace’s `mai-specs/`, read a feature’s documents, and copy its next stage command.
-
-```sh
-pnpm install && pnpm run build && pnpm dsh web
-```
-
-Open **Plugins → Add plugin**, select `plugins/sdd-workbench`, and enable the bundle. Select the repository as your workspace, then open **SDD workbench** in the sidebar. [Plugin guide](plugins/sdd-workbench/README.md)
-
-[Brief](mai-specs/999-sdd-workbench/BRIEF.md) · [Requirements](mai-specs/999-sdd-workbench/spec/PRD.md) · [Design](mai-specs/999-sdd-workbench/design/TECH_DESIGN.md) · [Design review](mai-specs/999-sdd-workbench/review/design_review.md) · [Test plan](mai-specs/999-sdd-workbench/test/TEST_PLAN.md) · [Acceptance](mai-specs/999-sdd-workbench/test/ACCEPTANCE.md)
+`plugins/sdd-workbench` adds a read-only DSH Web panel that lists the selected workspace’s `mai-specs/` features, shows their documents and copies each feature’s next stage command. [Plugin guide](plugins/sdd-workbench/README.md)
 
 ## Run
 

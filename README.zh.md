@@ -16,15 +16,7 @@ DeepSeek Harness 处于 _开发者预览_ 阶段，正在快速迭代。**未来
 
 ## SDD 工作台
 
-本 fork 的 `feat/sdd-workbench` 分支包含 my-ai-infra SDD 工作台。在 DSH Web 中可以浏览所选工作区的 `mai-specs/`、查看 Feature 文档并复制下一阶段命令。
-
-```sh
-pnpm install && pnpm run build && pnpm dsh web
-```
-
-打开 **插件 → 添加插件**，选择 `plugins/sdd-workbench` 并启用。将本仓库选为工作区，再打开侧栏的 **SDD 工作台**。[插件指南](plugins/sdd-workbench/README.zh.md)
-
-[需求简报](mai-specs/999-sdd-workbench/BRIEF.md) · [需求规格](mai-specs/999-sdd-workbench/spec/PRD.md) · [技术设计](mai-specs/999-sdd-workbench/design/TECH_DESIGN.md) · [设计评审](mai-specs/999-sdd-workbench/review/design_review.md) · [测试计划](mai-specs/999-sdd-workbench/test/TEST_PLAN.md) · [验收结果](mai-specs/999-sdd-workbench/test/ACCEPTANCE.md)
+`plugins/sdd-workbench` 为 DSH Web 提供只读面板，列出所选工作区 `mai-specs/` 中的 Feature，展示其文档，并复制各 Feature 的下一阶段命令。[插件指南](plugins/sdd-workbench/README.zh.md)
 
 <a id="run"></a>
 

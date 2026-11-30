@@ -1,9 +1,11 @@
 /** Feature navigation and document preview for the active DSH Workspace. */
-const React = require('react')
-const { createElement: h, useEffect, useState } = React
-const { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage } = require('./styles.cjs')
-const { renderMarkdown } = require('./markdown.cjs')
-const messages = require('../../locale/en.json').ui
+import React, { createElement as h, useEffect, useState } from 'react'
+import enLocale from '../../locale/en.json'
+import { headingId } from './anchors.js'
+import { renderMarkdown } from './markdown.js'
+import { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage } from './styles.js'
+
+const messages = enLocale.ui
 
 function endpoint(route, params) {
   const url = new URL('sdd-workbench/' + route, document.baseURI)
@@ -42,14 +44,11 @@ function errorText(t, error) {
 }
 
 async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text)
-      return
-    } catch (clipboardDenied) {
-      // Browsers can still allow the user-gesture copy below.
-    }
-  }
+  // A denied clipboard write falls through to the user-gesture copy below.
+  const copied = navigator.clipboard?.writeText
+    ? await navigator.clipboard.writeText(text).then(() => true, () => false)
+    : false
+  if (copied) return
   const area = document.createElement('textarea')
   area.value = text
   area.readOnly = true
@@ -63,13 +62,26 @@ async function copyText(text) {
   }
 }
 
+/**
+ * @param {string} text - Percent-encoded text from a link.
+ * @returns {string | undefined} Decoded text, or undefined for malformed escapes.
+ */
+function decode(text) {
+  try {
+    return decodeURIComponent(text)
+  } catch (malformedEscape) {
+    // A link with a malformed escape names no heading or artifact.
+    return undefined
+  }
+}
+
 /** Only links to another registered artifact of this Feature select a tab. */
 function linkedTab(href, currentPath, paths) {
   if (/^(?:[#/\\]|[a-z][a-z\d+.-]*:)/i.test(href)) return undefined
   try {
     const base = new URL(currentPath.split('/').map(encodeURIComponent).join('/'), 'https://sdd.invalid/feature/')
     const target = new URL(href, base)
-    const pathname = decodeURIComponent(target.pathname)
+    const pathname = decode(target.pathname)
     return DOC_TABS.find(key => pathname === '/feature/' + paths[key])
   } catch (invalidLink) {
     return undefined
@@ -82,29 +94,43 @@ function chip(text) {
 
 function DocumentPane({ workspaceId, featureName, docKey, paths, revision, onSelect, t }) {
   const [retry, setRetry] = useState(0)
+  const [unsupported, setUnsupported] = useState(null)
   const url = endpoint('doc', { workspaceId, feature: featureName, doc: docKey })
   const result = useJson(url, revision + retry)
-  if (result.status === 'loading') return h('div', { className: 'sddwb-state' }, t('loading'))
   if (result.status === 'error') {
     return h('div', { className: 'sddwb-state', 'data-kind': 'error' },
       h('p', null, errorText(t, result.error)),
       h('button', { type: 'button', className: 'sddwb-button', onClick: () => setRetry(n => n + 1) }, t('retry')))
   }
+  // A refresh keeps the previous content on screen until the new response arrives.
+  if (!result.data) return h('div', { className: 'sddwb-state' }, t('loading'))
   function follow(event) {
     const anchor = event.target.closest?.('a')
     if (!anchor) return
     const href = anchor.getAttribute('href') ?? ''
     if (/^(mailto:|tel:)/i.test(href)) return
     event.preventDefault()
+    setUnsupported(null)
     if (/^https?:\/\//i.test(href)) {
       window.open(href, '_blank', 'noopener,noreferrer')
       return
     }
+    if (href.startsWith('#')) {
+      const fragment = decode(href.slice(1))
+      const id = fragment && headingId(fragment)
+      const target = id && Array.from(event.currentTarget.querySelectorAll('[id]')).find(element => element.id === id)
+      if (target) target.scrollIntoView({ block: 'start' })
+      else setUnsupported(href)
+      return
+    }
     const key = linkedTab(href, result.data.path, paths)
     if (key) onSelect(key)
+    else setUnsupported(href)
   }
-  return h('div', { className: 'sddwb-doc', onClick: follow,
-    dangerouslySetInnerHTML: { __html: renderMarkdown(result.data.content) } })
+  return h(React.Fragment, null,
+    unsupported && h('p', { className: 'sddwb-warning', role: 'status' }, t('unsupportedLink', { href: unsupported })),
+    h('div', { className: 'sddwb-doc', onClick: follow,
+      dangerouslySetInnerHTML: { __html: renderMarkdown(result.data.content) } }))
 }
 
 function FeatureDetail({ feature, workspaceId, paths, revision, t }) {
@@ -162,6 +188,9 @@ function WorkspaceView({ workspace, t }) {
       t(status === 'loading' ? 'refreshing' : 'refresh')))
   const features = data?.features ?? []
   const selected = features.find(row => row.name === name) ?? features[0]
+  const unreadable = data?.unreadable?.length
+    ? h('p', { className: 'sddwb-warning' }, t('unreadable', { names: data.unreadable.join(', ') }))
+    : null
   let body
   if (status === 'loading' && !data) {
     body = h('div', { className: 'sddwb-state' }, t('loading'))
@@ -169,6 +198,7 @@ function WorkspaceView({ workspace, t }) {
     const path = data?.specsRoot ?? workspace.path.replace(/[\\/]$/, '') + '/mai-specs'
     body = h('div', { className: 'sddwb-state', 'data-kind': status },
       h('p', null, error ? errorText(t, error) : t('empty')),
+      error ? null : unreadable,
       h('p', null, t('scanPath'), ' · ', h('code', null, path)),
       error ? null : h('p', null, t('emptyHint')),
       h('button', { type: 'button', className: 'sddwb-button', onClick: refresh }, t('retry')))
@@ -186,6 +216,7 @@ function WorkspaceView({ workspace, t }) {
           DOC_TABS.map(key => h('span', { key, className: 'sddwb-dot', 'data-on': feature.docs[key] })))))),
       h('section', { className: 'sddwb-detail' },
         data.layoutWarning && h('p', { className: 'sddwb-warning' }, t('layoutWarning')),
+        unreadable,
         h(FeatureDetail, { key: selected.name, feature: selected, workspaceId: workspace.workspaceId,
           paths: data.paths, revision, t })))
   }
@@ -205,4 +236,4 @@ function WorkbenchPage({ useSessions, useWorkspaces, t }) {
       : h('div', { className: 'sddwb-state' }, t(workspaces.phase === 'ready' ? 'chooseWorkspace' : 'loading')))
 }
 
-module.exports = { WorkbenchPage }
+export { WorkbenchPage }

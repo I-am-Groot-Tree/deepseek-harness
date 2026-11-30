@@ -1,6 +1,6 @@
 /** Sidebar glyph for the workbench entry. */
 
-const React = require('react')
+import React from 'react'
 
 /**
  * @param {{ size?: number }} props - The sidebar's icon size claim.
@@ -35,4 +35,4 @@ function NavIcon({ size = 20 }) {
   }))
 }
 
-module.exports = { NavIcon }
+export { NavIcon }

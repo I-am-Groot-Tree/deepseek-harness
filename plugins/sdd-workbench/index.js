@@ -1,8 +1,37 @@
 /** Owner-only JSON routes for the selected Workspace's SDD documents. */
-import { listFeatures, readFeatureDoc, SddError, toErrorPayload } from './lib/sdd.js'
+import { DEFAULT_MAX_DOC_BYTES, listFeatures, readFeatureDoc, SddError, toErrorPayload } from './lib/sdd.js'
 
+/** Cordis plugin name. */
 export const name = 'sdd-workbench'
+/** Host services the routes require. */
 export const inject = ['webServer', 'workspaceRegistry']
+
+function configIssue(message, key) {
+  return { issues: [{ message, ...key === undefined ? {} : { path: [key] } }] }
+}
+
+/**
+ * Standard Schema validator for the plugin config. `maxDocBytes` is the per-file read limit for
+ * layouts, briefs and documents, a positive safe integer that defaults to 1 MiB.
+ */
+export const Config = Object.freeze({
+  '~standard': Object.freeze({
+    version: 1,
+    vendor: 'sdd-workbench',
+    validate(value) {
+      if (value === undefined || value === null) return { value: { maxDocBytes: DEFAULT_MAX_DOC_BYTES } }
+      if (typeof value !== 'object' || Array.isArray(value)) return configIssue('Config must be an object.')
+      for (const key of Object.keys(value)) {
+        if (key !== 'maxDocBytes') return configIssue('Unknown config key: ' + key, key)
+      }
+      const maxDocBytes = value.maxDocBytes ?? DEFAULT_MAX_DOC_BYTES
+      if (!Number.isSafeInteger(maxDocBytes) || maxDocBytes <= 0) {
+        return configIssue('maxDocBytes must be a positive integer.', 'maxDocBytes')
+      }
+      return { value: { maxDocBytes } }
+    },
+  }),
+})
 
 function sendJson(res, status, value) {
   res.statusCode = status
@@ -20,8 +49,10 @@ function required(params, key) {
 /**
  * Register read-only routes that resolve workspaceId through the Host registry.
  * @param {object} ctx - Cordis context providing the Web server and Workspace registry.
+ * @param {{ maxDocBytes: number }} config - Config resolved by `Config`.
  */
-export function apply(ctx) {
+export function apply(ctx, config) {
+  const limits = { maxDocBytes: config.maxDocBytes }
   function register(path, read) {
     ctx.effect(() => ctx.webServer.register({
       kind: 'exact', path, auth: 'required',
@@ -48,7 +79,7 @@ export function apply(ctx) {
     }), path)
   }
 
-  register('/sdd-workbench/features', listFeatures)
+  register('/sdd-workbench/features', root => listFeatures(root, limits))
   register('/sdd-workbench/doc', (root, params) =>
-    readFeatureDoc(root, required(params, 'feature'), required(params, 'doc')))
+    readFeatureDoc(root, required(params, 'feature'), required(params, 'doc'), limits))
 }

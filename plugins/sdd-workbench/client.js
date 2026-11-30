@@ -5,34 +5,4544 @@ window.__ModuleLoader__.load({
     const module = { exports: {} };
     (function (module, exports, require, process) {
 "use strict";
+var __create = Object.create;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
-var __commonJS = (cb, mod) => function __require() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+var __getProtoOf = Object.getPrototypeOf;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+  // If the importer is in node compatibility mode or this is not an ESM
+  // file that has been converted to a CommonJS file using a Babel-
+  // compatible transform (i.e. "__esModule" has not been set), then set
+  // "default" to the CommonJS "module.exports" for node compatibility.
+  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+  mod
+));
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/client/index.js
+var index_exports = {};
+__export(index_exports, {
+  apply: () => apply3,
+  inject: () => inject
+});
+module.exports = __toCommonJS(index_exports);
+
+// locale/en.json
+var en_default = {
+  meta: {
+    title: "SDD workbench",
+    description: "Browse mai-specs features, read their spec documents, and copy the next stage command.",
+    detail: "docs/DETAIL.md"
+  },
+  ui: {
+    title: "SDD workbench",
+    subtitle: "Read-only \xB7 Selected workspace\u2019s mai-specs",
+    loading: "Loading\u2026",
+    refresh: "Refresh",
+    refreshing: "Refreshing\u2026",
+    retry: "Retry",
+    chooseWorkspace: "Select a workspace to view its features.",
+    chooseFeature: "Select a feature.",
+    empty: "This workspace has no features to display.",
+    emptyHint: "Create a feature with my-create-feature, then refresh.",
+    scanPath: "Scan path",
+    list: "Features",
+    noSummary: "No summary",
+    unspecified: "Unspecified",
+    profile: "Profile {value}",
+    phase: "Phase {value}",
+    priority: "Priority {value}",
+    owner: "Owner {value}",
+    stage: "Stage command",
+    selectStage: "Select a stage command",
+    copy: "Copy command",
+    copied: "Copied",
+    copyFailed: "Copy failed. Retry",
+    note: "The suggested command uses the files present. Review approval is recorded separately. Paste the command into the conversation to run it.",
+    missing: "Not generated",
+    unreadable: "Unable to read {names}. Refresh to try again.",
+    unsupportedLink: "This link does not open a workbench document: {href}",
+    layoutWarning: "Invalid or unreadable FEATURE_LAYOUT.json. Using the default document paths.",
+    "tab.brief": "BRIEF",
+    "tab.prd": "PRD",
+    "tab.design": "Technical design",
+    "tab.testPlan": "Test plan",
+    "tab.designReview": "Design review",
+    "tab.codeReview": "Code review",
+    "stage.my-auto-feature": "Full workflow",
+    "stage.my-create-prd": "PRD",
+    "stage.my-create-design": "Technical design",
+    "stage.my-review-design": "Design review",
+    "stage.my-create-test-plan": "Test plan",
+    "stage.my-implement-code": "Implementation",
+    "stage.my-review-code": "Code review",
+    "error.network": "Unable to load workspace data. Retry the request.",
+    "error.http": "Request failed (HTTP {status}).",
+    "error.forbidden": "Owner access is required.",
+    "error.workspace-not-found": "This workspace is no longer registered.",
+    "error.missing-parameter": "The workspace request is incomplete.",
+    "error.invalid-feature": "Invalid feature name.",
+    "error.unknown-doc": "Unknown document key.",
+    "error.invalid-path": "The workspace path is not a permitted local path.",
+    "error.feature-not-found": "Feature not found. Refresh the list.",
+    "error.doc-not-generated": "This document is unavailable. Refresh the list.",
+    "error.doc-too-large": "The file exceeds the size limit.",
+    "error.file-changed": "The file changed while reading. Retry the request.",
+    "error.internal-error": "Unable to read the workspace files.",
+    "error.workspace-unavailable": "The workspace directory is unavailable."
+  }
 };
 
-// src/client/styles.cjs
-var require_styles = __commonJS({
-  "src/client/styles.cjs"(exports2, module2) {
-    "use strict";
-    var DOC_TABS = ["brief", "prd", "design", "testPlan", "designReview", "codeReview"];
-    var STAGE_COMMANDS = [
-      "my-auto-feature",
-      "my-create-prd",
-      "my-create-design",
-      "my-review-design",
-      "my-create-test-plan",
-      "my-implement-code",
-      "my-review-code"
-    ];
-    function suggestStage(docs) {
-      if (!docs.prd) return "my-create-prd";
-      if (!docs.design) return "my-create-design";
-      if (!docs.designReview) return "my-review-design";
-      if (!docs.testPlan) return "my-create-test-plan";
-      if (!docs.codeReview) return "my-implement-code";
-      return "my-auto-feature";
+// locale/zh.json
+var zh_default = {
+  meta: {
+    title: "SDD \u5DE5\u4F5C\u53F0",
+    description: "\u6D4F\u89C8\u5F53\u524D\u5DE5\u4F5C\u533A\u7684 mai-specs Feature\u3001\u67E5\u770B\u89C4\u683C\u6587\u6863\u5E76\u590D\u5236\u9636\u6BB5\u542F\u52A8\u547D\u4EE4\u3002",
+    detail: "docs/DETAIL.zh.md"
+  },
+  ui: {
+    title: "SDD \u5DE5\u4F5C\u53F0",
+    subtitle: "\u53EA\u8BFB \xB7 \u5DF2\u9009\u5DE5\u4F5C\u533A\u7684 mai-specs",
+    loading: "\u52A0\u8F7D\u4E2D\u2026",
+    refresh: "\u5237\u65B0",
+    refreshing: "\u5237\u65B0\u4E2D\u2026",
+    retry: "\u91CD\u8BD5",
+    chooseWorkspace: "\u8BF7\u5148\u9009\u62E9\u5DE5\u4F5C\u533A\uFF0C\u518D\u67E5\u770B\u5176\u4E2D\u7684 Feature\u3002",
+    chooseFeature: "\u9009\u62E9\u4E00\u4E2A Feature\u3002",
+    empty: "\u5F53\u524D\u5DE5\u4F5C\u533A\u6CA1\u6709\u53EF\u5C55\u793A\u7684 Feature\u3002",
+    emptyHint: "\u4F7F\u7528 my-create-feature \u521B\u5EFA Feature \u540E\u5237\u65B0\u3002",
+    scanPath: "\u626B\u63CF\u8DEF\u5F84",
+    list: "Feature \u5217\u8868",
+    noSummary: "\u65E0\u4E00\u53E5\u8BDD\u63CF\u8FF0",
+    unspecified: "\u672A\u6807\u6CE8",
+    profile: "\u89C4\u683C {value}",
+    phase: "\u9636\u6BB5 {value}",
+    priority: "\u4F18\u5148\u7EA7 {value}",
+    owner: "\u8D1F\u8D23\u4EBA {value}",
+    stage: "\u9636\u6BB5\u547D\u4EE4",
+    selectStage: "\u9009\u62E9\u9636\u6BB5\u547D\u4EE4",
+    copy: "\u590D\u5236\u547D\u4EE4",
+    copied: "\u5DF2\u590D\u5236",
+    copyFailed: "\u590D\u5236\u5931\u8D25\uFF0C\u91CD\u8BD5",
+    note: "\u63A8\u8350\u547D\u4EE4\u6839\u636E\u5DF2\u6709\u4EA7\u7269\u63A8\u65AD\u3002\u8BC4\u5BA1\u7ED3\u8BBA\u4EE5\u8BC4\u5BA1\u8BB0\u5F55\u4E3A\u51C6\u3002\u590D\u5236\u540E\u7C98\u8D34\u5230\u5BF9\u8BDD\u8F93\u5165\u6846\u6267\u884C\u3002",
+    missing: "\u5C1A\u672A\u751F\u6210",
+    unreadable: "\u65E0\u6CD5\u8BFB\u53D6 {names}\uFF0C\u8BF7\u5237\u65B0\u91CD\u8BD5\u3002",
+    unsupportedLink: "\u6B64\u94FE\u63A5\u4E0D\u5BF9\u5E94\u5DE5\u4F5C\u53F0\u6587\u6863\uFF1A{href}",
+    layoutWarning: "FEATURE_LAYOUT.json \u65E0\u6CD5\u4F7F\u7528\uFF0C\u5DF2\u91C7\u7528\u9ED8\u8BA4\u6587\u6863\u8DEF\u5F84\u3002",
+    "tab.brief": "BRIEF",
+    "tab.prd": "PRD",
+    "tab.design": "\u6280\u672F\u8BBE\u8BA1",
+    "tab.testPlan": "\u6D4B\u8BD5\u8BA1\u5212",
+    "tab.designReview": "\u8BBE\u8BA1\u8BC4\u5BA1",
+    "tab.codeReview": "\u4EE3\u7801\u8BC4\u5BA1",
+    "stage.my-auto-feature": "\u6574\u6761\u6D41\u7A0B",
+    "stage.my-create-prd": "PRD",
+    "stage.my-create-design": "\u6280\u672F\u8BBE\u8BA1",
+    "stage.my-review-design": "\u8BBE\u8BA1\u8BC4\u5BA1",
+    "stage.my-create-test-plan": "\u6D4B\u8BD5\u8BA1\u5212",
+    "stage.my-implement-code": "\u5B9E\u73B0",
+    "stage.my-review-code": "\u4EE3\u7801\u8BC4\u5BA1",
+    "error.network": "\u65E0\u6CD5\u52A0\u8F7D\u5DE5\u4F5C\u533A\u6570\u636E\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    "error.http": "\u8BF7\u6C42\u5931\u8D25\uFF08HTTP {status}\uFF09\u3002",
+    "error.forbidden": "\u9700\u8981\u6240\u6709\u8005\u6743\u9650\u3002",
+    "error.workspace-not-found": "\u8BE5\u5DE5\u4F5C\u533A\u5DF2\u4E0D\u5728\u767B\u8BB0\u5217\u8868\u4E2D\u3002",
+    "error.missing-parameter": "\u5DE5\u4F5C\u533A\u8BF7\u6C42\u7F3A\u5C11\u53C2\u6570\u3002",
+    "error.invalid-feature": "Feature \u540D\u79F0\u65E0\u6548\u3002",
+    "error.unknown-doc": "\u672A\u77E5\u6587\u6863\u952E\u3002",
+    "error.invalid-path": "\u5DE5\u4F5C\u533A\u8DEF\u5F84\u4E0D\u7B26\u5408\u8BFB\u53D6\u8981\u6C42\u3002",
+    "error.feature-not-found": "\u627E\u4E0D\u5230 Feature\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
+    "error.doc-not-generated": "\u6587\u6863\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
+    "error.doc-too-large": "\u6587\u4EF6\u8D85\u8FC7\u5927\u5C0F\u4E0A\u9650\u3002",
+    "error.file-changed": "\u8BFB\u53D6\u671F\u95F4\u6587\u4EF6\u53D1\u751F\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5\u3002",
+    "error.internal-error": "\u65E0\u6CD5\u8BFB\u53D6\u5DE5\u4F5C\u533A\u6587\u4EF6\u3002",
+    "error.workspace-unavailable": "\u5DE5\u4F5C\u533A\u76EE\u5F55\u4E0D\u53EF\u7528\u3002"
+  }
+};
+
+// src/client/icon.js
+var import_react = __toESM(require("react"), 1);
+function NavIcon({ size = 20 }) {
+  return import_react.default.createElement(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      "aria-hidden": true,
+      focusable: false
+    },
+    import_react.default.createElement("path", {
+      d: "M6 3.75h8.25L18 7.5v12.75H6z",
+      stroke: "currentColor",
+      strokeWidth: 1.5,
+      strokeLinejoin: "round"
+    }),
+    import_react.default.createElement("path", {
+      d: "M14.25 3.75V7.5H18",
+      stroke: "currentColor",
+      strokeWidth: 1.5,
+      strokeLinejoin: "round"
+    }),
+    import_react.default.createElement("path", {
+      d: "M9 11.25h6M9 14.25h6M9 17.25h3.5",
+      stroke: "currentColor",
+      strokeWidth: 1.5,
+      strokeLinecap: "round"
+    })
+  );
+}
+
+// src/client/workbench.js
+var import_react2 = __toESM(require("react"), 1);
+
+// src/client/anchors.js
+var HEADING_ID_PREFIX = "sddwb-h-";
+function slugify(text2) {
+  return text2.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+}
+function headingId(fragment) {
+  return HEADING_ID_PREFIX + fragment;
+}
+
+// node_modules/dompurify/dist/purify.es.mjs
+function _OverloadYield(e, d) {
+  this.v = e, this.k = d;
+}
+function _arrayLikeToArray(r, a) {
+  (null == a || a > r.length) && (a = r.length);
+  for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
+  return n;
+}
+function _arrayWithHoles(r) {
+  if (Array.isArray(r)) return r;
+}
+function _iterableToArrayLimit(r, l) {
+  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (null != t) {
+    var e, n, i, u, a = [], f = true, o = false;
+    try {
+      if (i = (t = t.call(r)).next, 0 === l) {
+        if (Object(t) !== t) return;
+        f = false;
+      } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = true) ;
+    } catch (r2) {
+      o = true, n = r2;
+    } finally {
+      try {
+        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+      } finally {
+        if (o) throw n;
+      }
     }
-    var CSS = `
+    return a;
+  }
+}
+function _nonIterableRest() {
+  throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+}
+function _slicedToArray(r, e) {
+  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+}
+function _unsupportedIterableToArray(r, a) {
+  if (r) {
+    if ("string" == typeof r) return _arrayLikeToArray(r, a);
+    var t = {}.toString.call(r).slice(8, -1);
+    return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
+  }
+}
+function AsyncGenerator(e) {
+  var t, n;
+  function resume(t2, n2) {
+    try {
+      var r = e[t2](n2), o = r.value, u = o instanceof _OverloadYield;
+      Promise.resolve(u ? o.v : o).then(function(n3) {
+        if (u) {
+          var i = "return" === t2 && o.k ? t2 : "next";
+          if (!o.k || n3.done) return resume(i, n3);
+          n3 = e[i](n3).value;
+        }
+        settle(!!r.done, n3);
+      }, function(e2) {
+        resume("throw", e2);
+      });
+    } catch (e2) {
+      settle(2, e2);
+    }
+  }
+  function settle(e2, r) {
+    2 === e2 ? t.reject(r) : t.resolve({
+      value: r,
+      done: e2
+    }), (t = t.next) ? resume(t.key, t.arg) : n = null;
+  }
+  this._invoke = function(e2, r) {
+    return new Promise(function(o, u) {
+      var i = {
+        key: e2,
+        arg: r,
+        resolve: o,
+        reject: u,
+        next: null
+      };
+      n ? n = n.next = i : (t = n = i, resume(e2, r));
+    });
+  }, "function" != typeof e.return && (this.return = void 0);
+}
+AsyncGenerator.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function() {
+  return this;
+}, AsyncGenerator.prototype.next = function(e) {
+  return this._invoke("next", e);
+}, AsyncGenerator.prototype.throw = function(e) {
+  return this._invoke("throw", e);
+}, AsyncGenerator.prototype.return = function(e) {
+  return this._invoke("return", e);
+};
+var entries = Object.entries;
+var objectKeys = Object.keys;
+var setPrototypeOf = Object.setPrototypeOf;
+var isFrozen = Object.isFrozen;
+var getPrototypeOf = Object.getPrototypeOf;
+var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+var freeze = Object.freeze;
+var seal = Object.seal;
+var create = Object.create;
+var _ref = typeof Reflect !== "undefined" && Reflect;
+var apply = _ref.apply;
+var construct = _ref.construct;
+if (!freeze) freeze = function freeze2(x) {
+  return x;
+};
+if (!seal) seal = function seal2(x) {
+  return x;
+};
+if (!apply) apply = function apply2(func, thisArg) {
+  for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
+  return func.apply(thisArg, args);
+};
+if (!construct) construct = function construct2(Func) {
+  for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) args[_key2 - 1] = arguments[_key2];
+  return new Func(...args);
+};
+var arrayForEach = unapply(Array.prototype.forEach);
+var arrayLastIndexOf = unapply(Array.prototype.lastIndexOf);
+var arrayPop = unapply(Array.prototype.pop);
+var arrayPush = unapply(Array.prototype.push);
+var arraySlice = unapply(Array.prototype.slice);
+var arraySplice = unapply(Array.prototype.splice);
+var arrayIsArray = Array.isArray;
+var setCreate = unconstruct(Set);
+var setAdd = unapply(Set.prototype.add);
+var setHas = unapply(Set.prototype.has);
+var setDelete = unapply(Set.prototype.delete);
+var mapCreate = unconstruct(Map);
+var mapGet = unapply(Map.prototype.get);
+var mapSet = unapply(Map.prototype.set);
+var stringToLowerCase = unapply(String.prototype.toLowerCase);
+var stringToString = unapply(String.prototype.toString);
+var stringMatch = unapply(String.prototype.match);
+var stringReplace = unapply(String.prototype.replace);
+var stringIndexOf = unapply(String.prototype.indexOf);
+var stringTrim = unapply(String.prototype.trim);
+var numberToString = unapply(Number.prototype.toString);
+var booleanToString = unapply(Boolean.prototype.toString);
+var bigintToString = typeof BigInt === "undefined" ? null : unapply(BigInt.prototype.toString);
+var symbolToString = typeof Symbol === "undefined" ? null : unapply(Symbol.prototype.toString);
+var objectHasOwnProperty = unapply(Object.prototype.hasOwnProperty);
+var objectToString = unapply(Object.prototype.toString);
+var regExpTestRaw = RegExp.prototype.test;
+var regExpTest = function regExpTest2(regExp, value) {
+  if (regExp instanceof RegExp) regExp.lastIndex = 0;
+  return apply(regExpTestRaw, regExp, [value]);
+};
+var typeErrorCreate = unconstruct(TypeError);
+function unapply(func) {
+  return function(thisArg) {
+    for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) args[_key3 - 1] = arguments[_key3];
+    return apply(func, thisArg, args);
+  };
+}
+function unconstruct(Func) {
+  return function() {
+    for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) args[_key4] = arguments[_key4];
+    return construct(Func, args);
+  };
+}
+function addToSet(set, array) {
+  let transformCaseFunc = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : stringToLowerCase;
+  if (setPrototypeOf) setPrototypeOf(set, null);
+  if (!arrayIsArray(array)) return set;
+  let l = array.length;
+  while (l--) {
+    let element = array[l];
+    if (typeof element === "string") {
+      const lcElement = transformCaseFunc(element);
+      if (lcElement !== element) {
+        if (!isFrozen(array)) array[l] = lcElement;
+        element = lcElement;
+      }
+    }
+    set[element] = true;
+  }
+  return set;
+}
+function cleanArray(array) {
+  for (let index = 0; index < array.length; index++) if (!objectHasOwnProperty(array, index)) array[index] = null;
+  return array;
+}
+function clone(object) {
+  const newObject = create(null);
+  for (const _ref2 of entries(object)) {
+    var _ref3 = _slicedToArray(_ref2, 2);
+    const property = _ref3[0];
+    const value = _ref3[1];
+    if (objectHasOwnProperty(object, property)) {
+      if (arrayIsArray(value)) newObject[property] = cleanArray(value);
+      else if (value && typeof value === "object" && value.constructor === Object) newObject[property] = clone(value);
+      else newObject[property] = value;
+    }
+  }
+  return newObject;
+}
+function cloneSet(set) {
+  const newSet = create(null);
+  const keys = objectKeys(set);
+  let l = keys.length;
+  while (l--) newSet[keys[l]] = set[keys[l]];
+  return newSet;
+}
+function stringifyValue(value) {
+  switch (typeof value) {
+    case "string":
+      return value;
+    case "number":
+      return numberToString(value);
+    case "boolean":
+      return booleanToString(value);
+    case "bigint":
+      return bigintToString ? bigintToString(value) : "0";
+    case "symbol":
+      return symbolToString ? symbolToString(value) : "Symbol()";
+    case "undefined":
+      return objectToString(value);
+    case "function":
+    case "object": {
+      if (value === null) return objectToString(value);
+      const valueAsRecord = value;
+      const valueToString = lookupGetter(valueAsRecord, "toString");
+      if (typeof valueToString === "function") {
+        const stringified = valueToString(valueAsRecord);
+        return typeof stringified === "string" ? stringified : objectToString(stringified);
+      }
+      return objectToString(value);
+    }
+    default:
+      return objectToString(value);
+  }
+}
+function lookupGetter(object, prop) {
+  while (object !== null) {
+    const desc = getOwnPropertyDescriptor(object, prop);
+    if (desc) {
+      if (desc.get) return unapply(desc.get);
+      if (typeof desc.value === "function") return unapply(desc.value);
+    }
+    object = getPrototypeOf(object);
+  }
+  function fallbackValue() {
+    return null;
+  }
+  return fallbackValue;
+}
+function lookupAccessor(object, prop) {
+  while (object !== null) {
+    const desc = getOwnPropertyDescriptor(object, prop);
+    if (desc) return desc.get ? unapply(desc.get) : null;
+    object = getPrototypeOf(object);
+  }
+  return null;
+}
+function isRegex(value) {
+  if (!value) return false;
+  try {
+    regExpTest(value, "");
+    return true;
+  } catch (_unused) {
+    return false;
+  }
+}
+var html$1 = freeze([
+  "a",
+  "abbr",
+  "acronym",
+  "address",
+  "area",
+  "article",
+  "aside",
+  "audio",
+  "b",
+  "bdi",
+  "bdo",
+  "big",
+  "blink",
+  "blockquote",
+  "body",
+  "br",
+  "button",
+  "canvas",
+  "caption",
+  "center",
+  "cite",
+  "code",
+  "col",
+  "colgroup",
+  "content",
+  "data",
+  "datalist",
+  "dd",
+  "decorator",
+  "del",
+  "details",
+  "dfn",
+  "dialog",
+  "dir",
+  "div",
+  "dl",
+  "dt",
+  "element",
+  "em",
+  "fieldset",
+  "figcaption",
+  "figure",
+  "font",
+  "footer",
+  "form",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "head",
+  "header",
+  "hgroup",
+  "hr",
+  "html",
+  "i",
+  "img",
+  "input",
+  "ins",
+  "kbd",
+  "label",
+  "legend",
+  "li",
+  "main",
+  "map",
+  "mark",
+  "marquee",
+  "menu",
+  "menuitem",
+  "meter",
+  "nav",
+  "nobr",
+  "ol",
+  "optgroup",
+  "option",
+  "output",
+  "p",
+  "picture",
+  "pre",
+  "progress",
+  "q",
+  "rp",
+  "rt",
+  "ruby",
+  "s",
+  "samp",
+  "search",
+  "section",
+  "select",
+  "shadow",
+  "slot",
+  "small",
+  "source",
+  "spacer",
+  "span",
+  "strike",
+  "strong",
+  "style",
+  "sub",
+  "summary",
+  "sup",
+  "table",
+  "tbody",
+  "td",
+  "template",
+  "textarea",
+  "tfoot",
+  "th",
+  "thead",
+  "time",
+  "tr",
+  "track",
+  "tt",
+  "u",
+  "ul",
+  "var",
+  "video",
+  "wbr"
+]);
+var svg$1 = freeze([
+  "svg",
+  "a",
+  "altglyph",
+  "altglyphdef",
+  "altglyphitem",
+  "animatecolor",
+  "animatemotion",
+  "animatetransform",
+  "circle",
+  "clippath",
+  "defs",
+  "desc",
+  "ellipse",
+  "filter",
+  "font",
+  "g",
+  "glyph",
+  "glyphref",
+  "hkern",
+  "image",
+  "line",
+  "lineargradient",
+  "marker",
+  "mask",
+  "metadata",
+  "mpath",
+  "path",
+  "pattern",
+  "polygon",
+  "polyline",
+  "radialgradient",
+  "rect",
+  "stop",
+  "style",
+  "switch",
+  "symbol",
+  "text",
+  "textpath",
+  "title",
+  "tref",
+  "tspan",
+  "view",
+  "vkern"
+]);
+var svgFilters = freeze([
+  "feBlend",
+  "feColorMatrix",
+  "feComponentTransfer",
+  "feComposite",
+  "feConvolveMatrix",
+  "feDiffuseLighting",
+  "feDisplacementMap",
+  "feDistantLight",
+  "feDropShadow",
+  "feFlood",
+  "feFuncA",
+  "feFuncB",
+  "feFuncG",
+  "feFuncR",
+  "feGaussianBlur",
+  "feImage",
+  "feMerge",
+  "feMergeNode",
+  "feMorphology",
+  "feOffset",
+  "fePointLight",
+  "feSpecularLighting",
+  "feSpotLight",
+  "feTile",
+  "feTurbulence"
+]);
+var svgDisallowed = freeze([
+  "animate",
+  "color-profile",
+  "cursor",
+  "discard",
+  "font-face",
+  "font-face-format",
+  "font-face-name",
+  "font-face-src",
+  "font-face-uri",
+  "foreignobject",
+  "hatch",
+  "hatchpath",
+  "mesh",
+  "meshgradient",
+  "meshpatch",
+  "meshrow",
+  "missing-glyph",
+  "script",
+  "set",
+  "solidcolor",
+  "unknown",
+  "use"
+]);
+var mathMl$1 = freeze([
+  "math",
+  "menclose",
+  "merror",
+  "mfenced",
+  "mfrac",
+  "mglyph",
+  "mi",
+  "mlabeledtr",
+  "mmultiscripts",
+  "mn",
+  "mo",
+  "mover",
+  "mpadded",
+  "mphantom",
+  "mroot",
+  "mrow",
+  "ms",
+  "mspace",
+  "msqrt",
+  "mstyle",
+  "msub",
+  "msup",
+  "msubsup",
+  "mtable",
+  "mtd",
+  "mtext",
+  "mtr",
+  "munder",
+  "munderover",
+  "mprescripts"
+]);
+var mathMlDisallowed = freeze([
+  "maction",
+  "maligngroup",
+  "malignmark",
+  "mlongdiv",
+  "mscarries",
+  "mscarry",
+  "msgroup",
+  "mstack",
+  "msline",
+  "msrow",
+  "semantics",
+  "annotation",
+  "annotation-xml",
+  "mprescripts",
+  "none"
+]);
+var text = freeze(["#text"]);
+var html = freeze([
+  "accept",
+  "action",
+  "align",
+  "alt",
+  "autocapitalize",
+  "autocomplete",
+  "autopictureinpicture",
+  "autoplay",
+  "background",
+  "bgcolor",
+  "border",
+  "capture",
+  "cellpadding",
+  "cellspacing",
+  "checked",
+  "cite",
+  "class",
+  "clear",
+  "color",
+  "cols",
+  "colspan",
+  "command",
+  "commandfor",
+  "controls",
+  "controlslist",
+  "coords",
+  "crossorigin",
+  "datetime",
+  "decoding",
+  "default",
+  "dir",
+  "disabled",
+  "disablepictureinpicture",
+  "disableremoteplayback",
+  "download",
+  "draggable",
+  "enctype",
+  "enterkeyhint",
+  "exportparts",
+  "face",
+  "for",
+  "headers",
+  "height",
+  "hidden",
+  "high",
+  "href",
+  "hreflang",
+  "id",
+  "inert",
+  "inputmode",
+  "integrity",
+  "ismap",
+  "kind",
+  "label",
+  "lang",
+  "list",
+  "loading",
+  "loop",
+  "low",
+  "max",
+  "maxlength",
+  "media",
+  "method",
+  "min",
+  "minlength",
+  "multiple",
+  "muted",
+  "name",
+  "nonce",
+  "noshade",
+  "novalidate",
+  "nowrap",
+  "open",
+  "optimum",
+  "part",
+  "pattern",
+  "placeholder",
+  "playsinline",
+  "popover",
+  "popovertarget",
+  "popovertargetaction",
+  "poster",
+  "preload",
+  "pubdate",
+  "radiogroup",
+  "readonly",
+  "rel",
+  "required",
+  "rev",
+  "reversed",
+  "role",
+  "rows",
+  "rowspan",
+  "spellcheck",
+  "scope",
+  "selected",
+  "shape",
+  "size",
+  "sizes",
+  "slot",
+  "span",
+  "srclang",
+  "start",
+  "src",
+  "srcset",
+  "step",
+  "style",
+  "summary",
+  "tabindex",
+  "title",
+  "translate",
+  "type",
+  "usemap",
+  "valign",
+  "value",
+  "width",
+  "wrap",
+  "xmlns"
+]);
+var svg = freeze([
+  "accent-height",
+  "accumulate",
+  "additive",
+  "alignment-baseline",
+  "amplitude",
+  "ascent",
+  "attributename",
+  "attributetype",
+  "azimuth",
+  "basefrequency",
+  "baseline-shift",
+  "begin",
+  "bias",
+  "by",
+  "class",
+  "clip",
+  "clippathunits",
+  "clip-path",
+  "clip-rule",
+  "color",
+  "color-interpolation",
+  "color-interpolation-filters",
+  "color-profile",
+  "color-rendering",
+  "cx",
+  "cy",
+  "d",
+  "dx",
+  "dy",
+  "diffuseconstant",
+  "direction",
+  "display",
+  "divisor",
+  "dominant-baseline",
+  "dur",
+  "edgemode",
+  "elevation",
+  "end",
+  "exponent",
+  "fill",
+  "fill-opacity",
+  "fill-rule",
+  "filter",
+  "filterunits",
+  "flood-color",
+  "flood-opacity",
+  "font-family",
+  "font-size",
+  "font-size-adjust",
+  "font-stretch",
+  "font-style",
+  "font-variant",
+  "font-weight",
+  "fx",
+  "fy",
+  "g1",
+  "g2",
+  "glyph-name",
+  "glyphref",
+  "gradientunits",
+  "gradienttransform",
+  "height",
+  "href",
+  "id",
+  "image-rendering",
+  "in",
+  "in2",
+  "intercept",
+  "k",
+  "k1",
+  "k2",
+  "k3",
+  "k4",
+  "kerning",
+  "keypoints",
+  "keysplines",
+  "keytimes",
+  "lang",
+  "lengthadjust",
+  "letter-spacing",
+  "kernelmatrix",
+  "kernelunitlength",
+  "lighting-color",
+  "local",
+  "marker-end",
+  "marker-mid",
+  "marker-start",
+  "markerheight",
+  "markerunits",
+  "markerwidth",
+  "maskcontentunits",
+  "maskunits",
+  "max",
+  "mask",
+  "mask-type",
+  "media",
+  "method",
+  "mode",
+  "min",
+  "name",
+  "numoctaves",
+  "offset",
+  "operator",
+  "opacity",
+  "order",
+  "orient",
+  "orientation",
+  "origin",
+  "overflow",
+  "paint-order",
+  "path",
+  "pathlength",
+  "patterncontentunits",
+  "patterntransform",
+  "patternunits",
+  "pointer-events",
+  "points",
+  "preservealpha",
+  "preserveaspectratio",
+  "primitiveunits",
+  "r",
+  "rx",
+  "ry",
+  "radius",
+  "refx",
+  "refy",
+  "repeatcount",
+  "repeatdur",
+  "restart",
+  "result",
+  "rotate",
+  "scale",
+  "seed",
+  "shape-rendering",
+  "slope",
+  "specularconstant",
+  "specularexponent",
+  "spreadmethod",
+  "startoffset",
+  "stddeviation",
+  "stitchtiles",
+  "stop-color",
+  "stop-opacity",
+  "stroke-dasharray",
+  "stroke-dashoffset",
+  "stroke-linecap",
+  "stroke-linejoin",
+  "stroke-miterlimit",
+  "stroke-opacity",
+  "stroke",
+  "stroke-width",
+  "style",
+  "surfacescale",
+  "systemlanguage",
+  "tabindex",
+  "tablevalues",
+  "targetx",
+  "targety",
+  "transform",
+  "transform-origin",
+  "text-anchor",
+  "text-decoration",
+  "text-orientation",
+  "text-rendering",
+  "textlength",
+  "type",
+  "u1",
+  "u2",
+  "unicode",
+  "values",
+  "vector-effect",
+  "viewbox",
+  "visibility",
+  "version",
+  "vert-adv-y",
+  "vert-origin-x",
+  "vert-origin-y",
+  "width",
+  "word-spacing",
+  "wrap",
+  "writing-mode",
+  "xchannelselector",
+  "ychannelselector",
+  "x",
+  "x1",
+  "x2",
+  "xmlns",
+  "y",
+  "y1",
+  "y2",
+  "z",
+  "zoomandpan"
+]);
+var mathMl = freeze([
+  "accent",
+  "accentunder",
+  "align",
+  "bevelled",
+  "close",
+  "columnalign",
+  "columnlines",
+  "columnspacing",
+  "columnspan",
+  "denomalign",
+  "depth",
+  "dir",
+  "display",
+  "displaystyle",
+  "encoding",
+  "fence",
+  "frame",
+  "height",
+  "href",
+  "id",
+  "largeop",
+  "length",
+  "linethickness",
+  "lquote",
+  "lspace",
+  "mathbackground",
+  "mathcolor",
+  "mathsize",
+  "mathvariant",
+  "maxsize",
+  "minsize",
+  "movablelimits",
+  "notation",
+  "numalign",
+  "open",
+  "rowalign",
+  "rowlines",
+  "rowspacing",
+  "rowspan",
+  "rspace",
+  "rquote",
+  "scriptlevel",
+  "scriptminsize",
+  "scriptsizemultiplier",
+  "selection",
+  "separator",
+  "separators",
+  "stretchy",
+  "subscriptshift",
+  "supscriptshift",
+  "symmetric",
+  "voffset",
+  "width",
+  "xmlns"
+]);
+var xml = freeze([
+  "xlink:href",
+  "xml:id",
+  "xlink:title",
+  "xml:space",
+  "xmlns:xlink"
+]);
+var MUSTACHE_EXPR = seal(/{{[\w\W]*|^[\w\W]*}}/g);
+var ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
+var TMPLIT_EXPR = seal(/\${[\w\W]*/g);
+var TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
+var NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
+var NUL = seal(/\u0000/g);
+var DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/);
+var ARIA_ATTR = seal(/^aria-[\-\w]+$/);
+var IS_ALLOWED_URI = seal(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
+var IS_SCRIPT_OR_DATA = seal(/^(?:\w+script|data):/i);
+var ATTR_WHITESPACE = seal(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g);
+var DOCTYPE_NAME = seal(/^html$/i);
+var CUSTOM_ELEMENT = seal(/^[a-z][.\w]*(-[.\w]+)+$/i);
+var ELEMENT_MARKUP_PROBE = seal(/<[/\w!]/g);
+var COMMENT_MARKUP_PROBE = seal(/<[/\w]/g);
+var COMMENT_UNSAFE = seal(/<[/\w]|^-?>|--!?>|<!-$/g);
+var FALLBACK_TAG_CLOSE = seal(/<\/no(script|embed|frames)/i);
+var SELF_CLOSING_TAG = seal(/\/>/i);
+var ATTR_VALUE_BREAKOUT = seal(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
+var LEADING_WHITESPACE = seal(/^[\r\n\t ]+/);
+var NODE_TYPE = {
+  element: 1,
+  text: 3,
+  processingInstruction: 7,
+  comment: 8,
+  document: 9,
+  documentFragment: 11
+};
+var LITERAL_TEXT_ELEMENTS = freeze(addToSet({}, [
+  "style",
+  "script",
+  "xmp",
+  "iframe",
+  "noembed",
+  "noframes",
+  "plaintext",
+  "noscript"
+]));
+var ESCAPABLE_TEXT_ELEMENTS = freeze(addToSet({}, ["textarea", "title"]));
+var VOID_ELEMENTS = freeze(addToSet({}, [
+  "area",
+  "base",
+  "basefont",
+  "bgsound",
+  "br",
+  "col",
+  "embed",
+  "frame",
+  "hr",
+  "img",
+  "input",
+  "keygen",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr"
+]));
+var getGlobal = function getGlobal2() {
+  return typeof window === "undefined" ? null : window;
+};
+var _createTrustedTypesPolicy = function _createTrustedTypesPolicy2(trustedTypes, purifyHostElement) {
+  if (typeof trustedTypes !== "object" || typeof trustedTypes.createPolicy !== "function") return null;
+  let suffix = null;
+  const ATTR_NAME = "data-tt-policy-suffix";
+  if (purifyHostElement && purifyHostElement.hasAttribute(ATTR_NAME)) suffix = purifyHostElement.getAttribute(ATTR_NAME);
+  const policyName = "dompurify" + (suffix ? "#" + suffix : "");
+  try {
+    return trustedTypes.createPolicy(policyName, {
+      createHTML(html3) {
+        return html3;
+      },
+      createScriptURL(scriptUrl) {
+        return scriptUrl;
+      }
+    });
+  } catch (_) {
+    console.warn("TrustedTypes policy " + policyName + " could not be created.");
+    return null;
+  }
+};
+var _createHooksMap = function _createHooksMap2() {
+  return {
+    afterSanitizeAttributes: [],
+    afterSanitizeElements: [],
+    afterSanitizeShadowDOM: [],
+    beforeSanitizeAttributes: [],
+    beforeSanitizeElements: [],
+    beforeSanitizeShadowDOM: [],
+    uponSanitizeAttribute: [],
+    uponSanitizeElement: [],
+    uponSanitizeShadowNode: []
+  };
+};
+var _resolveSetOption = function _resolveSetOption2(cfg, key, fallback, options2) {
+  return objectHasOwnProperty(cfg, key) && arrayIsArray(cfg[key]) ? addToSet(options2.base ? cloneSet(options2.base) : {}, cfg[key], options2.transform) : fallback;
+};
+var _resolveObjectOption = function _resolveObjectOption2(cfg, key, fallback) {
+  const value = objectHasOwnProperty(cfg, key) ? cfg[key] : void 0;
+  return value && typeof value === "object" ? clone(value) : fallback;
+};
+function createDOMPurify() {
+  let window2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
+  const DOMPurify = (root) => createDOMPurify(root);
+  DOMPurify.version = "3.5.0";
+  DOMPurify.removed = [];
+  if (!window2 || !window2.document || window2.document.nodeType !== NODE_TYPE.document || !window2.Element) {
+    DOMPurify.isSupported = false;
+    return DOMPurify;
+  }
+  let document2 = window2.document;
+  const originalDocument = document2;
+  const currentScript = originalDocument.currentScript;
+  const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser = window2.DOMParser, trustedTypes = window2.trustedTypes;
+  const ElementPrototype = Element.prototype;
+  const cloneNode = lookupGetter(ElementPrototype, "cloneNode");
+  const remove = lookupGetter(ElementPrototype, "remove");
+  const removeChild = lookupGetter(ElementPrototype, "removeChild");
+  const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
+  const getNextSibling = lookupGetter(ElementPrototype, "nextSibling");
+  const getChildNodes = lookupGetter(ElementPrototype, "childNodes");
+  const getParentNode = lookupGetter(ElementPrototype, "parentNode");
+  const getShadowRoot = lookupGetter(ElementPrototype, "shadowRoot");
+  const getAttributes = lookupGetter(ElementPrototype, "attributes");
+  const getNodeType = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeType") : null;
+  const getNodeName = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeName") : null;
+  const getOwnerDocument = Node && Node.prototype ? lookupGetter(Node.prototype, "ownerDocument") : null;
+  const _readNodeType = function _readNodeType2(node) {
+    return getNodeType ? getNodeType(node) : node.nodeType;
+  };
+  const _readNodeName = function _readNodeName2(node) {
+    return getNodeName ? getNodeName(node) : node.nodeName;
+  };
+  const getNamespaceURI = lookupAccessor(ElementPrototype, "namespaceURI");
+  const _readNamespaceURI = function _readNamespaceURI2(element) {
+    return getNamespaceURI ? getNamespaceURI(element) : element.namespaceURI;
+  };
+  const _readAttributes = function _readAttributes2(node) {
+    return _readNodeType(node) === NODE_TYPE.element ? getAttributes(node) : null;
+  };
+  if (typeof HTMLTemplateElement === "function") {
+    const template = document2.createElement("template");
+    if (template.content && template.content.ownerDocument) document2 = template.content.ownerDocument;
+  }
+  let trustedTypesPolicy;
+  let emptyHTML = "";
+  let defaultTrustedTypesPolicy;
+  let defaultTrustedTypesPolicyResolved = false;
+  let IN_TRUSTED_TYPES_POLICY = 0;
+  const _assertNotInTrustedTypesPolicy = function _assertNotInTrustedTypesPolicy2() {
+    if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
+  };
+  const _createTrustedHTML = function _createTrustedHTML2(html3) {
+    _assertNotInTrustedTypesPolicy();
+    IN_TRUSTED_TYPES_POLICY++;
+    try {
+      return trustedTypesPolicy.createHTML(html3);
+    } finally {
+      IN_TRUSTED_TYPES_POLICY--;
+    }
+  };
+  const _signOutput = function _signOutput2(html3) {
+    return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(html3) : html3;
+  };
+  const _createTrustedScriptURL = function _createTrustedScriptURL2(scriptUrl) {
+    _assertNotInTrustedTypesPolicy();
+    IN_TRUSTED_TYPES_POLICY++;
+    try {
+      return trustedTypesPolicy.createScriptURL(scriptUrl);
+    } finally {
+      IN_TRUSTED_TYPES_POLICY--;
+    }
+  };
+  const _getDefaultTrustedTypesPolicy = function _getDefaultTrustedTypesPolicy2() {
+    if (!defaultTrustedTypesPolicyResolved) {
+      defaultTrustedTypesPolicy = _createTrustedTypesPolicy(trustedTypes, currentScript);
+      defaultTrustedTypesPolicyResolved = true;
+    }
+    return defaultTrustedTypesPolicy;
+  };
+  const _document = document2, implementation = _document.implementation, createNodeIterator = _document.createNodeIterator, createDocumentFragment = _document.createDocumentFragment, getElementsByTagName = _document.getElementsByTagName;
+  const importNode = originalDocument.importNode;
+  let hooks = _createHooksMap();
+  DOMPurify.isSupported = typeof entries === "function" && typeof getParentNode === "function" && implementation && implementation.createHTMLDocument !== void 0;
+  const MUSTACHE_EXPR$1 = MUSTACHE_EXPR, ERB_EXPR$1 = ERB_EXPR, TMPLIT_EXPR$1 = TMPLIT_EXPR, DATA_ATTR$1 = DATA_ATTR, ARIA_ATTR$1 = ARIA_ATTR, IS_SCRIPT_OR_DATA$1 = IS_SCRIPT_OR_DATA, ATTR_WHITESPACE$1 = ATTR_WHITESPACE, CUSTOM_ELEMENT$1 = CUSTOM_ELEMENT;
+  let IS_ALLOWED_URI$1 = IS_ALLOWED_URI;
+  let ALLOWED_TAGS = null;
+  const DEFAULT_ALLOWED_TAGS = addToSet({}, [
+    ...html$1,
+    ...svg$1,
+    ...svgFilters,
+    ...mathMl$1,
+    ...text
+  ]);
+  let ALLOWED_ATTR = null;
+  const DEFAULT_ALLOWED_ATTR = addToSet({}, [
+    ...html,
+    ...svg,
+    ...mathMl,
+    ...xml
+  ]);
+  let CUSTOM_ELEMENT_HANDLING = null;
+  let FORBID_TAGS = null;
+  let FORBID_ATTR = null;
+  const EXTRA_ELEMENT_HANDLING = Object.seal(create(null, {
+    tagCheck: {
+      writable: true,
+      configurable: false,
+      enumerable: true,
+      value: null
+    },
+    attributeCheck: {
+      writable: true,
+      configurable: false,
+      enumerable: true,
+      value: null
+    }
+  }));
+  let ALLOW_ARIA_ATTR = true;
+  let ALLOW_DATA_ATTR = true;
+  let ALLOW_UNKNOWN_PROTOCOLS = false;
+  let ALLOW_SELF_CLOSE_IN_ATTR = true;
+  let SAFE_FOR_TEMPLATES = false;
+  let SAFE_FOR_XML = true;
+  let WHOLE_DOCUMENT = false;
+  let SET_CONFIG = false;
+  let SET_CONFIG_ALLOWED_TAGS = null;
+  let SET_CONFIG_ALLOWED_ATTR = null;
+  let FORCE_BODY = false;
+  let RETURN_DOM = false;
+  let RETURN_DOM_FRAGMENT = false;
+  let RETURN_TRUSTED_TYPE = false;
+  let SANITIZE_DOM = true;
+  let SANITIZE_NAMED_PROPS = false;
+  const SANITIZE_NAMED_PROPS_PREFIX = "user-content-";
+  let KEEP_CONTENT = true;
+  let IN_PLACE = false;
+  let IN_PLACE_VISITED = null;
+  let IN_PLACE_RETURNS = null;
+  let USE_PROFILES = false;
+  let FORBID_CONTENTS = null;
+  const DEFAULT_FORBID_CONTENTS = addToSet({}, [
+    "annotation-xml",
+    "audio",
+    "colgroup",
+    "desc",
+    "foreignobject",
+    "head",
+    "iframe",
+    "math",
+    "mi",
+    "mn",
+    "mo",
+    "ms",
+    "mtext",
+    "noembed",
+    "noframes",
+    "noscript",
+    "plaintext",
+    "script",
+    "selectedcontent",
+    "style",
+    "svg",
+    "template",
+    "thead",
+    "title",
+    "video",
+    "xmp"
+  ]);
+  let DATA_URI_TAGS = null;
+  const DEFAULT_DATA_URI_TAGS = addToSet({}, [
+    "audio",
+    "video",
+    "img",
+    "source",
+    "image",
+    "track"
+  ]);
+  let URI_SAFE_ATTRIBUTES = null;
+  const DEFAULT_URI_SAFE_ATTRIBUTES = addToSet({}, [
+    "alt",
+    "class",
+    "for",
+    "id",
+    "label",
+    "name",
+    "pattern",
+    "placeholder",
+    "role",
+    "summary",
+    "title",
+    "value",
+    "style",
+    "xmlns"
+  ]);
+  const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
+  const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+  const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+  let NAMESPACE = HTML_NAMESPACE;
+  let IS_EMPTY_INPUT = false;
+  let ALLOWED_NAMESPACES = null;
+  const DEFAULT_ALLOWED_NAMESPACES = addToSet({}, [
+    MATHML_NAMESPACE,
+    SVG_NAMESPACE,
+    HTML_NAMESPACE
+  ], stringToString);
+  const DEFAULT_MATHML_TEXT_INTEGRATION_POINTS = freeze(addToSet({}, [
+    "mi",
+    "mo",
+    "mn",
+    "ms",
+    "mtext"
+  ]));
+  let MATHML_TEXT_INTEGRATION_POINTS = null;
+  const DEFAULT_HTML_INTEGRATION_POINTS = freeze(addToSet({}, ["annotation-xml"]));
+  let HTML_INTEGRATION_POINTS = null;
+  const DEFAULT_CUSTOM_ELEMENT_HANDLING = freeze(create(null));
+  const COMMON_SVG_AND_HTML_ELEMENTS = addToSet({}, [
+    "title",
+    "style",
+    "font",
+    "a",
+    "script"
+  ]);
+  let PARSER_MEDIA_TYPE = null;
+  const SUPPORTED_PARSER_MEDIA_TYPES = ["application/xhtml+xml", "text/html"];
+  const DEFAULT_PARSER_MEDIA_TYPE = "text/html";
+  let transformCaseFunc = null;
+  let CONFIG = null;
+  let ACTIVE_CONFIG = null;
+  const formElement = document2.createElement("form");
+  const isRegexOrFunction = function isRegexOrFunction2(testValue) {
+    return testValue instanceof RegExp || testValue instanceof Function;
+  };
+  const _parseConfig = function _parseConfig2() {
+    let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+    if (!cfg || typeof cfg !== "object") cfg = {};
+    cfg = clone(cfg);
+    PARSER_MEDIA_TYPE = SUPPORTED_PARSER_MEDIA_TYPES.indexOf(cfg.PARSER_MEDIA_TYPE) === -1 ? DEFAULT_PARSER_MEDIA_TYPE : cfg.PARSER_MEDIA_TYPE;
+    transformCaseFunc = PARSER_MEDIA_TYPE === "application/xhtml+xml" ? stringToString : stringToLowerCase;
+    ALLOWED_TAGS = _resolveSetOption(cfg, "ALLOWED_TAGS", DEFAULT_ALLOWED_TAGS, { transform: transformCaseFunc });
+    ALLOWED_ATTR = _resolveSetOption(cfg, "ALLOWED_ATTR", DEFAULT_ALLOWED_ATTR, { transform: transformCaseFunc });
+    ALLOWED_NAMESPACES = _resolveSetOption(cfg, "ALLOWED_NAMESPACES", DEFAULT_ALLOWED_NAMESPACES, { transform: stringToString });
+    URI_SAFE_ATTRIBUTES = _resolveSetOption(cfg, "ADD_URI_SAFE_ATTR", DEFAULT_URI_SAFE_ATTRIBUTES, {
+      transform: transformCaseFunc,
+      base: DEFAULT_URI_SAFE_ATTRIBUTES
+    });
+    DATA_URI_TAGS = _resolveSetOption(cfg, "ADD_DATA_URI_TAGS", DEFAULT_DATA_URI_TAGS, {
+      transform: transformCaseFunc,
+      base: DEFAULT_DATA_URI_TAGS
+    });
+    FORBID_CONTENTS = _resolveSetOption(cfg, "FORBID_CONTENTS", DEFAULT_FORBID_CONTENTS, { transform: transformCaseFunc });
+    FORBID_TAGS = _resolveSetOption(cfg, "FORBID_TAGS", create(null), { transform: transformCaseFunc });
+    FORBID_ATTR = _resolveSetOption(cfg, "FORBID_ATTR", create(null), { transform: transformCaseFunc });
+    USE_PROFILES = objectHasOwnProperty(cfg, "USE_PROFILES") ? cfg.USE_PROFILES && typeof cfg.USE_PROFILES === "object" ? clone(cfg.USE_PROFILES) : cfg.USE_PROFILES : false;
+    ALLOW_ARIA_ATTR = cfg.ALLOW_ARIA_ATTR !== false;
+    ALLOW_DATA_ATTR = cfg.ALLOW_DATA_ATTR !== false;
+    ALLOW_UNKNOWN_PROTOCOLS = cfg.ALLOW_UNKNOWN_PROTOCOLS || false;
+    ALLOW_SELF_CLOSE_IN_ATTR = cfg.ALLOW_SELF_CLOSE_IN_ATTR !== false;
+    SAFE_FOR_TEMPLATES = cfg.SAFE_FOR_TEMPLATES || false;
+    SAFE_FOR_XML = cfg.SAFE_FOR_XML !== false;
+    WHOLE_DOCUMENT = cfg.WHOLE_DOCUMENT || false;
+    RETURN_DOM = cfg.RETURN_DOM || false;
+    RETURN_DOM_FRAGMENT = cfg.RETURN_DOM_FRAGMENT || false;
+    RETURN_TRUSTED_TYPE = cfg.RETURN_TRUSTED_TYPE || false;
+    FORCE_BODY = cfg.FORCE_BODY || false;
+    SANITIZE_DOM = cfg.SANITIZE_DOM !== false;
+    SANITIZE_NAMED_PROPS = cfg.SANITIZE_NAMED_PROPS || false;
+    KEEP_CONTENT = cfg.KEEP_CONTENT !== false;
+    IN_PLACE = cfg.IN_PLACE || false;
+    IS_ALLOWED_URI$1 = isRegex(cfg.ALLOWED_URI_REGEXP) ? cfg.ALLOWED_URI_REGEXP : IS_ALLOWED_URI;
+    NAMESPACE = typeof cfg.NAMESPACE === "string" ? cfg.NAMESPACE : HTML_NAMESPACE;
+    MATHML_TEXT_INTEGRATION_POINTS = _resolveObjectOption(cfg, "MATHML_TEXT_INTEGRATION_POINTS", DEFAULT_MATHML_TEXT_INTEGRATION_POINTS);
+    HTML_INTEGRATION_POINTS = _resolveObjectOption(cfg, "HTML_INTEGRATION_POINTS", DEFAULT_HTML_INTEGRATION_POINTS);
+    const customElementHandling = _resolveObjectOption(cfg, "CUSTOM_ELEMENT_HANDLING", DEFAULT_CUSTOM_ELEMENT_HANDLING);
+    CUSTOM_ELEMENT_HANDLING = create(null);
+    if (objectHasOwnProperty(customElementHandling, "tagNameCheck") && isRegexOrFunction(customElementHandling.tagNameCheck)) CUSTOM_ELEMENT_HANDLING.tagNameCheck = customElementHandling.tagNameCheck;
+    if (objectHasOwnProperty(customElementHandling, "attributeNameCheck") && isRegexOrFunction(customElementHandling.attributeNameCheck)) CUSTOM_ELEMENT_HANDLING.attributeNameCheck = customElementHandling.attributeNameCheck;
+    if (objectHasOwnProperty(customElementHandling, "allowCustomizedBuiltInElements") && typeof customElementHandling.allowCustomizedBuiltInElements === "boolean") CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements = customElementHandling.allowCustomizedBuiltInElements;
+    seal(CUSTOM_ELEMENT_HANDLING);
+    if (SAFE_FOR_TEMPLATES) ALLOW_DATA_ATTR = false;
+    if (RETURN_DOM_FRAGMENT) RETURN_DOM = true;
+    if (USE_PROFILES) {
+      if ((objectHasOwnProperty(cfg, "ALLOWED_TAGS") || objectHasOwnProperty(cfg, "ALLOWED_ATTR")) && typeof console !== "undefined" && typeof console.warn === "function") console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together.");
+      ALLOWED_TAGS = addToSet({}, text);
+      ALLOWED_ATTR = create(null);
+      if (USE_PROFILES.html === true) {
+        addToSet(ALLOWED_TAGS, html$1);
+        addToSet(ALLOWED_ATTR, html);
+      }
+      if (USE_PROFILES.svg === true) {
+        addToSet(ALLOWED_TAGS, svg$1);
+        addToSet(ALLOWED_ATTR, svg);
+        addToSet(ALLOWED_ATTR, xml);
+      }
+      if (USE_PROFILES.svgFilters === true) {
+        addToSet(ALLOWED_TAGS, svgFilters);
+        addToSet(ALLOWED_ATTR, svg);
+        addToSet(ALLOWED_ATTR, xml);
+      }
+      if (USE_PROFILES.mathMl === true) {
+        addToSet(ALLOWED_TAGS, mathMl$1);
+        addToSet(ALLOWED_ATTR, mathMl);
+        addToSet(ALLOWED_ATTR, xml);
+      }
+    }
+    EXTRA_ELEMENT_HANDLING.tagCheck = null;
+    EXTRA_ELEMENT_HANDLING.attributeCheck = null;
+    if (objectHasOwnProperty(cfg, "ADD_TAGS")) {
+      if (typeof cfg.ADD_TAGS === "function") EXTRA_ELEMENT_HANDLING.tagCheck = cfg.ADD_TAGS;
+      else if (arrayIsArray(cfg.ADD_TAGS)) {
+        if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = cloneSet(ALLOWED_TAGS);
+        addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
+      }
+    }
+    if (objectHasOwnProperty(cfg, "ADD_ATTR")) {
+      if (typeof cfg.ADD_ATTR === "function") EXTRA_ELEMENT_HANDLING.attributeCheck = cfg.ADD_ATTR;
+      else if (arrayIsArray(cfg.ADD_ATTR)) {
+        if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = cloneSet(ALLOWED_ATTR);
+        addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
+      }
+    }
+    if (objectHasOwnProperty(cfg, "ADD_FORBID_CONTENTS") && arrayIsArray(cfg.ADD_FORBID_CONTENTS)) {
+      if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) FORBID_CONTENTS = cloneSet(FORBID_CONTENTS);
+      addToSet(FORBID_CONTENTS, cfg.ADD_FORBID_CONTENTS, transformCaseFunc);
+    }
+    if (KEEP_CONTENT) ALLOWED_TAGS["#text"] = true;
+    if (WHOLE_DOCUMENT) addToSet(ALLOWED_TAGS, [
+      "html",
+      "head",
+      "body"
+    ]);
+    if (ALLOWED_TAGS.table) {
+      ALLOWED_TAGS.tbody = true;
+      delete FORBID_TAGS.tbody;
+    }
+    if (cfg.TRUSTED_TYPES_POLICY) {
+      if (typeof cfg.TRUSTED_TYPES_POLICY.createHTML !== "function") throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
+      if (typeof cfg.TRUSTED_TYPES_POLICY.createScriptURL !== "function") throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
+      const previousTrustedTypesPolicy = trustedTypesPolicy;
+      trustedTypesPolicy = cfg.TRUSTED_TYPES_POLICY;
+      try {
+        emptyHTML = _createTrustedHTML("");
+      } catch (error) {
+        trustedTypesPolicy = previousTrustedTypesPolicy;
+        throw error;
+      }
+    } else if (cfg.TRUSTED_TYPES_POLICY === null) {
+      trustedTypesPolicy = void 0;
+      emptyHTML = "";
+    } else {
+      if (trustedTypesPolicy === void 0) trustedTypesPolicy = _getDefaultTrustedTypesPolicy();
+      if (trustedTypesPolicy && typeof emptyHTML === "string") emptyHTML = _createTrustedHTML("");
+    }
+    CONFIG = freeze(cfg);
+  };
+  const ALL_SVG_TAGS = addToSet({}, [
+    ...svg$1,
+    ...svgFilters,
+    ...svgDisallowed
+  ]);
+  const ALL_MATHML_TAGS = addToSet({}, [...mathMl$1, ...mathMlDisallowed]);
+  const _checkSvgNamespace = function _checkSvgNamespace2(tagName, parentNamespace, parentTagName) {
+    if (parentNamespace === HTML_NAMESPACE) return tagName === "svg";
+    if (parentNamespace === MATHML_NAMESPACE) return tagName === "svg" && (parentTagName === "annotation-xml" || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
+    return Boolean(ALL_SVG_TAGS[tagName]);
+  };
+  const _checkMathMlNamespace = function _checkMathMlNamespace2(tagName, parentNamespace, parentTagName) {
+    if (parentNamespace === HTML_NAMESPACE) return tagName === "math";
+    if (parentNamespace === SVG_NAMESPACE) return tagName === "math" && HTML_INTEGRATION_POINTS[parentTagName];
+    return Boolean(ALL_MATHML_TAGS[tagName]);
+  };
+  const _checkHtmlNamespace = function _checkHtmlNamespace2(tagName, parentNamespace, parentTagName) {
+    if (parentNamespace === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) return false;
+    if (parentNamespace === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) return false;
+    return !ALL_MATHML_TAGS[tagName] && (COMMON_SVG_AND_HTML_ELEMENTS[tagName] || !ALL_SVG_TAGS[tagName]);
+  };
+  const _checkValidNamespace = function _checkValidNamespace2(element) {
+    const elementNamespace = _readNamespaceURI(element);
+    const tagName = stringToLowerCase(_readNodeName(element));
+    const parentNode = getParentNode(element);
+    let parentNamespace = NAMESPACE;
+    let parentTagName = "template";
+    if (parentNode && _readNodeType(parentNode) === NODE_TYPE.element) {
+      parentNamespace = _readNamespaceURI(parentNode);
+      parentTagName = stringToLowerCase(_readNodeName(parentNode));
+    }
+    if (!ALLOWED_NAMESPACES[elementNamespace]) return false;
+    if (elementNamespace === SVG_NAMESPACE) return _checkSvgNamespace(tagName, parentNamespace, parentTagName);
+    if (elementNamespace === MATHML_NAMESPACE) return _checkMathMlNamespace(tagName, parentNamespace, parentTagName);
+    if (elementNamespace === HTML_NAMESPACE) return _checkHtmlNamespace(tagName, parentNamespace, parentTagName);
+    return PARSER_MEDIA_TYPE === "application/xhtml+xml";
+  };
+  const _forceRemove = function _forceRemove2(node) {
+    arrayPush(DOMPurify.removed, { element: node });
+    _unmarkVisited(node);
+    try {
+      getParentNode(node).removeChild(node);
+    } catch (_) {
+      remove(node);
+      if (!getParentNode(node)) throw typeErrorCreate("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
+    }
+  };
+  const _stripAttributeNode = function _stripAttributeNode2(element, attribute, name) {
+    try {
+      removeAttributeNode(element, attribute);
+    } catch (_) {
+      try {
+        element.removeAttribute(name);
+      } catch (_2) {
+      }
+    }
+  };
+  const _neutralizeRoot = function _neutralizeRoot2(root) {
+    _neutralizeSubtree(root);
+    const childNodes = getChildNodes(root);
+    if (childNodes) arrayForEach(arraySlice(childNodes), (child) => {
+      try {
+        removeChild(root, child);
+      } catch (_) {
+      }
+    });
+    if (_readNodeType(root) === NODE_TYPE.element) _stripAttributes(root, false);
+  };
+  const _removeAttribute = function _removeAttribute2(name, element, attr) {
+    if (!attr) try {
+      attr = element.getAttributeNode(name);
+    } catch (_) {
+      attr = null;
+    }
+    arrayPush(DOMPurify.removed, {
+      attribute: attr || null,
+      from: element
+    });
+    if (attr) _stripAttributeNode(element, attr, name);
+    else try {
+      element.removeAttribute(name);
+    } catch (_) {
+    }
+    if (name === "is") {
+      if (RETURN_DOM || RETURN_DOM_FRAGMENT) try {
+        _forceRemove(element);
+      } catch (_) {
+      }
+      else try {
+        element.setAttribute(name, "");
+      } catch (_) {
+      }
+    }
+  };
+  const _stripAttributes = function _stripAttributes2(element, keepAllowed) {
+    const attributes = getAttributes(element);
+    if (!attributes) return;
+    for (let i = attributes.length - 1; i >= 0; --i) {
+      const attribute = attributes[i];
+      const name = attribute && attribute.name;
+      if (typeof name === "string" && !(keepAllowed && ALLOWED_ATTR[transformCaseFunc(name)])) _stripAttributeNode(element, attribute, name);
+    }
+  };
+  const _walkTree = function _walkTree2(root, visit) {
+    let intoShadow = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
+    const stack = [root];
+    while (stack.length > 0) {
+      const node = stack.pop();
+      if (visit(node) === false) continue;
+      if (intoShadow && _readNodeType(node) === NODE_TYPE.element) {
+        const shadowRoot = getShadowRoot(node);
+        if (_isDocumentFragment(shadowRoot)) stack.push(shadowRoot);
+      }
+      const childNodes = getChildNodes(node);
+      if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push(childNodes[i]);
+    }
+  };
+  const _neutralizeSubtree = function _neutralizeSubtree2(root) {
+    _walkTree(root, (node) => {
+      if (_readNodeType(node) === NODE_TYPE.element) _stripAttributes(node, true);
+    });
+  };
+  const _collectLiveNodes = function _collectLiveNodes2(root) {
+    const nodes = [];
+    _walkTree(root, (node) => {
+      nodes.push(node);
+    }, true);
+    return nodes;
+  };
+  const _neutralizeEscapedElements = function _neutralizeEscapedElements2(root, before) {
+    const reachable = setCreate();
+    arrayForEach(_collectLiveNodes(root), (node) => {
+      if (_readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
+    });
+    arrayForEach(before, (node) => {
+      if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripAttributes(node, true);
+    });
+  };
+  const _neutralizeDiscarded = function _neutralizeDiscarded2(root, before) {
+    let rootRemoved = false;
+    arrayForEach(DOMPurify.removed, (entry) => {
+      if (entry.element) {
+        rootRemoved = rootRemoved || entry.element === root;
+        _neutralizeSubtree(entry.element);
+      }
+    });
+    _neutralizeEscapedElements(root, before);
+    return rootRemoved;
+  };
+  const _failClosed = function _failClosed2(root, before) {
+    _neutralizeRoot(root);
+    _neutralizeDiscarded(root, before);
+  };
+  const MAX_UNVISITED_ROUNDS = 8;
+  const _sanitizeUnvisitedNodes = function _sanitizeUnvisitedNodes2(root, before) {
+    const visited = IN_PLACE_VISITED;
+    let original = null;
+    const getOriginal = () => {
+      if (!original) {
+        original = setCreate();
+        arrayForEach(before, (beforeNode) => {
+          setAdd(original, beforeNode);
+        });
+      }
+      return original;
+    };
+    for (let round = 0; ; round++) {
+      const live = _collectLiveNodes(root);
+      const containers = [root];
+      let pending = false;
+      arrayForEach(live, (node) => {
+        if (_readNodeType(node) === NODE_TYPE.documentFragment) arrayPush(containers, node);
+        else if (!pending && !setHas(visited, node)) pending = setHas(getOriginal(), node);
+      });
+      if (!pending) return;
+      if (round >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
+      arrayForEach(containers, (container, index) => {
+        _sanitizeUnvisitedIn(container, index > 0, root, getOriginal());
+      });
+    }
+  };
+  const _sanitizeUnvisitedIn = function _sanitizeUnvisitedIn2(container, inShadow, root, original) {
+    const iterator = _createNodeIterator(container);
+    let node;
+    while (node = iterator.nextNode()) {
+      if (!setHas(original, node) || setHas(IN_PLACE_VISITED, node)) continue;
+      if (inShadow) _executeHooks(hooks.uponSanitizeShadowNode, node, null);
+      _sanitizeNode(node, root);
+    }
+  };
+  const _markVisited = function _markVisited2(node) {
+    if (!IN_PLACE_VISITED) return;
+    setAdd(IN_PLACE_VISITED, node);
+    const returns = mapGet(IN_PLACE_RETURNS, node);
+    if (returns === void 0) return;
+    if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
+    mapSet(IN_PLACE_RETURNS, node, returns + 1);
+  };
+  const _unmarkVisited = function _unmarkVisited2(node) {
+    if (!IN_PLACE_VISITED) return;
+    setDelete(IN_PLACE_VISITED, node);
+    if (mapGet(IN_PLACE_RETURNS, node) === void 0) mapSet(IN_PLACE_RETURNS, node, 0);
+  };
+  const _isPatchLinkageAttribute = function _isPatchLinkageAttribute2(lcName, lcTag) {
+    if (!SAFE_FOR_XML) return false;
+    if (lcName === "patchsrc") return true;
+    return lcName === "for" && lcTag !== "label" && lcTag !== "output";
+  };
+  const _neutralizePatchLinkage = function _neutralizePatchLinkage2(root) {
+    if (!SAFE_FOR_XML) return;
+    _walkTree(root, (node) => {
+      const nodeType = _readNodeType(node);
+      if (nodeType === NODE_TYPE.processingInstruction || nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, node.data)) {
+        try {
+          remove(node);
+        } catch (_) {
+        }
+        return false;
+      }
+      if (nodeType === NODE_TYPE.element) {
+        const element = node;
+        const lcTag = transformCaseFunc(_readNodeName(node));
+        try {
+          if (element.hasAttribute && element.hasAttribute("patchsrc")) element.removeAttribute("patchsrc");
+          if (element.hasAttribute && element.hasAttribute("for") && _isPatchLinkageAttribute("for", lcTag)) element.removeAttribute("for");
+        } catch (_) {
+        }
+      }
+      return true;
+    });
+  };
+  const _initDocument = function _initDocument2(dirty) {
+    let doc = null;
+    let leadingWhitespace = null;
+    if (FORCE_BODY) dirty = "<remove></remove>" + dirty;
+    else {
+      const matches = stringMatch(dirty, LEADING_WHITESPACE);
+      leadingWhitespace = matches && matches[0];
+    }
+    if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + "</body></html>";
+    const dirtyPayload = trustedTypesPolicy ? _createTrustedHTML(dirty) : dirty;
+    if (NAMESPACE === HTML_NAMESPACE) try {
+      doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
+    } catch (_) {
+    }
+    if (!doc || !doc.documentElement) {
+      doc = implementation.createDocument(NAMESPACE, "template", null);
+      try {
+        doc.documentElement.innerHTML = IS_EMPTY_INPUT ? emptyHTML : dirtyPayload;
+      } catch (_) {
+      }
+    }
+    const body = doc.body || doc.documentElement;
+    if (dirty && leadingWhitespace) body.insertBefore(document2.createTextNode(leadingWhitespace), body.childNodes[0] || null);
+    if (NAMESPACE === HTML_NAMESPACE) return getElementsByTagName.call(doc, WHOLE_DOCUMENT ? "html" : "body")[0];
+    return WHOLE_DOCUMENT ? doc.documentElement : body;
+  };
+  const _createNodeIterator = function _createNodeIterator2(root) {
+    let characterDataOnly = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
+    const doc = getOwnerDocument ? getOwnerDocument(root) : root.ownerDocument;
+    return createNodeIterator.call(doc || root, root, (characterDataOnly ? 0 : NodeFilter.SHOW_ELEMENT) | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
+  };
+  const _stripTemplateExpressions = function _stripTemplateExpressions2(value) {
+    value = stringReplace(value, MUSTACHE_EXPR$1, " ");
+    value = stringReplace(value, ERB_EXPR$1, " ");
+    value = stringReplace(value, TMPLIT_EXPR$1, " ");
+    return value;
+  };
+  const _scrubTemplateExpressions2 = function _scrubTemplateExpressions(node) {
+    var _node$querySelectorAl;
+    _scrubOwnCharacterData(node);
+    const templates = (_node$querySelectorAl = node.querySelectorAll) === null || _node$querySelectorAl === void 0 ? void 0 : _node$querySelectorAl.call(node, "template");
+    if (templates) arrayForEach(templates, (tmpl) => {
+      if (_isDocumentFragment(tmpl.content)) _scrubTemplateExpressions2(tmpl.content);
+    });
+  };
+  const TABLE_STRUCTURE = "table,tbody,thead,tfoot,tr,colgroup";
+  const TABLE_CONTENT = addToSet({}, [
+    "caption",
+    "colgroup",
+    "col",
+    "thead",
+    "tbody",
+    "tfoot",
+    "tr",
+    "td",
+    "th",
+    "style",
+    "script",
+    "template"
+  ]);
+  const _fosterTableContent = function _fosterTableContent2(root) {
+    var _root$querySelectorAl;
+    if (PARSER_MEDIA_TYPE === "application/xhtml+xml") return;
+    const structures = (_root$querySelectorAl = root.querySelectorAll) === null || _root$querySelectorAl === void 0 ? void 0 : _root$querySelectorAl.call(root, TABLE_STRUCTURE);
+    if (!structures || structures.length === 0) return;
+    arrayForEach(structures, (structure) => {
+      arrayForEach(arraySlice(getChildNodes(structure)), (child) => {
+        const nodeType = _readNodeType(child);
+        if (!(nodeType === NODE_TYPE.text ? regExpTest(NON_WHITESPACE, child.data) : nodeType === NODE_TYPE.element && !TABLE_CONTENT[stringToLowerCase(_readNodeName(child))])) return;
+        let table = structure;
+        while (table && stringToLowerCase(_readNodeName(table)) !== "table") table = table === root ? null : getParentNode(table);
+        const tableParent = table && table !== root ? getParentNode(table) : null;
+        if (tableParent) try {
+          tableParent.insertBefore(child, table);
+        } catch (_) {
+        }
+      });
+    });
+  };
+  const _scrubOwnCharacterData = function _scrubOwnCharacterData2(node) {
+    _fosterTableContent(node);
+    node.normalize();
+    const walker = _createNodeIterator(node, true);
+    let previousText = null;
+    let currentNode = walker.nextNode();
+    while (currentNode) {
+      let data = currentNode.data;
+      if (regExpTest(NUL, data)) {
+        data = stringReplace(data, NUL, "");
+        currentNode.data = data;
+      }
+      if (regExpTest(TMPL_MARKER, data)) {
+        data = _stripTemplateExpressions(data);
+        currentNode.data = data;
+      }
+      if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
+        if (previousText) {
+          const tail = previousText.data;
+          const boundary = tail[tail.length - 1] + data[0];
+          if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data[0]);
+        }
+        previousText = currentNode;
+      }
+      currentNode = walker.nextNode();
+    }
+  };
+  const _isClobbered = function _isClobbered2(element) {
+    const realTagName = getNodeName ? getNodeName(element) : null;
+    if (typeof realTagName !== "string") return false;
+    if (transformCaseFunc(realTagName) !== "form") return false;
+    return typeof element.nodeName !== "string" || typeof element.textContent !== "string" || typeof element.removeChild !== "function" || element.attributes !== getAttributes(element) || typeof element.removeAttribute !== "function" || typeof element.removeAttributeNode !== "function" || typeof element.getAttributeNode !== "function" || typeof element.setAttribute !== "function" || typeof element.namespaceURI !== "string" || typeof element.insertBefore !== "function" || typeof element.hasChildNodes !== "function" || element.nodeType !== getNodeType(element) || element.childNodes !== getChildNodes(element);
+  };
+  const _nodeTypeOf = function _nodeTypeOf2(value) {
+    if (!getNodeType || typeof value !== "object" || value === null) return null;
+    try {
+      const nodeType = getNodeType(value);
+      return typeof nodeType === "number" ? nodeType : null;
+    } catch (_) {
+      return null;
+    }
+  };
+  const _isDocumentFragment = function _isDocumentFragment2(value) {
+    return _nodeTypeOf(value) === NODE_TYPE.documentFragment;
+  };
+  const _isNode = function _isNode2(value) {
+    return _nodeTypeOf(value) !== null;
+  };
+  function _executeHooks(hooks2, currentNode, data) {
+    if (hooks2.length === 0) return;
+    arrayForEach(hooks2, (hook) => {
+      hook.call(DOMPurify, currentNode, data, CONFIG);
+    });
+  }
+  const _isMalformedElement = function _isMalformedElement2(currentNode, tagName) {
+    const isVoid = Boolean(VOID_ELEMENTS[tagName]);
+    const literal = Boolean(LITERAL_TEXT_ELEMENTS[tagName]);
+    if (!isVoid && !literal && !ESCAPABLE_TEXT_ELEMENTS[tagName]) return false;
+    if (_readNamespaceURI(currentNode) !== HTML_NAMESPACE) return false;
+    if (isVoid) return currentNode.hasChildNodes();
+    if (_isNode(currentNode.firstElementChild)) return true;
+    return literal && typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent);
+  };
+  const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName, nodeType) {
+    if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
+    if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && _isMalformedElement(currentNode, tagName)) return true;
+    if (nodeType === NODE_TYPE.processingInstruction) return true;
+    if (SAFE_FOR_XML && nodeType === NODE_TYPE.comment && regExpTest(COMMENT_UNSAFE, currentNode.data)) return true;
+    return false;
+  };
+  const _matchesNameCheck = function _matchesNameCheck2(check, name) {
+    if (check instanceof RegExp) return regExpTest(check, name);
+    if (check instanceof Function) {
+      for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
+      return Boolean(check(name, ...args));
+    }
+    return false;
+  };
+  const _sanitizeDisallowedNode = function _sanitizeDisallowedNode2(currentNode, tagName, root) {
+    if (!FORBID_TAGS[tagName] && _isBasicCustomElement(tagName) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, tagName)) return false;
+    if (KEEP_CONTENT && !FORBID_CONTENTS[tagName] && !FORBID_CONTENTS[stringToLowerCase(tagName)]) {
+      const parentNode = getParentNode(currentNode);
+      const childNodes = getChildNodes(currentNode);
+      if (childNodes && parentNode) {
+        const childCount = childNodes.length;
+        for (let i = childCount - 1; i >= 0; --i) {
+          const hoisted = currentNode === root ? cloneNode(childNodes[i], true) : childNodes[i];
+          parentNode.insertBefore(hoisted, getNextSibling(currentNode));
+        }
+      }
+    }
+    _forceRemove(currentNode);
+    return true;
+  };
+  const _forkSharedAllowlist = function _forkSharedAllowlist2(hookList, set, defaultSet, setConfigSet) {
+    if (hookList.length === 0) return set;
+    return set === defaultSet || set === setConfigSet ? cloneSet(set) : set;
+  };
+  const _handleHookDetachedNode = function _handleHookDetachedNode2(currentNode, root) {
+    if (currentNode === root || getParentNode(currentNode) !== null) return false;
+    if (IN_PLACE) _neutralizeSubtree(currentNode);
+    _unmarkVisited(currentNode);
+    return true;
+  };
+  const _sanitizeElements = function _sanitizeElements2(currentNode, root) {
+    _markVisited(currentNode);
+    _executeHooks(hooks.beforeSanitizeElements, currentNode, null);
+    if (_handleHookDetachedNode(currentNode, root)) return true;
+    if (_isClobbered(currentNode)) {
+      _forceRemove(currentNode);
+      return true;
+    }
+    const tagName = transformCaseFunc(_readNodeName(currentNode));
+    const nodeType = _readNodeType(currentNode);
+    ALLOWED_TAGS = _forkSharedAllowlist(hooks.uponSanitizeElement, ALLOWED_TAGS, DEFAULT_ALLOWED_TAGS, SET_CONFIG_ALLOWED_TAGS);
+    _executeHooks(hooks.uponSanitizeElement, currentNode, {
+      tagName,
+      allowedTags: ALLOWED_TAGS
+    });
+    if (_handleHookDetachedNode(currentNode, root)) return true;
+    if (_isUnsafeNode(currentNode, tagName, nodeType)) {
+      _forceRemove(currentNode);
+      return true;
+    }
+    if ((FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
+    if (nodeType === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
+      _forceRemove(currentNode);
+      return true;
+    }
+    if ((tagName === "noscript" || tagName === "noembed" || tagName === "noframes") && regExpTest(FALLBACK_TAG_CLOSE, currentNode.innerHTML)) {
+      _forceRemove(currentNode);
+      return true;
+    }
+    if (SAFE_FOR_TEMPLATES && nodeType === NODE_TYPE.text) {
+      const text2 = currentNode.textContent;
+      const content = _stripTemplateExpressions(text2);
+      if (text2 !== content) {
+        arrayPush(DOMPurify.removed, { element: currentNode.cloneNode() });
+        currentNode.textContent = content;
+      }
+    }
+    _executeHooks(hooks.afterSanitizeElements, currentNode, null);
+    return _handleHookDetachedNode(currentNode, root);
+  };
+  const _isValidAttribute = function _isValidAttribute2(lcTag, lcName, value) {
+    if (FORBID_ATTR[lcName]) return false;
+    if (_isPatchLinkageAttribute(lcName, lcTag)) return false;
+    if (SANITIZE_DOM && (lcName === "id" || lcName === "name") && (value in document2 || value in formElement)) return false;
+    const nameIsPermitted = ALLOWED_ATTR[lcName] || EXTRA_ELEMENT_HANDLING.attributeCheck instanceof Function && EXTRA_ELEMENT_HANDLING.attributeCheck(lcName, lcTag);
+    if (ALLOW_DATA_ATTR && regExpTest(DATA_ATTR$1, lcName)) return true;
+    if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR$1, lcName)) return true;
+    if (!nameIsPermitted) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
+    if (URI_SAFE_ATTRIBUTES[lcName]) return true;
+    const compactValue = stringReplace(value, ATTR_WHITESPACE$1, "");
+    if (regExpTest(IS_ALLOWED_URI$1, compactValue)) return true;
+    if ((lcName === "src" || lcName === "xlink:href" || lcName === "href") && lcTag !== "script" && stringIndexOf(value, "data:") === 0 && DATA_URI_TAGS[lcTag]) return true;
+    if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA$1, compactValue)) return true;
+    return !value;
+  };
+  const RESERVED_CUSTOM_ELEMENT_NAMES = addToSet({}, [
+    "annotation-xml",
+    "color-profile",
+    "font-face",
+    "font-face-format",
+    "font-face-name",
+    "font-face-src",
+    "font-face-uri",
+    "missing-glyph"
+  ]);
+  const _isBasicCustomElement = function _isBasicCustomElement2(tagName) {
+    return !RESERVED_CUSTOM_ELEMENT_NAMES[stringToLowerCase(tagName)] && regExpTest(CUSTOM_ELEMENT$1, tagName);
+  };
+  const _applyTrustedTypesToAttribute = function _applyTrustedTypesToAttribute2(lcTag, lcName, namespaceURI, value) {
+    if (trustedTypesPolicy && typeof trustedTypes === "object" && typeof trustedTypes.getAttributeType === "function" && !namespaceURI) switch (trustedTypes.getAttributeType(lcTag, lcName)) {
+      case "TrustedHTML":
+        return _createTrustedHTML(value);
+      case "TrustedScriptURL":
+        return _createTrustedScriptURL(value);
+    }
+    return value;
+  };
+  const _setAttributeValue = function _setAttributeValue2(currentNode, name, namespaceURI, value) {
+    try {
+      if (namespaceURI) currentNode.setAttributeNS(namespaceURI, name, value);
+      else currentNode.setAttribute(name, value);
+      if (_isClobbered(currentNode)) {
+        _forceRemove(currentNode);
+        return false;
+      }
+      return true;
+    } catch (_) {
+      _removeAttribute(name, currentNode);
+      return false;
+    }
+  };
+  const _isUnsafeAttributeValue = function _isUnsafeAttributeValue2(name, value) {
+    if (SAFE_FOR_XML && regExpTest(ATTR_VALUE_BREAKOUT, value)) return true;
+    return stringToLowerCase(name) === "attributename" && stringIndexOf(value, "href") !== -1;
+  };
+  const _sanitizeAttributes = function _sanitizeAttributes2(currentNode, root) {
+    _executeHooks(hooks.beforeSanitizeAttributes, currentNode, null);
+    if (_handleHookDetachedNode(currentNode, root)) return;
+    const attributes = _readAttributes(currentNode);
+    if (!attributes || _isClobbered(currentNode)) return;
+    ALLOWED_ATTR = _forkSharedAllowlist(hooks.uponSanitizeAttribute, ALLOWED_ATTR, DEFAULT_ALLOWED_ATTR, SET_CONFIG_ALLOWED_ATTR);
+    const hookEvent = {
+      attrName: "",
+      attrValue: "",
+      keepAttr: true,
+      allowedAttributes: ALLOWED_ATTR,
+      forceKeepAttr: void 0
+    };
+    let l = attributes.length;
+    const lcTag = transformCaseFunc(_readNodeName(currentNode));
+    while (l--) {
+      const attr = attributes[l];
+      if (!attr) continue;
+      const name = attr.name, namespaceURI = attr.namespaceURI, attrValue = attr.value;
+      const lcName = transformCaseFunc(name);
+      const initValue = attrValue;
+      let value = name === "value" ? initValue : stringTrim(initValue);
+      let recreatedNamedProp = false;
+      hookEvent.attrName = lcName;
+      hookEvent.attrValue = value;
+      hookEvent.keepAttr = true;
+      hookEvent.forceKeepAttr = void 0;
+      _executeHooks(hooks.uponSanitizeAttribute, currentNode, hookEvent);
+      value = hookEvent.attrValue;
+      if (SANITIZE_NAMED_PROPS && (lcName === "id" || lcName === "name") && stringIndexOf(value, SANITIZE_NAMED_PROPS_PREFIX) !== 0) {
+        _removeAttribute(name, currentNode, attr);
+        value = SANITIZE_NAMED_PROPS_PREFIX + value;
+        recreatedNamedProp = true;
+      }
+      if (_isUnsafeAttributeValue(name, value)) {
+        _removeAttribute(name, currentNode, attr);
+        continue;
+      }
+      if (hookEvent.forceKeepAttr) continue;
+      if (!hookEvent.keepAttr) {
+        _removeAttribute(name, currentNode, attr);
+        continue;
+      }
+      if (!ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value)) {
+        _removeAttribute(name, currentNode, attr);
+        continue;
+      }
+      if (SAFE_FOR_TEMPLATES) value = _stripTemplateExpressions(value);
+      if (!_isValidAttribute(lcTag, lcName, value)) {
+        _removeAttribute(name, currentNode, attr);
+        continue;
+      }
+      value = _applyTrustedTypesToAttribute(lcTag, lcName, namespaceURI, value);
+      if (value !== initValue) {
+        if (_setAttributeValue(currentNode, name, namespaceURI, value) && recreatedNamedProp) arrayPop(DOMPurify.removed);
+      }
+    }
+    _executeHooks(hooks.afterSanitizeAttributes, currentNode, null);
+    _handleHookDetachedNode(currentNode, root);
+  };
+  const _sanitizeNode = function _sanitizeNode2(node, root) {
+    _sanitizeElements(node, root);
+    _sanitizeAttributes(node, root);
+    if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
+  };
+  const _sanitizeShadowDOM2 = function _sanitizeShadowDOM(fragment) {
+    let shadowNode = null;
+    const shadowIterator = _createNodeIterator(fragment);
+    _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
+    while (shadowNode = shadowIterator.nextNode()) {
+      _executeHooks(hooks.uponSanitizeShadowNode, shadowNode, null);
+      _sanitizeNode(shadowNode, fragment);
+      if (_readNodeType(shadowNode) === NODE_TYPE.element) {
+        const innerSr = getShadowRoot(shadowNode);
+        if (_isDocumentFragment(innerSr)) {
+          _sanitizeAttachedShadowRoots(innerSr);
+          _sanitizeShadowDOM2(innerSr);
+        }
+      }
+    }
+    if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(fragment);
+    _executeHooks(hooks.afterSanitizeShadowDOM, fragment, null);
+  };
+  const _sanitizeAttachedShadowRoots = function _sanitizeAttachedShadowRoots2(root) {
+    const stack = [{
+      node: root,
+      shadow: null
+    }];
+    while (stack.length > 0) {
+      const item = stack.pop();
+      if (item.shadow) {
+        _sanitizeShadowDOM2(item.shadow);
+        continue;
+      }
+      const node = item.node;
+      const isElement = _readNodeType(node) === NODE_TYPE.element;
+      const childNodes = getChildNodes(node);
+      if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push({
+        node: childNodes[i],
+        shadow: null
+      });
+      if (isElement) {
+        const rootName = getNodeName ? getNodeName(node) : null;
+        if (typeof rootName === "string" && transformCaseFunc(rootName) === "template") {
+          const content = node.content;
+          if (_isDocumentFragment(content)) stack.push({
+            node: content,
+            shadow: null
+          });
+        }
+      }
+      if (isElement) {
+        const sr = getShadowRoot(node);
+        if (_isDocumentFragment(sr)) stack.push({
+          node: null,
+          shadow: sr
+        }, {
+          node: sr,
+          shadow: null
+        });
+      }
+    }
+  };
+  const _sanitize = function _sanitize2(dirty) {
+    let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+    let body = null;
+    let importedNode = null;
+    let currentNode = null;
+    let returnNode = null;
+    IS_EMPTY_INPUT = !dirty;
+    if (IS_EMPTY_INPUT) dirty = "<!-->";
+    if (typeof dirty !== "string" && !_isNode(dirty)) {
+      dirty = stringifyValue(dirty);
+      if (typeof dirty !== "string") throw typeErrorCreate("dirty is not a string, aborting");
+    }
+    if (!DOMPurify.isSupported) return dirty;
+    if (SET_CONFIG) {
+      ALLOWED_TAGS = SET_CONFIG_ALLOWED_TAGS;
+      ALLOWED_ATTR = SET_CONFIG_ALLOWED_ATTR;
+    } else _parseConfig(cfg);
+    ACTIVE_CONFIG = CONFIG;
+    DOMPurify.removed = [];
+    const inPlace = IN_PLACE && typeof dirty !== "string" && _isNode(dirty);
+    let inPlaceNodes = [];
+    const outerVisited = IN_PLACE_VISITED;
+    const outerReturns = IN_PLACE_RETURNS;
+    if (inPlace) {
+      _neutralizePatchLinkage(dirty);
+      inPlaceNodes = _collectLiveNodes(dirty);
+      const nn = _readNodeName(dirty);
+      if (typeof nn === "string") {
+        const tagName = transformCaseFunc(nn);
+        if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
+          _failClosed(dirty, inPlaceNodes);
+          throw typeErrorCreate("root node is forbidden and cannot be sanitized in-place");
+        }
+      }
+      if (_isClobbered(dirty)) {
+        _failClosed(dirty, inPlaceNodes);
+        throw typeErrorCreate("root node is clobbered and cannot be sanitized in-place");
+      }
+      IN_PLACE_VISITED = setCreate();
+      IN_PLACE_RETURNS = mapCreate();
+    } else if (_isNode(dirty)) {
+      body = _initDocument("<!---->");
+      importedNode = body.ownerDocument.importNode(dirty, true);
+      if (importedNode.nodeType === NODE_TYPE.element && importedNode.nodeName === "BODY") body = importedNode;
+      else if (importedNode.nodeName === "HTML") body = importedNode;
+      else body.appendChild(importedNode);
+      _sanitizeAttachedShadowRoots(body);
+    } else {
+      if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return _signOutput(dirty);
+      body = _initDocument(dirty);
+      if (!body) return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : "";
+    }
+    if (body && FORCE_BODY) _forceRemove(body.firstChild);
+    const walkRoot = inPlace ? dirty : body;
+    try {
+      if (inPlace) _sanitizeAttachedShadowRoots(dirty);
+      const nodeIterator = _createNodeIterator(walkRoot);
+      while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
+      if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
+    } catch (error) {
+      if (inPlace) _failClosed(dirty, inPlaceNodes);
+      throw error;
+    } finally {
+      IN_PLACE_VISITED = outerVisited;
+      IN_PLACE_RETURNS = outerReturns;
+    }
+    if (inPlace) {
+      if (_neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
+      if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(dirty);
+      return dirty;
+    }
+    if (RETURN_DOM) {
+      if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(body);
+      if (RETURN_DOM_FRAGMENT) {
+        returnNode = createDocumentFragment.call(body.ownerDocument);
+        while (body.firstChild) returnNode.appendChild(body.firstChild);
+      } else returnNode = body;
+      if (ALLOWED_ATTR.shadowroot || ALLOWED_ATTR.shadowrootmode) returnNode = importNode.call(originalDocument, returnNode, true);
+      return returnNode;
+    }
+    if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(body);
+    let serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;
+    if (WHOLE_DOCUMENT && ALLOWED_TAGS["!doctype"] && body.ownerDocument && body.ownerDocument.doctype && body.ownerDocument.doctype.name && regExpTest(DOCTYPE_NAME, body.ownerDocument.doctype.name)) serializedHTML = "<!DOCTYPE " + body.ownerDocument.doctype.name + ">\n" + serializedHTML;
+    return _signOutput(serializedHTML);
+  };
+  DOMPurify.sanitize = function(dirty) {
+    let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+    const outerConfig = ACTIVE_CONFIG;
+    const outerTags = ALLOWED_TAGS;
+    const outerAttr = ALLOWED_ATTR;
+    const outerRemoved = DOMPurify.removed;
+    ACTIVE_CONFIG = null;
+    try {
+      return _sanitize(dirty, cfg);
+    } finally {
+      ACTIVE_CONFIG = outerConfig;
+      if (outerConfig) {
+        if (!SET_CONFIG) _parseConfig(outerConfig);
+        ALLOWED_TAGS = outerTags;
+        ALLOWED_ATTR = outerAttr;
+        DOMPurify.removed = outerRemoved;
+      }
+    }
+  };
+  DOMPurify.setConfig = function() {
+    let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+    _parseConfig(cfg);
+    SET_CONFIG = true;
+    SET_CONFIG_ALLOWED_TAGS = ALLOWED_TAGS;
+    SET_CONFIG_ALLOWED_ATTR = ALLOWED_ATTR;
+  };
+  DOMPurify.clearConfig = function() {
+    CONFIG = null;
+    SET_CONFIG = false;
+    SET_CONFIG_ALLOWED_TAGS = null;
+    SET_CONFIG_ALLOWED_ATTR = null;
+    trustedTypesPolicy = defaultTrustedTypesPolicy;
+    emptyHTML = "";
+  };
+  DOMPurify.isValidAttribute = function(tag2, attr, value) {
+    if (!CONFIG) _parseConfig({});
+    const lcTag = transformCaseFunc(tag2);
+    const lcName = transformCaseFunc(attr);
+    if (typeof value === "string" && (_isUnsafeAttributeValue(attr, value) || !ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value))) return false;
+    return _isValidAttribute(lcTag, lcName, value);
+  };
+  DOMPurify.addHook = function(entryPoint, hookFunction) {
+    if (typeof hookFunction !== "function") return;
+    if (!objectHasOwnProperty(hooks, entryPoint)) return;
+    arrayPush(hooks[entryPoint], hookFunction);
+  };
+  DOMPurify.removeHook = function(entryPoint, hookFunction) {
+    if (!objectHasOwnProperty(hooks, entryPoint)) return;
+    if (hookFunction !== void 0) {
+      const index = arrayLastIndexOf(hooks[entryPoint], hookFunction);
+      return index === -1 ? void 0 : arraySplice(hooks[entryPoint], index, 1)[0];
+    }
+    return arrayPop(hooks[entryPoint]);
+  };
+  DOMPurify.removeHooks = function(entryPoint) {
+    if (!objectHasOwnProperty(hooks, entryPoint)) return;
+    hooks[entryPoint] = [];
+  };
+  DOMPurify.removeAllHooks = function() {
+    hooks = _createHooksMap();
+  };
+  return DOMPurify;
+}
+var purify_default = createDOMPurify();
+
+// node_modules/marked/lib/marked.esm.js
+function _getDefaults() {
+  return {
+    async: false,
+    breaks: false,
+    extensions: null,
+    gfm: true,
+    hooks: null,
+    pedantic: false,
+    renderer: null,
+    silent: false,
+    tokenizer: null,
+    walkTokens: null
+  };
+}
+var _defaults = _getDefaults();
+function changeDefaults(newDefaults) {
+  _defaults = newDefaults;
+}
+var noopTest = { exec: () => null };
+function edit(regex, opt = "") {
+  let source = typeof regex === "string" ? regex : regex.source;
+  const obj = {
+    replace: (name, val) => {
+      let valSource = typeof val === "string" ? val : val.source;
+      valSource = valSource.replace(other.caret, "$1");
+      source = source.replace(name, valSource);
+      return obj;
+    },
+    getRegex: () => {
+      return new RegExp(source, opt);
+    }
+  };
+  return obj;
+}
+var other = {
+  codeRemoveIndent: /^(?: {1,4}| {0,3}\t)/gm,
+  outputLinkReplace: /\\([\[\]])/g,
+  indentCodeCompensation: /^(\s+)(?:```)/,
+  beginningSpace: /^\s+/,
+  endingHash: /#$/,
+  startingSpaceChar: /^ /,
+  endingSpaceChar: / $/,
+  nonSpaceChar: /[^ ]/,
+  newLineCharGlobal: /\n/g,
+  tabCharGlobal: /\t/g,
+  multipleSpaceGlobal: /\s+/g,
+  blankLine: /^[ \t]*$/,
+  doubleBlankLine: /\n[ \t]*\n[ \t]*$/,
+  blockquoteStart: /^ {0,3}>/,
+  blockquoteSetextReplace: /\n {0,3}((?:=+|-+) *)(?=\n|$)/g,
+  blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm,
+  listReplaceTabs: /^\t+/,
+  listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g,
+  listIsTask: /^\[[ xX]\] /,
+  listReplaceTask: /^\[[ xX]\] +/,
+  anyLine: /\n.*\n/,
+  hrefBrackets: /^<(.*)>$/,
+  tableDelimiter: /[:|]/,
+  tableAlignChars: /^\||\| *$/g,
+  tableRowBlankLine: /\n[ \t]*$/,
+  tableAlignRight: /^ *-+: *$/,
+  tableAlignCenter: /^ *:-+: *$/,
+  tableAlignLeft: /^ *:-+ *$/,
+  startATag: /^<a /i,
+  endATag: /^<\/a>/i,
+  startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i,
+  endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i,
+  startAngleBracket: /^</,
+  endAngleBracket: />$/,
+  pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/,
+  unicodeAlphaNumeric: /[\p{L}\p{N}]/u,
+  escapeTest: /[&<>"']/,
+  escapeReplace: /[&<>"']/g,
+  escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,
+  escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,
+  unescapeTest: /&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/ig,
+  caret: /(^|[^\[])\^/g,
+  percentDecode: /%25/g,
+  findPipe: /\|/g,
+  splitPipe: / \|/,
+  slashPipe: /\\\|/g,
+  carriageReturn: /\r\n|\r/g,
+  spaceLine: /^ +$/gm,
+  notSpaceStart: /^\S*/,
+  endingNewline: /\n$/,
+  listItemRegex: (bull) => new RegExp(`^( {0,3}${bull})((?:[	 ][^\\n]*)?(?:\\n|$))`),
+  nextBulletRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`),
+  hrRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),
+  fencesBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:\`\`\`|~~~)`),
+  headingBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}#`),
+  htmlBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}<(?:[a-z].*>|!--)`, "i")
+};
+var newline = /^(?:[ \t]*(?:\n|$))+/;
+var blockCode = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/;
+var fences = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/;
+var hr = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/;
+var heading = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/;
+var bullet = /(?:[*+-]|\d{1,9}[.)])/;
+var lheadingCore = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/;
+var lheading = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/\|table/g, "").getRegex();
+var lheadingGfm = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex();
+var _paragraph = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/;
+var blockText = /^[^\n]+/;
+var _blockLabel = /(?!\s*\])(?:\\.|[^\[\]\\])+/;
+var def = edit(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", _blockLabel).replace("title", /(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex();
+var list = edit(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g, bullet).getRegex();
+var _tag = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
+var _comment = /<!--(?:-?>|[\s\S]*?(?:-->|$))/;
+var html2 = edit(
+  "^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))",
+  "i"
+).replace("comment", _comment).replace("tag", _tag).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex();
+var paragraph = edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
+var blockquote = edit(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph", paragraph).getRegex();
+var blockNormal = {
+  blockquote,
+  code: blockCode,
+  def,
+  fences,
+  heading,
+  hr,
+  html: html2,
+  lheading,
+  list,
+  newline,
+  paragraph,
+  table: noopTest,
+  text: blockText
+};
+var gfmTable = edit(
+  "^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)"
+).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
+var blockGfm = {
+  ...blockNormal,
+  lheading: lheadingGfm,
+  table: gfmTable,
+  paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", gfmTable).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex()
+};
+var blockPedantic = {
+  ...blockNormal,
+  html: edit(
+    `^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`
+  ).replace("comment", _comment).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),
+  def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,
+  heading: /^(#{1,6})(.*)(?:\n+|$)/,
+  fences: noopTest,
+  // fences not supported
+  lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,
+  paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " *#{1,6} *[^\n]").replace("lheading", lheading).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").getRegex()
+};
+var escape = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/;
+var inlineCode = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/;
+var br = /^( {2,}|\\)\n(?!\s*$)/;
+var inlineText = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/;
+var _punctuation = /[\p{P}\p{S}]/u;
+var _punctuationOrSpace = /[\s\p{P}\p{S}]/u;
+var _notPunctuationOrSpace = /[^\s\p{P}\p{S}]/u;
+var punctuation = edit(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, _punctuationOrSpace).getRegex();
+var _punctuationGfmStrongEm = /(?!~)[\p{P}\p{S}]/u;
+var _punctuationOrSpaceGfmStrongEm = /(?!~)[\s\p{P}\p{S}]/u;
+var _notPunctuationOrSpaceGfmStrongEm = /(?:[^\s\p{P}\p{S}]|~)/u;
+var blockSkip = /\[[^[\]]*?\]\((?:\\.|[^\\\(\)]|\((?:\\.|[^\\\(\)])*\))*\)|`[^`]*?`|<[^<>]*?>/g;
+var emStrongLDelimCore = /^(?:\*+(?:((?!\*)punct)|[^\s*]))|^_+(?:((?!_)punct)|([^\s_]))/;
+var emStrongLDelim = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuation).getRegex();
+var emStrongLDelimGfm = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuationGfmStrongEm).getRegex();
+var emStrongRDelimAstCore = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)";
+var emStrongRDelimAst = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
+var emStrongRDelimAstGfm = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpaceGfmStrongEm).replace(/punctSpace/g, _punctuationOrSpaceGfmStrongEm).replace(/punct/g, _punctuationGfmStrongEm).getRegex();
+var emStrongRDelimUnd = edit(
+  "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)",
+  "gu"
+).replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
+var anyPunctuation = edit(/\\(punct)/, "gu").replace(/punct/g, _punctuation).getRegex();
+var autolink = edit(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex();
+var _inlineComment = edit(_comment).replace("(?:-->|$)", "-->").getRegex();
+var tag = edit(
+  "^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>"
+).replace("comment", _inlineComment).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex();
+var _inlineLabel = /(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/;
+var link = edit(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]*(?:\n[ \t]*)?)(title))?\s*\)/).replace("label", _inlineLabel).replace("href", /<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title", /"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex();
+var reflink = edit(/^!?\[(label)\]\[(ref)\]/).replace("label", _inlineLabel).replace("ref", _blockLabel).getRegex();
+var nolink = edit(/^!?\[(ref)\](?:\[\])?/).replace("ref", _blockLabel).getRegex();
+var reflinkSearch = edit("reflink|nolink(?!\\()", "g").replace("reflink", reflink).replace("nolink", nolink).getRegex();
+var inlineNormal = {
+  _backpedal: noopTest,
+  // only used for GFM url
+  anyPunctuation,
+  autolink,
+  blockSkip,
+  br,
+  code: inlineCode,
+  del: noopTest,
+  emStrongLDelim,
+  emStrongRDelimAst,
+  emStrongRDelimUnd,
+  escape,
+  link,
+  nolink,
+  punctuation,
+  reflink,
+  reflinkSearch,
+  tag,
+  text: inlineText,
+  url: noopTest
+};
+var inlinePedantic = {
+  ...inlineNormal,
+  link: edit(/^!?\[(label)\]\((.*?)\)/).replace("label", _inlineLabel).getRegex(),
+  reflink: edit(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _inlineLabel).getRegex()
+};
+var inlineGfm = {
+  ...inlineNormal,
+  emStrongRDelimAst: emStrongRDelimAstGfm,
+  emStrongLDelim: emStrongLDelimGfm,
+  url: edit(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/, "i").replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),
+  _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,
+  del: /^(~~?)(?=[^\s~])((?:\\.|[^\\])*?(?:\\.|[^\s~\\]))\1(?=[^~]|$)/,
+  text: /^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/
+};
+var inlineBreaks = {
+  ...inlineGfm,
+  br: edit(br).replace("{2,}", "*").getRegex(),
+  text: edit(inlineGfm.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex()
+};
+var block = {
+  normal: blockNormal,
+  gfm: blockGfm,
+  pedantic: blockPedantic
+};
+var inline = {
+  normal: inlineNormal,
+  gfm: inlineGfm,
+  breaks: inlineBreaks,
+  pedantic: inlinePedantic
+};
+var escapeReplacements = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+};
+var getEscapeReplacement = (ch) => escapeReplacements[ch];
+function escape2(html22, encode) {
+  if (encode) {
+    if (other.escapeTest.test(html22)) {
+      return html22.replace(other.escapeReplace, getEscapeReplacement);
+    }
+  } else {
+    if (other.escapeTestNoEncode.test(html22)) {
+      return html22.replace(other.escapeReplaceNoEncode, getEscapeReplacement);
+    }
+  }
+  return html22;
+}
+function cleanUrl(href) {
+  try {
+    href = encodeURI(href).replace(other.percentDecode, "%");
+  } catch {
+    return null;
+  }
+  return href;
+}
+function splitCells(tableRow, count) {
+  const row = tableRow.replace(other.findPipe, (match, offset, str) => {
+    let escaped = false;
+    let curr = offset;
+    while (--curr >= 0 && str[curr] === "\\") escaped = !escaped;
+    if (escaped) {
+      return "|";
+    } else {
+      return " |";
+    }
+  }), cells = row.split(other.splitPipe);
+  let i = 0;
+  if (!cells[0].trim()) {
+    cells.shift();
+  }
+  if (cells.length > 0 && !cells.at(-1)?.trim()) {
+    cells.pop();
+  }
+  if (count) {
+    if (cells.length > count) {
+      cells.splice(count);
+    } else {
+      while (cells.length < count) cells.push("");
+    }
+  }
+  for (; i < cells.length; i++) {
+    cells[i] = cells[i].trim().replace(other.slashPipe, "|");
+  }
+  return cells;
+}
+function rtrim(str, c, invert) {
+  const l = str.length;
+  if (l === 0) {
+    return "";
+  }
+  let suffLen = 0;
+  while (suffLen < l) {
+    const currChar = str.charAt(l - suffLen - 1);
+    if (currChar === c && !invert) {
+      suffLen++;
+    } else if (currChar !== c && invert) {
+      suffLen++;
+    } else {
+      break;
+    }
+  }
+  return str.slice(0, l - suffLen);
+}
+function findClosingBracket(str, b) {
+  if (str.indexOf(b[1]) === -1) {
+    return -1;
+  }
+  let level = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === "\\") {
+      i++;
+    } else if (str[i] === b[0]) {
+      level++;
+    } else if (str[i] === b[1]) {
+      level--;
+      if (level < 0) {
+        return i;
+      }
+    }
+  }
+  if (level > 0) {
+    return -2;
+  }
+  return -1;
+}
+function outputLink(cap, link2, raw, lexer2, rules) {
+  const href = link2.href;
+  const title = link2.title || null;
+  const text2 = cap[1].replace(rules.other.outputLinkReplace, "$1");
+  lexer2.state.inLink = true;
+  const token = {
+    type: cap[0].charAt(0) === "!" ? "image" : "link",
+    raw,
+    href,
+    title,
+    text: text2,
+    tokens: lexer2.inlineTokens(text2)
+  };
+  lexer2.state.inLink = false;
+  return token;
+}
+function indentCodeCompensation(raw, text2, rules) {
+  const matchIndentToCode = raw.match(rules.other.indentCodeCompensation);
+  if (matchIndentToCode === null) {
+    return text2;
+  }
+  const indentToCode = matchIndentToCode[1];
+  return text2.split("\n").map((node) => {
+    const matchIndentInNode = node.match(rules.other.beginningSpace);
+    if (matchIndentInNode === null) {
+      return node;
+    }
+    const [indentInNode] = matchIndentInNode;
+    if (indentInNode.length >= indentToCode.length) {
+      return node.slice(indentToCode.length);
+    }
+    return node;
+  }).join("\n");
+}
+var _Tokenizer = class {
+  options;
+  rules;
+  // set by the lexer
+  lexer;
+  // set by the lexer
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  space(src) {
+    const cap = this.rules.block.newline.exec(src);
+    if (cap && cap[0].length > 0) {
+      return {
+        type: "space",
+        raw: cap[0]
+      };
+    }
+  }
+  code(src) {
+    const cap = this.rules.block.code.exec(src);
+    if (cap) {
+      const text2 = cap[0].replace(this.rules.other.codeRemoveIndent, "");
+      return {
+        type: "code",
+        raw: cap[0],
+        codeBlockStyle: "indented",
+        text: !this.options.pedantic ? rtrim(text2, "\n") : text2
+      };
+    }
+  }
+  fences(src) {
+    const cap = this.rules.block.fences.exec(src);
+    if (cap) {
+      const raw = cap[0];
+      const text2 = indentCodeCompensation(raw, cap[3] || "", this.rules);
+      return {
+        type: "code",
+        raw,
+        lang: cap[2] ? cap[2].trim().replace(this.rules.inline.anyPunctuation, "$1") : cap[2],
+        text: text2
+      };
+    }
+  }
+  heading(src) {
+    const cap = this.rules.block.heading.exec(src);
+    if (cap) {
+      let text2 = cap[2].trim();
+      if (this.rules.other.endingHash.test(text2)) {
+        const trimmed = rtrim(text2, "#");
+        if (this.options.pedantic) {
+          text2 = trimmed.trim();
+        } else if (!trimmed || this.rules.other.endingSpaceChar.test(trimmed)) {
+          text2 = trimmed.trim();
+        }
+      }
+      return {
+        type: "heading",
+        raw: cap[0],
+        depth: cap[1].length,
+        text: text2,
+        tokens: this.lexer.inline(text2)
+      };
+    }
+  }
+  hr(src) {
+    const cap = this.rules.block.hr.exec(src);
+    if (cap) {
+      return {
+        type: "hr",
+        raw: rtrim(cap[0], "\n")
+      };
+    }
+  }
+  blockquote(src) {
+    const cap = this.rules.block.blockquote.exec(src);
+    if (cap) {
+      let lines = rtrim(cap[0], "\n").split("\n");
+      let raw = "";
+      let text2 = "";
+      const tokens = [];
+      while (lines.length > 0) {
+        let inBlockquote = false;
+        const currentLines = [];
+        let i;
+        for (i = 0; i < lines.length; i++) {
+          if (this.rules.other.blockquoteStart.test(lines[i])) {
+            currentLines.push(lines[i]);
+            inBlockquote = true;
+          } else if (!inBlockquote) {
+            currentLines.push(lines[i]);
+          } else {
+            break;
+          }
+        }
+        lines = lines.slice(i);
+        const currentRaw = currentLines.join("\n");
+        const currentText = currentRaw.replace(this.rules.other.blockquoteSetextReplace, "\n    $1").replace(this.rules.other.blockquoteSetextReplace2, "");
+        raw = raw ? `${raw}
+${currentRaw}` : currentRaw;
+        text2 = text2 ? `${text2}
+${currentText}` : currentText;
+        const top = this.lexer.state.top;
+        this.lexer.state.top = true;
+        this.lexer.blockTokens(currentText, tokens, true);
+        this.lexer.state.top = top;
+        if (lines.length === 0) {
+          break;
+        }
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "code") {
+          break;
+        } else if (lastToken?.type === "blockquote") {
+          const oldToken = lastToken;
+          const newText = oldToken.raw + "\n" + lines.join("\n");
+          const newToken = this.blockquote(newText);
+          tokens[tokens.length - 1] = newToken;
+          raw = raw.substring(0, raw.length - oldToken.raw.length) + newToken.raw;
+          text2 = text2.substring(0, text2.length - oldToken.text.length) + newToken.text;
+          break;
+        } else if (lastToken?.type === "list") {
+          const oldToken = lastToken;
+          const newText = oldToken.raw + "\n" + lines.join("\n");
+          const newToken = this.list(newText);
+          tokens[tokens.length - 1] = newToken;
+          raw = raw.substring(0, raw.length - lastToken.raw.length) + newToken.raw;
+          text2 = text2.substring(0, text2.length - oldToken.raw.length) + newToken.raw;
+          lines = newText.substring(tokens.at(-1).raw.length).split("\n");
+          continue;
+        }
+      }
+      return {
+        type: "blockquote",
+        raw,
+        tokens,
+        text: text2
+      };
+    }
+  }
+  list(src) {
+    let cap = this.rules.block.list.exec(src);
+    if (cap) {
+      let bull = cap[1].trim();
+      const isordered = bull.length > 1;
+      const list2 = {
+        type: "list",
+        raw: "",
+        ordered: isordered,
+        start: isordered ? +bull.slice(0, -1) : "",
+        loose: false,
+        items: []
+      };
+      bull = isordered ? `\\d{1,9}\\${bull.slice(-1)}` : `\\${bull}`;
+      if (this.options.pedantic) {
+        bull = isordered ? bull : "[*+-]";
+      }
+      const itemRegex = this.rules.other.listItemRegex(bull);
+      let endsWithBlankLine = false;
+      while (src) {
+        let endEarly = false;
+        let raw = "";
+        let itemContents = "";
+        if (!(cap = itemRegex.exec(src))) {
+          break;
+        }
+        if (this.rules.block.hr.test(src)) {
+          break;
+        }
+        raw = cap[0];
+        src = src.substring(raw.length);
+        let line = cap[2].split("\n", 1)[0].replace(this.rules.other.listReplaceTabs, (t) => " ".repeat(3 * t.length));
+        let nextLine = src.split("\n", 1)[0];
+        let blankLine = !line.trim();
+        let indent = 0;
+        if (this.options.pedantic) {
+          indent = 2;
+          itemContents = line.trimStart();
+        } else if (blankLine) {
+          indent = cap[1].length + 1;
+        } else {
+          indent = cap[2].search(this.rules.other.nonSpaceChar);
+          indent = indent > 4 ? 1 : indent;
+          itemContents = line.slice(indent);
+          indent += cap[1].length;
+        }
+        if (blankLine && this.rules.other.blankLine.test(nextLine)) {
+          raw += nextLine + "\n";
+          src = src.substring(nextLine.length + 1);
+          endEarly = true;
+        }
+        if (!endEarly) {
+          const nextBulletRegex = this.rules.other.nextBulletRegex(indent);
+          const hrRegex = this.rules.other.hrRegex(indent);
+          const fencesBeginRegex = this.rules.other.fencesBeginRegex(indent);
+          const headingBeginRegex = this.rules.other.headingBeginRegex(indent);
+          const htmlBeginRegex = this.rules.other.htmlBeginRegex(indent);
+          while (src) {
+            const rawLine = src.split("\n", 1)[0];
+            let nextLineWithoutTabs;
+            nextLine = rawLine;
+            if (this.options.pedantic) {
+              nextLine = nextLine.replace(this.rules.other.listReplaceNesting, "  ");
+              nextLineWithoutTabs = nextLine;
+            } else {
+              nextLineWithoutTabs = nextLine.replace(this.rules.other.tabCharGlobal, "    ");
+            }
+            if (fencesBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (headingBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (htmlBeginRegex.test(nextLine)) {
+              break;
+            }
+            if (nextBulletRegex.test(nextLine)) {
+              break;
+            }
+            if (hrRegex.test(nextLine)) {
+              break;
+            }
+            if (nextLineWithoutTabs.search(this.rules.other.nonSpaceChar) >= indent || !nextLine.trim()) {
+              itemContents += "\n" + nextLineWithoutTabs.slice(indent);
+            } else {
+              if (blankLine) {
+                break;
+              }
+              if (line.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4) {
+                break;
+              }
+              if (fencesBeginRegex.test(line)) {
+                break;
+              }
+              if (headingBeginRegex.test(line)) {
+                break;
+              }
+              if (hrRegex.test(line)) {
+                break;
+              }
+              itemContents += "\n" + nextLine;
+            }
+            if (!blankLine && !nextLine.trim()) {
+              blankLine = true;
+            }
+            raw += rawLine + "\n";
+            src = src.substring(rawLine.length + 1);
+            line = nextLineWithoutTabs.slice(indent);
+          }
+        }
+        if (!list2.loose) {
+          if (endsWithBlankLine) {
+            list2.loose = true;
+          } else if (this.rules.other.doubleBlankLine.test(raw)) {
+            endsWithBlankLine = true;
+          }
+        }
+        let istask = null;
+        let ischecked;
+        if (this.options.gfm) {
+          istask = this.rules.other.listIsTask.exec(itemContents);
+          if (istask) {
+            ischecked = istask[0] !== "[ ] ";
+            itemContents = itemContents.replace(this.rules.other.listReplaceTask, "");
+          }
+        }
+        list2.items.push({
+          type: "list_item",
+          raw,
+          task: !!istask,
+          checked: ischecked,
+          loose: false,
+          text: itemContents,
+          tokens: []
+        });
+        list2.raw += raw;
+      }
+      const lastItem = list2.items.at(-1);
+      if (lastItem) {
+        lastItem.raw = lastItem.raw.trimEnd();
+        lastItem.text = lastItem.text.trimEnd();
+      } else {
+        return;
+      }
+      list2.raw = list2.raw.trimEnd();
+      for (let i = 0; i < list2.items.length; i++) {
+        this.lexer.state.top = false;
+        list2.items[i].tokens = this.lexer.blockTokens(list2.items[i].text, []);
+        if (!list2.loose) {
+          const spacers = list2.items[i].tokens.filter((t) => t.type === "space");
+          const hasMultipleLineBreaks = spacers.length > 0 && spacers.some((t) => this.rules.other.anyLine.test(t.raw));
+          list2.loose = hasMultipleLineBreaks;
+        }
+      }
+      if (list2.loose) {
+        for (let i = 0; i < list2.items.length; i++) {
+          list2.items[i].loose = true;
+        }
+      }
+      return list2;
+    }
+  }
+  html(src) {
+    const cap = this.rules.block.html.exec(src);
+    if (cap) {
+      const token = {
+        type: "html",
+        block: true,
+        raw: cap[0],
+        pre: cap[1] === "pre" || cap[1] === "script" || cap[1] === "style",
+        text: cap[0]
+      };
+      return token;
+    }
+  }
+  def(src) {
+    const cap = this.rules.block.def.exec(src);
+    if (cap) {
+      const tag2 = cap[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal, " ");
+      const href = cap[2] ? cap[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "";
+      const title = cap[3] ? cap[3].substring(1, cap[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : cap[3];
+      return {
+        type: "def",
+        tag: tag2,
+        raw: cap[0],
+        href,
+        title
+      };
+    }
+  }
+  table(src) {
+    const cap = this.rules.block.table.exec(src);
+    if (!cap) {
+      return;
+    }
+    if (!this.rules.other.tableDelimiter.test(cap[2])) {
+      return;
+    }
+    const headers = splitCells(cap[1]);
+    const aligns = cap[2].replace(this.rules.other.tableAlignChars, "").split("|");
+    const rows = cap[3]?.trim() ? cap[3].replace(this.rules.other.tableRowBlankLine, "").split("\n") : [];
+    const item = {
+      type: "table",
+      raw: cap[0],
+      header: [],
+      align: [],
+      rows: []
+    };
+    if (headers.length !== aligns.length) {
+      return;
+    }
+    for (const align of aligns) {
+      if (this.rules.other.tableAlignRight.test(align)) {
+        item.align.push("right");
+      } else if (this.rules.other.tableAlignCenter.test(align)) {
+        item.align.push("center");
+      } else if (this.rules.other.tableAlignLeft.test(align)) {
+        item.align.push("left");
+      } else {
+        item.align.push(null);
+      }
+    }
+    for (let i = 0; i < headers.length; i++) {
+      item.header.push({
+        text: headers[i],
+        tokens: this.lexer.inline(headers[i]),
+        header: true,
+        align: item.align[i]
+      });
+    }
+    for (const row of rows) {
+      item.rows.push(splitCells(row, item.header.length).map((cell, i) => {
+        return {
+          text: cell,
+          tokens: this.lexer.inline(cell),
+          header: false,
+          align: item.align[i]
+        };
+      }));
+    }
+    return item;
+  }
+  lheading(src) {
+    const cap = this.rules.block.lheading.exec(src);
+    if (cap) {
+      return {
+        type: "heading",
+        raw: cap[0],
+        depth: cap[2].charAt(0) === "=" ? 1 : 2,
+        text: cap[1],
+        tokens: this.lexer.inline(cap[1])
+      };
+    }
+  }
+  paragraph(src) {
+    const cap = this.rules.block.paragraph.exec(src);
+    if (cap) {
+      const text2 = cap[1].charAt(cap[1].length - 1) === "\n" ? cap[1].slice(0, -1) : cap[1];
+      return {
+        type: "paragraph",
+        raw: cap[0],
+        text: text2,
+        tokens: this.lexer.inline(text2)
+      };
+    }
+  }
+  text(src) {
+    const cap = this.rules.block.text.exec(src);
+    if (cap) {
+      return {
+        type: "text",
+        raw: cap[0],
+        text: cap[0],
+        tokens: this.lexer.inline(cap[0])
+      };
+    }
+  }
+  escape(src) {
+    const cap = this.rules.inline.escape.exec(src);
+    if (cap) {
+      return {
+        type: "escape",
+        raw: cap[0],
+        text: cap[1]
+      };
+    }
+  }
+  tag(src) {
+    const cap = this.rules.inline.tag.exec(src);
+    if (cap) {
+      if (!this.lexer.state.inLink && this.rules.other.startATag.test(cap[0])) {
+        this.lexer.state.inLink = true;
+      } else if (this.lexer.state.inLink && this.rules.other.endATag.test(cap[0])) {
+        this.lexer.state.inLink = false;
+      }
+      if (!this.lexer.state.inRawBlock && this.rules.other.startPreScriptTag.test(cap[0])) {
+        this.lexer.state.inRawBlock = true;
+      } else if (this.lexer.state.inRawBlock && this.rules.other.endPreScriptTag.test(cap[0])) {
+        this.lexer.state.inRawBlock = false;
+      }
+      return {
+        type: "html",
+        raw: cap[0],
+        inLink: this.lexer.state.inLink,
+        inRawBlock: this.lexer.state.inRawBlock,
+        block: false,
+        text: cap[0]
+      };
+    }
+  }
+  link(src) {
+    const cap = this.rules.inline.link.exec(src);
+    if (cap) {
+      const trimmedUrl = cap[2].trim();
+      if (!this.options.pedantic && this.rules.other.startAngleBracket.test(trimmedUrl)) {
+        if (!this.rules.other.endAngleBracket.test(trimmedUrl)) {
+          return;
+        }
+        const rtrimSlash = rtrim(trimmedUrl.slice(0, -1), "\\");
+        if ((trimmedUrl.length - rtrimSlash.length) % 2 === 0) {
+          return;
+        }
+      } else {
+        const lastParenIndex = findClosingBracket(cap[2], "()");
+        if (lastParenIndex === -2) {
+          return;
+        }
+        if (lastParenIndex > -1) {
+          const start = cap[0].indexOf("!") === 0 ? 5 : 4;
+          const linkLen = start + cap[1].length + lastParenIndex;
+          cap[2] = cap[2].substring(0, lastParenIndex);
+          cap[0] = cap[0].substring(0, linkLen).trim();
+          cap[3] = "";
+        }
+      }
+      let href = cap[2];
+      let title = "";
+      if (this.options.pedantic) {
+        const link2 = this.rules.other.pedanticHrefTitle.exec(href);
+        if (link2) {
+          href = link2[1];
+          title = link2[3];
+        }
+      } else {
+        title = cap[3] ? cap[3].slice(1, -1) : "";
+      }
+      href = href.trim();
+      if (this.rules.other.startAngleBracket.test(href)) {
+        if (this.options.pedantic && !this.rules.other.endAngleBracket.test(trimmedUrl)) {
+          href = href.slice(1);
+        } else {
+          href = href.slice(1, -1);
+        }
+      }
+      return outputLink(cap, {
+        href: href ? href.replace(this.rules.inline.anyPunctuation, "$1") : href,
+        title: title ? title.replace(this.rules.inline.anyPunctuation, "$1") : title
+      }, cap[0], this.lexer, this.rules);
+    }
+  }
+  reflink(src, links) {
+    let cap;
+    if ((cap = this.rules.inline.reflink.exec(src)) || (cap = this.rules.inline.nolink.exec(src))) {
+      const linkString = (cap[2] || cap[1]).replace(this.rules.other.multipleSpaceGlobal, " ");
+      const link2 = links[linkString.toLowerCase()];
+      if (!link2) {
+        const text2 = cap[0].charAt(0);
+        return {
+          type: "text",
+          raw: text2,
+          text: text2
+        };
+      }
+      return outputLink(cap, link2, cap[0], this.lexer, this.rules);
+    }
+  }
+  emStrong(src, maskedSrc, prevChar = "") {
+    let match = this.rules.inline.emStrongLDelim.exec(src);
+    if (!match) return;
+    if (match[3] && prevChar.match(this.rules.other.unicodeAlphaNumeric)) return;
+    const nextChar = match[1] || match[2] || "";
+    if (!nextChar || !prevChar || this.rules.inline.punctuation.exec(prevChar)) {
+      const lLength = [...match[0]].length - 1;
+      let rDelim, rLength, delimTotal = lLength, midDelimTotal = 0;
+      const endReg = match[0][0] === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd;
+      endReg.lastIndex = 0;
+      maskedSrc = maskedSrc.slice(-1 * src.length + lLength);
+      while ((match = endReg.exec(maskedSrc)) != null) {
+        rDelim = match[1] || match[2] || match[3] || match[4] || match[5] || match[6];
+        if (!rDelim) continue;
+        rLength = [...rDelim].length;
+        if (match[3] || match[4]) {
+          delimTotal += rLength;
+          continue;
+        } else if (match[5] || match[6]) {
+          if (lLength % 3 && !((lLength + rLength) % 3)) {
+            midDelimTotal += rLength;
+            continue;
+          }
+        }
+        delimTotal -= rLength;
+        if (delimTotal > 0) continue;
+        rLength = Math.min(rLength, rLength + delimTotal + midDelimTotal);
+        const lastCharLength = [...match[0]][0].length;
+        const raw = src.slice(0, lLength + match.index + lastCharLength + rLength);
+        if (Math.min(lLength, rLength) % 2) {
+          const text22 = raw.slice(1, -1);
+          return {
+            type: "em",
+            raw,
+            text: text22,
+            tokens: this.lexer.inlineTokens(text22)
+          };
+        }
+        const text2 = raw.slice(2, -2);
+        return {
+          type: "strong",
+          raw,
+          text: text2,
+          tokens: this.lexer.inlineTokens(text2)
+        };
+      }
+    }
+  }
+  codespan(src) {
+    const cap = this.rules.inline.code.exec(src);
+    if (cap) {
+      let text2 = cap[2].replace(this.rules.other.newLineCharGlobal, " ");
+      const hasNonSpaceChars = this.rules.other.nonSpaceChar.test(text2);
+      const hasSpaceCharsOnBothEnds = this.rules.other.startingSpaceChar.test(text2) && this.rules.other.endingSpaceChar.test(text2);
+      if (hasNonSpaceChars && hasSpaceCharsOnBothEnds) {
+        text2 = text2.substring(1, text2.length - 1);
+      }
+      return {
+        type: "codespan",
+        raw: cap[0],
+        text: text2
+      };
+    }
+  }
+  br(src) {
+    const cap = this.rules.inline.br.exec(src);
+    if (cap) {
+      return {
+        type: "br",
+        raw: cap[0]
+      };
+    }
+  }
+  del(src) {
+    const cap = this.rules.inline.del.exec(src);
+    if (cap) {
+      return {
+        type: "del",
+        raw: cap[0],
+        text: cap[2],
+        tokens: this.lexer.inlineTokens(cap[2])
+      };
+    }
+  }
+  autolink(src) {
+    const cap = this.rules.inline.autolink.exec(src);
+    if (cap) {
+      let text2, href;
+      if (cap[2] === "@") {
+        text2 = cap[1];
+        href = "mailto:" + text2;
+      } else {
+        text2 = cap[1];
+        href = text2;
+      }
+      return {
+        type: "link",
+        raw: cap[0],
+        text: text2,
+        href,
+        tokens: [
+          {
+            type: "text",
+            raw: text2,
+            text: text2
+          }
+        ]
+      };
+    }
+  }
+  url(src) {
+    let cap;
+    if (cap = this.rules.inline.url.exec(src)) {
+      let text2, href;
+      if (cap[2] === "@") {
+        text2 = cap[0];
+        href = "mailto:" + text2;
+      } else {
+        let prevCapZero;
+        do {
+          prevCapZero = cap[0];
+          cap[0] = this.rules.inline._backpedal.exec(cap[0])?.[0] ?? "";
+        } while (prevCapZero !== cap[0]);
+        text2 = cap[0];
+        if (cap[1] === "www.") {
+          href = "http://" + cap[0];
+        } else {
+          href = cap[0];
+        }
+      }
+      return {
+        type: "link",
+        raw: cap[0],
+        text: text2,
+        href,
+        tokens: [
+          {
+            type: "text",
+            raw: text2,
+            text: text2
+          }
+        ]
+      };
+    }
+  }
+  inlineText(src) {
+    const cap = this.rules.inline.text.exec(src);
+    if (cap) {
+      const escaped = this.lexer.state.inRawBlock;
+      return {
+        type: "text",
+        raw: cap[0],
+        text: cap[0],
+        escaped
+      };
+    }
+  }
+};
+var _Lexer = class __Lexer {
+  tokens;
+  options;
+  state;
+  tokenizer;
+  inlineQueue;
+  constructor(options2) {
+    this.tokens = [];
+    this.tokens.links = /* @__PURE__ */ Object.create(null);
+    this.options = options2 || _defaults;
+    this.options.tokenizer = this.options.tokenizer || new _Tokenizer();
+    this.tokenizer = this.options.tokenizer;
+    this.tokenizer.options = this.options;
+    this.tokenizer.lexer = this;
+    this.inlineQueue = [];
+    this.state = {
+      inLink: false,
+      inRawBlock: false,
+      top: true
+    };
+    const rules = {
+      other,
+      block: block.normal,
+      inline: inline.normal
+    };
+    if (this.options.pedantic) {
+      rules.block = block.pedantic;
+      rules.inline = inline.pedantic;
+    } else if (this.options.gfm) {
+      rules.block = block.gfm;
+      if (this.options.breaks) {
+        rules.inline = inline.breaks;
+      } else {
+        rules.inline = inline.gfm;
+      }
+    }
+    this.tokenizer.rules = rules;
+  }
+  /**
+   * Expose Rules
+   */
+  static get rules() {
+    return {
+      block,
+      inline
+    };
+  }
+  /**
+   * Static Lex Method
+   */
+  static lex(src, options2) {
+    const lexer2 = new __Lexer(options2);
+    return lexer2.lex(src);
+  }
+  /**
+   * Static Lex Inline Method
+   */
+  static lexInline(src, options2) {
+    const lexer2 = new __Lexer(options2);
+    return lexer2.inlineTokens(src);
+  }
+  /**
+   * Preprocessing
+   */
+  lex(src) {
+    src = src.replace(other.carriageReturn, "\n");
+    this.blockTokens(src, this.tokens);
+    for (let i = 0; i < this.inlineQueue.length; i++) {
+      const next = this.inlineQueue[i];
+      this.inlineTokens(next.src, next.tokens);
+    }
+    this.inlineQueue = [];
+    return this.tokens;
+  }
+  blockTokens(src, tokens = [], lastParagraphClipped = false) {
+    if (this.options.pedantic) {
+      src = src.replace(other.tabCharGlobal, "    ").replace(other.spaceLine, "");
+    }
+    while (src) {
+      let token;
+      if (this.options.extensions?.block?.some((extTokenizer) => {
+        if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
+          src = src.substring(token.raw.length);
+          tokens.push(token);
+          return true;
+        }
+        return false;
+      })) {
+        continue;
+      }
+      if (token = this.tokenizer.space(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (token.raw.length === 1 && lastToken !== void 0) {
+          lastToken.raw += "\n";
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.code(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.fences(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.heading(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.hr(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.blockquote(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.list(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.html(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.def(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.raw;
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else if (!this.tokens.links[token.tag]) {
+          this.tokens.links[token.tag] = {
+            href: token.href,
+            title: token.title
+          };
+        }
+        continue;
+      }
+      if (token = this.tokenizer.table(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.lheading(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      let cutSrc = src;
+      if (this.options.extensions?.startBlock) {
+        let startIndex = Infinity;
+        const tempSrc = src.slice(1);
+        let tempStart;
+        this.options.extensions.startBlock.forEach((getStartIndex) => {
+          tempStart = getStartIndex.call({ lexer: this }, tempSrc);
+          if (typeof tempStart === "number" && tempStart >= 0) {
+            startIndex = Math.min(startIndex, tempStart);
+          }
+        });
+        if (startIndex < Infinity && startIndex >= 0) {
+          cutSrc = src.substring(0, startIndex + 1);
+        }
+      }
+      if (this.state.top && (token = this.tokenizer.paragraph(cutSrc))) {
+        const lastToken = tokens.at(-1);
+        if (lastParagraphClipped && lastToken?.type === "paragraph") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.pop();
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        lastParagraphClipped = cutSrc.length !== src.length;
+        src = src.substring(token.raw.length);
+        continue;
+      }
+      if (token = this.tokenizer.text(src)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "text") {
+          lastToken.raw += "\n" + token.raw;
+          lastToken.text += "\n" + token.text;
+          this.inlineQueue.pop();
+          this.inlineQueue.at(-1).src = lastToken.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (src) {
+        const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
+        if (this.options.silent) {
+          console.error(errMsg);
+          break;
+        } else {
+          throw new Error(errMsg);
+        }
+      }
+    }
+    this.state.top = true;
+    return tokens;
+  }
+  inline(src, tokens = []) {
+    this.inlineQueue.push({ src, tokens });
+    return tokens;
+  }
+  /**
+   * Lexing/Compiling
+   */
+  inlineTokens(src, tokens = []) {
+    let maskedSrc = src;
+    let match = null;
+    if (this.tokens.links) {
+      const links = Object.keys(this.tokens.links);
+      if (links.length > 0) {
+        while ((match = this.tokenizer.rules.inline.reflinkSearch.exec(maskedSrc)) != null) {
+          if (links.includes(match[0].slice(match[0].lastIndexOf("[") + 1, -1))) {
+            maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex);
+          }
+        }
+      }
+    }
+    while ((match = this.tokenizer.rules.inline.anyPunctuation.exec(maskedSrc)) != null) {
+      maskedSrc = maskedSrc.slice(0, match.index) + "++" + maskedSrc.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);
+    }
+    while ((match = this.tokenizer.rules.inline.blockSkip.exec(maskedSrc)) != null) {
+      maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);
+    }
+    let keepPrevChar = false;
+    let prevChar = "";
+    while (src) {
+      if (!keepPrevChar) {
+        prevChar = "";
+      }
+      keepPrevChar = false;
+      let token;
+      if (this.options.extensions?.inline?.some((extTokenizer) => {
+        if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
+          src = src.substring(token.raw.length);
+          tokens.push(token);
+          return true;
+        }
+        return false;
+      })) {
+        continue;
+      }
+      if (token = this.tokenizer.escape(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.tag(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.link(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.reflink(src, this.tokens.links)) {
+        src = src.substring(token.raw.length);
+        const lastToken = tokens.at(-1);
+        if (token.type === "text" && lastToken?.type === "text") {
+          lastToken.raw += token.raw;
+          lastToken.text += token.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (token = this.tokenizer.emStrong(src, maskedSrc, prevChar)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.codespan(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.br(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.del(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (token = this.tokenizer.autolink(src)) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      if (!this.state.inLink && (token = this.tokenizer.url(src))) {
+        src = src.substring(token.raw.length);
+        tokens.push(token);
+        continue;
+      }
+      let cutSrc = src;
+      if (this.options.extensions?.startInline) {
+        let startIndex = Infinity;
+        const tempSrc = src.slice(1);
+        let tempStart;
+        this.options.extensions.startInline.forEach((getStartIndex) => {
+          tempStart = getStartIndex.call({ lexer: this }, tempSrc);
+          if (typeof tempStart === "number" && tempStart >= 0) {
+            startIndex = Math.min(startIndex, tempStart);
+          }
+        });
+        if (startIndex < Infinity && startIndex >= 0) {
+          cutSrc = src.substring(0, startIndex + 1);
+        }
+      }
+      if (token = this.tokenizer.inlineText(cutSrc)) {
+        src = src.substring(token.raw.length);
+        if (token.raw.slice(-1) !== "_") {
+          prevChar = token.raw.slice(-1);
+        }
+        keepPrevChar = true;
+        const lastToken = tokens.at(-1);
+        if (lastToken?.type === "text") {
+          lastToken.raw += token.raw;
+          lastToken.text += token.text;
+        } else {
+          tokens.push(token);
+        }
+        continue;
+      }
+      if (src) {
+        const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
+        if (this.options.silent) {
+          console.error(errMsg);
+          break;
+        } else {
+          throw new Error(errMsg);
+        }
+      }
+    }
+    return tokens;
+  }
+};
+var _Renderer = class {
+  options;
+  parser;
+  // set by the parser
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  space(token) {
+    return "";
+  }
+  code({ text: text2, lang, escaped }) {
+    const langString = (lang || "").match(other.notSpaceStart)?.[0];
+    const code = text2.replace(other.endingNewline, "") + "\n";
+    if (!langString) {
+      return "<pre><code>" + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
+    }
+    return '<pre><code class="language-' + escape2(langString) + '">' + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
+  }
+  blockquote({ tokens }) {
+    const body = this.parser.parse(tokens);
+    return `<blockquote>
+${body}</blockquote>
+`;
+  }
+  html({ text: text2 }) {
+    return text2;
+  }
+  heading({ tokens, depth }) {
+    return `<h${depth}>${this.parser.parseInline(tokens)}</h${depth}>
+`;
+  }
+  hr(token) {
+    return "<hr>\n";
+  }
+  list(token) {
+    const ordered = token.ordered;
+    const start = token.start;
+    let body = "";
+    for (let j = 0; j < token.items.length; j++) {
+      const item = token.items[j];
+      body += this.listitem(item);
+    }
+    const type = ordered ? "ol" : "ul";
+    const startAttr = ordered && start !== 1 ? ' start="' + start + '"' : "";
+    return "<" + type + startAttr + ">\n" + body + "</" + type + ">\n";
+  }
+  listitem(item) {
+    let itemBody = "";
+    if (item.task) {
+      const checkbox = this.checkbox({ checked: !!item.checked });
+      if (item.loose) {
+        if (item.tokens[0]?.type === "paragraph") {
+          item.tokens[0].text = checkbox + " " + item.tokens[0].text;
+          if (item.tokens[0].tokens && item.tokens[0].tokens.length > 0 && item.tokens[0].tokens[0].type === "text") {
+            item.tokens[0].tokens[0].text = checkbox + " " + escape2(item.tokens[0].tokens[0].text);
+            item.tokens[0].tokens[0].escaped = true;
+          }
+        } else {
+          item.tokens.unshift({
+            type: "text",
+            raw: checkbox + " ",
+            text: checkbox + " ",
+            escaped: true
+          });
+        }
+      } else {
+        itemBody += checkbox + " ";
+      }
+    }
+    itemBody += this.parser.parse(item.tokens, !!item.loose);
+    return `<li>${itemBody}</li>
+`;
+  }
+  checkbox({ checked }) {
+    return "<input " + (checked ? 'checked="" ' : "") + 'disabled="" type="checkbox">';
+  }
+  paragraph({ tokens }) {
+    return `<p>${this.parser.parseInline(tokens)}</p>
+`;
+  }
+  table(token) {
+    let header = "";
+    let cell = "";
+    for (let j = 0; j < token.header.length; j++) {
+      cell += this.tablecell(token.header[j]);
+    }
+    header += this.tablerow({ text: cell });
+    let body = "";
+    for (let j = 0; j < token.rows.length; j++) {
+      const row = token.rows[j];
+      cell = "";
+      for (let k = 0; k < row.length; k++) {
+        cell += this.tablecell(row[k]);
+      }
+      body += this.tablerow({ text: cell });
+    }
+    if (body) body = `<tbody>${body}</tbody>`;
+    return "<table>\n<thead>\n" + header + "</thead>\n" + body + "</table>\n";
+  }
+  tablerow({ text: text2 }) {
+    return `<tr>
+${text2}</tr>
+`;
+  }
+  tablecell(token) {
+    const content = this.parser.parseInline(token.tokens);
+    const type = token.header ? "th" : "td";
+    const tag2 = token.align ? `<${type} align="${token.align}">` : `<${type}>`;
+    return tag2 + content + `</${type}>
+`;
+  }
+  /**
+   * span level renderer
+   */
+  strong({ tokens }) {
+    return `<strong>${this.parser.parseInline(tokens)}</strong>`;
+  }
+  em({ tokens }) {
+    return `<em>${this.parser.parseInline(tokens)}</em>`;
+  }
+  codespan({ text: text2 }) {
+    return `<code>${escape2(text2, true)}</code>`;
+  }
+  br(token) {
+    return "<br>";
+  }
+  del({ tokens }) {
+    return `<del>${this.parser.parseInline(tokens)}</del>`;
+  }
+  link({ href, title, tokens }) {
+    const text2 = this.parser.parseInline(tokens);
+    const cleanHref = cleanUrl(href);
+    if (cleanHref === null) {
+      return text2;
+    }
+    href = cleanHref;
+    let out = '<a href="' + href + '"';
+    if (title) {
+      out += ' title="' + escape2(title) + '"';
+    }
+    out += ">" + text2 + "</a>";
+    return out;
+  }
+  image({ href, title, text: text2, tokens }) {
+    if (tokens) {
+      text2 = this.parser.parseInline(tokens, this.parser.textRenderer);
+    }
+    const cleanHref = cleanUrl(href);
+    if (cleanHref === null) {
+      return escape2(text2);
+    }
+    href = cleanHref;
+    let out = `<img src="${href}" alt="${text2}"`;
+    if (title) {
+      out += ` title="${escape2(title)}"`;
+    }
+    out += ">";
+    return out;
+  }
+  text(token) {
+    return "tokens" in token && token.tokens ? this.parser.parseInline(token.tokens) : "escaped" in token && token.escaped ? token.text : escape2(token.text);
+  }
+};
+var _TextRenderer = class {
+  // no need for block level renderers
+  strong({ text: text2 }) {
+    return text2;
+  }
+  em({ text: text2 }) {
+    return text2;
+  }
+  codespan({ text: text2 }) {
+    return text2;
+  }
+  del({ text: text2 }) {
+    return text2;
+  }
+  html({ text: text2 }) {
+    return text2;
+  }
+  text({ text: text2 }) {
+    return text2;
+  }
+  link({ text: text2 }) {
+    return "" + text2;
+  }
+  image({ text: text2 }) {
+    return "" + text2;
+  }
+  br() {
+    return "";
+  }
+};
+var _Parser = class __Parser {
+  options;
+  renderer;
+  textRenderer;
+  constructor(options2) {
+    this.options = options2 || _defaults;
+    this.options.renderer = this.options.renderer || new _Renderer();
+    this.renderer = this.options.renderer;
+    this.renderer.options = this.options;
+    this.renderer.parser = this;
+    this.textRenderer = new _TextRenderer();
+  }
+  /**
+   * Static Parse Method
+   */
+  static parse(tokens, options2) {
+    const parser2 = new __Parser(options2);
+    return parser2.parse(tokens);
+  }
+  /**
+   * Static Parse Inline Method
+   */
+  static parseInline(tokens, options2) {
+    const parser2 = new __Parser(options2);
+    return parser2.parseInline(tokens);
+  }
+  /**
+   * Parse Loop
+   */
+  parse(tokens, top = true) {
+    let out = "";
+    for (let i = 0; i < tokens.length; i++) {
+      const anyToken = tokens[i];
+      if (this.options.extensions?.renderers?.[anyToken.type]) {
+        const genericToken = anyToken;
+        const ret = this.options.extensions.renderers[genericToken.type].call({ parser: this }, genericToken);
+        if (ret !== false || !["space", "hr", "heading", "code", "table", "blockquote", "list", "html", "paragraph", "text"].includes(genericToken.type)) {
+          out += ret || "";
+          continue;
+        }
+      }
+      const token = anyToken;
+      switch (token.type) {
+        case "space": {
+          out += this.renderer.space(token);
+          continue;
+        }
+        case "hr": {
+          out += this.renderer.hr(token);
+          continue;
+        }
+        case "heading": {
+          out += this.renderer.heading(token);
+          continue;
+        }
+        case "code": {
+          out += this.renderer.code(token);
+          continue;
+        }
+        case "table": {
+          out += this.renderer.table(token);
+          continue;
+        }
+        case "blockquote": {
+          out += this.renderer.blockquote(token);
+          continue;
+        }
+        case "list": {
+          out += this.renderer.list(token);
+          continue;
+        }
+        case "html": {
+          out += this.renderer.html(token);
+          continue;
+        }
+        case "paragraph": {
+          out += this.renderer.paragraph(token);
+          continue;
+        }
+        case "text": {
+          let textToken = token;
+          let body = this.renderer.text(textToken);
+          while (i + 1 < tokens.length && tokens[i + 1].type === "text") {
+            textToken = tokens[++i];
+            body += "\n" + this.renderer.text(textToken);
+          }
+          if (top) {
+            out += this.renderer.paragraph({
+              type: "paragraph",
+              raw: body,
+              text: body,
+              tokens: [{ type: "text", raw: body, text: body, escaped: true }]
+            });
+          } else {
+            out += body;
+          }
+          continue;
+        }
+        default: {
+          const errMsg = 'Token with "' + token.type + '" type was not found.';
+          if (this.options.silent) {
+            console.error(errMsg);
+            return "";
+          } else {
+            throw new Error(errMsg);
+          }
+        }
+      }
+    }
+    return out;
+  }
+  /**
+   * Parse Inline Tokens
+   */
+  parseInline(tokens, renderer = this.renderer) {
+    let out = "";
+    for (let i = 0; i < tokens.length; i++) {
+      const anyToken = tokens[i];
+      if (this.options.extensions?.renderers?.[anyToken.type]) {
+        const ret = this.options.extensions.renderers[anyToken.type].call({ parser: this }, anyToken);
+        if (ret !== false || !["escape", "html", "link", "image", "strong", "em", "codespan", "br", "del", "text"].includes(anyToken.type)) {
+          out += ret || "";
+          continue;
+        }
+      }
+      const token = anyToken;
+      switch (token.type) {
+        case "escape": {
+          out += renderer.text(token);
+          break;
+        }
+        case "html": {
+          out += renderer.html(token);
+          break;
+        }
+        case "link": {
+          out += renderer.link(token);
+          break;
+        }
+        case "image": {
+          out += renderer.image(token);
+          break;
+        }
+        case "strong": {
+          out += renderer.strong(token);
+          break;
+        }
+        case "em": {
+          out += renderer.em(token);
+          break;
+        }
+        case "codespan": {
+          out += renderer.codespan(token);
+          break;
+        }
+        case "br": {
+          out += renderer.br(token);
+          break;
+        }
+        case "del": {
+          out += renderer.del(token);
+          break;
+        }
+        case "text": {
+          out += renderer.text(token);
+          break;
+        }
+        default: {
+          const errMsg = 'Token with "' + token.type + '" type was not found.';
+          if (this.options.silent) {
+            console.error(errMsg);
+            return "";
+          } else {
+            throw new Error(errMsg);
+          }
+        }
+      }
+    }
+    return out;
+  }
+};
+var _Hooks = class {
+  options;
+  block;
+  constructor(options2) {
+    this.options = options2 || _defaults;
+  }
+  static passThroughHooks = /* @__PURE__ */ new Set([
+    "preprocess",
+    "postprocess",
+    "processAllTokens"
+  ]);
+  /**
+   * Process markdown before marked
+   */
+  preprocess(markdown) {
+    return markdown;
+  }
+  /**
+   * Process HTML after marked is finished
+   */
+  postprocess(html22) {
+    return html22;
+  }
+  /**
+   * Process all tokens before walk tokens
+   */
+  processAllTokens(tokens) {
+    return tokens;
+  }
+  /**
+   * Provide function to tokenize markdown
+   */
+  provideLexer() {
+    return this.block ? _Lexer.lex : _Lexer.lexInline;
+  }
+  /**
+   * Provide function to parse tokens
+   */
+  provideParser() {
+    return this.block ? _Parser.parse : _Parser.parseInline;
+  }
+};
+var Marked = class {
+  defaults = _getDefaults();
+  options = this.setOptions;
+  parse = this.parseMarkdown(true);
+  parseInline = this.parseMarkdown(false);
+  Parser = _Parser;
+  Renderer = _Renderer;
+  TextRenderer = _TextRenderer;
+  Lexer = _Lexer;
+  Tokenizer = _Tokenizer;
+  Hooks = _Hooks;
+  constructor(...args) {
+    this.use(...args);
+  }
+  /**
+   * Run callback for every token
+   */
+  walkTokens(tokens, callback) {
+    let values = [];
+    for (const token of tokens) {
+      values = values.concat(callback.call(this, token));
+      switch (token.type) {
+        case "table": {
+          const tableToken = token;
+          for (const cell of tableToken.header) {
+            values = values.concat(this.walkTokens(cell.tokens, callback));
+          }
+          for (const row of tableToken.rows) {
+            for (const cell of row) {
+              values = values.concat(this.walkTokens(cell.tokens, callback));
+            }
+          }
+          break;
+        }
+        case "list": {
+          const listToken = token;
+          values = values.concat(this.walkTokens(listToken.items, callback));
+          break;
+        }
+        default: {
+          const genericToken = token;
+          if (this.defaults.extensions?.childTokens?.[genericToken.type]) {
+            this.defaults.extensions.childTokens[genericToken.type].forEach((childTokens) => {
+              const tokens2 = genericToken[childTokens].flat(Infinity);
+              values = values.concat(this.walkTokens(tokens2, callback));
+            });
+          } else if (genericToken.tokens) {
+            values = values.concat(this.walkTokens(genericToken.tokens, callback));
+          }
+        }
+      }
+    }
+    return values;
+  }
+  use(...args) {
+    const extensions = this.defaults.extensions || { renderers: {}, childTokens: {} };
+    args.forEach((pack) => {
+      const opts = { ...pack };
+      opts.async = this.defaults.async || opts.async || false;
+      if (pack.extensions) {
+        pack.extensions.forEach((ext) => {
+          if (!ext.name) {
+            throw new Error("extension name required");
+          }
+          if ("renderer" in ext) {
+            const prevRenderer = extensions.renderers[ext.name];
+            if (prevRenderer) {
+              extensions.renderers[ext.name] = function(...args2) {
+                let ret = ext.renderer.apply(this, args2);
+                if (ret === false) {
+                  ret = prevRenderer.apply(this, args2);
+                }
+                return ret;
+              };
+            } else {
+              extensions.renderers[ext.name] = ext.renderer;
+            }
+          }
+          if ("tokenizer" in ext) {
+            if (!ext.level || ext.level !== "block" && ext.level !== "inline") {
+              throw new Error("extension level must be 'block' or 'inline'");
+            }
+            const extLevel = extensions[ext.level];
+            if (extLevel) {
+              extLevel.unshift(ext.tokenizer);
+            } else {
+              extensions[ext.level] = [ext.tokenizer];
+            }
+            if (ext.start) {
+              if (ext.level === "block") {
+                if (extensions.startBlock) {
+                  extensions.startBlock.push(ext.start);
+                } else {
+                  extensions.startBlock = [ext.start];
+                }
+              } else if (ext.level === "inline") {
+                if (extensions.startInline) {
+                  extensions.startInline.push(ext.start);
+                } else {
+                  extensions.startInline = [ext.start];
+                }
+              }
+            }
+          }
+          if ("childTokens" in ext && ext.childTokens) {
+            extensions.childTokens[ext.name] = ext.childTokens;
+          }
+        });
+        opts.extensions = extensions;
+      }
+      if (pack.renderer) {
+        const renderer = this.defaults.renderer || new _Renderer(this.defaults);
+        for (const prop in pack.renderer) {
+          if (!(prop in renderer)) {
+            throw new Error(`renderer '${prop}' does not exist`);
+          }
+          if (["options", "parser"].includes(prop)) {
+            continue;
+          }
+          const rendererProp = prop;
+          const rendererFunc = pack.renderer[rendererProp];
+          const prevRenderer = renderer[rendererProp];
+          renderer[rendererProp] = (...args2) => {
+            let ret = rendererFunc.apply(renderer, args2);
+            if (ret === false) {
+              ret = prevRenderer.apply(renderer, args2);
+            }
+            return ret || "";
+          };
+        }
+        opts.renderer = renderer;
+      }
+      if (pack.tokenizer) {
+        const tokenizer = this.defaults.tokenizer || new _Tokenizer(this.defaults);
+        for (const prop in pack.tokenizer) {
+          if (!(prop in tokenizer)) {
+            throw new Error(`tokenizer '${prop}' does not exist`);
+          }
+          if (["options", "rules", "lexer"].includes(prop)) {
+            continue;
+          }
+          const tokenizerProp = prop;
+          const tokenizerFunc = pack.tokenizer[tokenizerProp];
+          const prevTokenizer = tokenizer[tokenizerProp];
+          tokenizer[tokenizerProp] = (...args2) => {
+            let ret = tokenizerFunc.apply(tokenizer, args2);
+            if (ret === false) {
+              ret = prevTokenizer.apply(tokenizer, args2);
+            }
+            return ret;
+          };
+        }
+        opts.tokenizer = tokenizer;
+      }
+      if (pack.hooks) {
+        const hooks = this.defaults.hooks || new _Hooks();
+        for (const prop in pack.hooks) {
+          if (!(prop in hooks)) {
+            throw new Error(`hook '${prop}' does not exist`);
+          }
+          if (["options", "block"].includes(prop)) {
+            continue;
+          }
+          const hooksProp = prop;
+          const hooksFunc = pack.hooks[hooksProp];
+          const prevHook = hooks[hooksProp];
+          if (_Hooks.passThroughHooks.has(prop)) {
+            hooks[hooksProp] = (arg) => {
+              if (this.defaults.async) {
+                return Promise.resolve(hooksFunc.call(hooks, arg)).then((ret2) => {
+                  return prevHook.call(hooks, ret2);
+                });
+              }
+              const ret = hooksFunc.call(hooks, arg);
+              return prevHook.call(hooks, ret);
+            };
+          } else {
+            hooks[hooksProp] = (...args2) => {
+              let ret = hooksFunc.apply(hooks, args2);
+              if (ret === false) {
+                ret = prevHook.apply(hooks, args2);
+              }
+              return ret;
+            };
+          }
+        }
+        opts.hooks = hooks;
+      }
+      if (pack.walkTokens) {
+        const walkTokens2 = this.defaults.walkTokens;
+        const packWalktokens = pack.walkTokens;
+        opts.walkTokens = function(token) {
+          let values = [];
+          values.push(packWalktokens.call(this, token));
+          if (walkTokens2) {
+            values = values.concat(walkTokens2.call(this, token));
+          }
+          return values;
+        };
+      }
+      this.defaults = { ...this.defaults, ...opts };
+    });
+    return this;
+  }
+  setOptions(opt) {
+    this.defaults = { ...this.defaults, ...opt };
+    return this;
+  }
+  lexer(src, options2) {
+    return _Lexer.lex(src, options2 ?? this.defaults);
+  }
+  parser(tokens, options2) {
+    return _Parser.parse(tokens, options2 ?? this.defaults);
+  }
+  parseMarkdown(blockType) {
+    const parse2 = (src, options2) => {
+      const origOpt = { ...options2 };
+      const opt = { ...this.defaults, ...origOpt };
+      const throwError = this.onError(!!opt.silent, !!opt.async);
+      if (this.defaults.async === true && origOpt.async === false) {
+        return throwError(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
+      }
+      if (typeof src === "undefined" || src === null) {
+        return throwError(new Error("marked(): input parameter is undefined or null"));
+      }
+      if (typeof src !== "string") {
+        return throwError(new Error("marked(): input parameter is of type " + Object.prototype.toString.call(src) + ", string expected"));
+      }
+      if (opt.hooks) {
+        opt.hooks.options = opt;
+        opt.hooks.block = blockType;
+      }
+      const lexer2 = opt.hooks ? opt.hooks.provideLexer() : blockType ? _Lexer.lex : _Lexer.lexInline;
+      const parser2 = opt.hooks ? opt.hooks.provideParser() : blockType ? _Parser.parse : _Parser.parseInline;
+      if (opt.async) {
+        return Promise.resolve(opt.hooks ? opt.hooks.preprocess(src) : src).then((src2) => lexer2(src2, opt)).then((tokens) => opt.hooks ? opt.hooks.processAllTokens(tokens) : tokens).then((tokens) => opt.walkTokens ? Promise.all(this.walkTokens(tokens, opt.walkTokens)).then(() => tokens) : tokens).then((tokens) => parser2(tokens, opt)).then((html22) => opt.hooks ? opt.hooks.postprocess(html22) : html22).catch(throwError);
+      }
+      try {
+        if (opt.hooks) {
+          src = opt.hooks.preprocess(src);
+        }
+        let tokens = lexer2(src, opt);
+        if (opt.hooks) {
+          tokens = opt.hooks.processAllTokens(tokens);
+        }
+        if (opt.walkTokens) {
+          this.walkTokens(tokens, opt.walkTokens);
+        }
+        let html22 = parser2(tokens, opt);
+        if (opt.hooks) {
+          html22 = opt.hooks.postprocess(html22);
+        }
+        return html22;
+      } catch (e) {
+        return throwError(e);
+      }
+    };
+    return parse2;
+  }
+  onError(silent, async) {
+    return (e) => {
+      e.message += "\nPlease report this to https://github.com/markedjs/marked.";
+      if (silent) {
+        const msg = "<p>An error occurred:</p><pre>" + escape2(e.message + "", true) + "</pre>";
+        if (async) {
+          return Promise.resolve(msg);
+        }
+        return msg;
+      }
+      if (async) {
+        return Promise.reject(e);
+      }
+      throw e;
+    };
+  }
+};
+var markedInstance = new Marked();
+function marked(src, opt) {
+  return markedInstance.parse(src, opt);
+}
+marked.options = marked.setOptions = function(options2) {
+  markedInstance.setOptions(options2);
+  marked.defaults = markedInstance.defaults;
+  changeDefaults(marked.defaults);
+  return marked;
+};
+marked.getDefaults = _getDefaults;
+marked.defaults = _defaults;
+marked.use = function(...args) {
+  markedInstance.use(...args);
+  marked.defaults = markedInstance.defaults;
+  changeDefaults(marked.defaults);
+  return marked;
+};
+marked.walkTokens = function(tokens, callback) {
+  return markedInstance.walkTokens(tokens, callback);
+};
+marked.parseInline = markedInstance.parseInline;
+marked.Parser = _Parser;
+marked.parser = _Parser.parse;
+marked.Renderer = _Renderer;
+marked.TextRenderer = _TextRenderer;
+marked.Lexer = _Lexer;
+marked.lexer = _Lexer.lex;
+marked.Tokenizer = _Tokenizer;
+marked.Hooks = _Hooks;
+marked.parse = marked;
+var options = marked.options;
+var setOptions = marked.setOptions;
+var use = marked.use;
+var walkTokens = marked.walkTokens;
+var parseInline = marked.parseInline;
+var parser = _Parser.parse;
+var lexer = _Lexer.lex;
+
+// src/client/markdown.js
+var purifier = typeof purify_default === "function" && typeof purify_default.sanitize !== "function" ? purify_default(window) : purify_default;
+function renderMarkdown(source) {
+  const used = /* @__PURE__ */ new Map();
+  const marked2 = new Marked({ gfm: true, breaks: false }, {
+    renderer: {
+      heading({ tokens, depth, text: text2 }) {
+        const base = slugify(text2);
+        const count = used.get(base) ?? 0;
+        used.set(base, count + 1);
+        const id = headingId(count === 0 ? base : base + "-" + count);
+        return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>
+`;
+      }
+    }
+  });
+  return purifier.sanitize(marked2.parse(source));
+}
+
+// src/client/styles.js
+var DOC_TABS = ["brief", "prd", "design", "testPlan", "designReview", "codeReview"];
+var STAGE_COMMANDS = [
+  "my-auto-feature",
+  "my-create-prd",
+  "my-create-design",
+  "my-review-design",
+  "my-create-test-plan",
+  "my-implement-code",
+  "my-review-code"
+];
+function suggestStage(docs) {
+  if (!docs.prd) return "my-create-prd";
+  if (!docs.design) return "my-create-design";
+  if (!docs.designReview) return "my-review-design";
+  if (!docs.testPlan) return "my-create-test-plan";
+  if (!docs.codeReview) return "my-implement-code";
+  return "my-review-code";
+}
+var CSS = `
 .sddwb-root {
   display: flex;
   flex-direction: column;
@@ -230,4845 +4740,321 @@ var require_styles = __commonJS({
   .sddwb-detail { padding: 16px 18px 32px; }
 }
 `;
-    module2.exports = { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage };
-  }
-});
 
-// node_modules/marked/lib/marked.cjs
-var require_marked = __commonJS({
-  "node_modules/marked/lib/marked.cjs"(exports2, module2) {
-    "use strict";
-    var __defProp = Object.defineProperty;
-    var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-    var __getOwnPropNames2 = Object.getOwnPropertyNames;
-    var __hasOwnProp = Object.prototype.hasOwnProperty;
-    var __export = (target, all) => {
-      for (var name in all)
-        __defProp(target, name, { get: all[name], enumerable: true });
-    };
-    var __copyProps = (to, from, except, desc) => {
-      if (from && typeof from === "object" || typeof from === "function") {
-        for (let key of __getOwnPropNames2(from))
-          if (!__hasOwnProp.call(to, key) && key !== except)
-            __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+// src/client/workbench.js
+var messages = en_default.ui;
+function endpoint(route, params) {
+  const url = new URL("sdd-workbench/" + route, document.baseURI);
+  url.search = new URLSearchParams(params).toString();
+  return url.href;
+}
+function useJson(url, revision) {
+  const [state, setState] = (0, import_react2.useState)(null);
+  (0, import_react2.useEffect)(() => {
+    const controller = new AbortController();
+    setState((previous) => ({ url, status: "loading", data: previous?.url === url ? previous.data : null }));
+    async function load() {
+      const response = await fetch(url, { signal: controller.signal, headers: { accept: "application/json" } });
+      if (!response.ok) {
+        const body = await response.json().catch(() => null);
+        const key = "error." + body?.code;
+        throw Object.assign(new Error("Workspace request failed"), {
+          key: Object.hasOwn(messages, key) ? key : "error.http",
+          status: response.status
+        });
       }
-      return to;
-    };
-    var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
-    var marked_exports = {};
-    __export(marked_exports, {
-      Hooks: () => _Hooks,
-      Lexer: () => _Lexer,
-      Marked: () => Marked,
-      Parser: () => _Parser,
-      Renderer: () => _Renderer,
-      TextRenderer: () => _TextRenderer,
-      Tokenizer: () => _Tokenizer,
-      defaults: () => _defaults,
-      getDefaults: () => _getDefaults,
-      lexer: () => lexer,
-      marked: () => marked,
-      options: () => options,
-      parse: () => parse,
-      parseInline: () => parseInline,
-      parser: () => parser,
-      setOptions: () => setOptions,
-      use: () => use,
-      walkTokens: () => walkTokens
+      const data = await response.json();
+      if (!controller.signal.aborted) setState({ url, status: "ready", data });
+    }
+    load().catch((error) => {
+      if (!controller.signal.aborted) setState({ url, status: "error", error, data: null });
     });
-    module2.exports = __toCommonJS(marked_exports);
-    function _getDefaults() {
-      return {
-        async: false,
-        breaks: false,
-        extensions: null,
-        gfm: true,
-        hooks: null,
-        pedantic: false,
-        renderer: null,
-        silent: false,
-        tokenizer: null,
-        walkTokens: null
-      };
-    }
-    var _defaults = _getDefaults();
-    function changeDefaults(newDefaults) {
-      _defaults = newDefaults;
-    }
-    var noopTest = { exec: () => null };
-    function edit(regex, opt = "") {
-      let source = typeof regex === "string" ? regex : regex.source;
-      const obj = {
-        replace: (name, val) => {
-          let valSource = typeof val === "string" ? val : val.source;
-          valSource = valSource.replace(other.caret, "$1");
-          source = source.replace(name, valSource);
-          return obj;
-        },
-        getRegex: () => {
-          return new RegExp(source, opt);
-        }
-      };
-      return obj;
-    }
-    var other = {
-      codeRemoveIndent: /^(?: {1,4}| {0,3}\t)/gm,
-      outputLinkReplace: /\\([\[\]])/g,
-      indentCodeCompensation: /^(\s+)(?:```)/,
-      beginningSpace: /^\s+/,
-      endingHash: /#$/,
-      startingSpaceChar: /^ /,
-      endingSpaceChar: / $/,
-      nonSpaceChar: /[^ ]/,
-      newLineCharGlobal: /\n/g,
-      tabCharGlobal: /\t/g,
-      multipleSpaceGlobal: /\s+/g,
-      blankLine: /^[ \t]*$/,
-      doubleBlankLine: /\n[ \t]*\n[ \t]*$/,
-      blockquoteStart: /^ {0,3}>/,
-      blockquoteSetextReplace: /\n {0,3}((?:=+|-+) *)(?=\n|$)/g,
-      blockquoteSetextReplace2: /^ {0,3}>[ \t]?/gm,
-      listReplaceTabs: /^\t+/,
-      listReplaceNesting: /^ {1,4}(?=( {4})*[^ ])/g,
-      listIsTask: /^\[[ xX]\] /,
-      listReplaceTask: /^\[[ xX]\] +/,
-      anyLine: /\n.*\n/,
-      hrefBrackets: /^<(.*)>$/,
-      tableDelimiter: /[:|]/,
-      tableAlignChars: /^\||\| *$/g,
-      tableRowBlankLine: /\n[ \t]*$/,
-      tableAlignRight: /^ *-+: *$/,
-      tableAlignCenter: /^ *:-+: *$/,
-      tableAlignLeft: /^ *:-+ *$/,
-      startATag: /^<a /i,
-      endATag: /^<\/a>/i,
-      startPreScriptTag: /^<(pre|code|kbd|script)(\s|>)/i,
-      endPreScriptTag: /^<\/(pre|code|kbd|script)(\s|>)/i,
-      startAngleBracket: /^</,
-      endAngleBracket: />$/,
-      pedanticHrefTitle: /^([^'"]*[^\s])\s+(['"])(.*)\2/,
-      unicodeAlphaNumeric: /[\p{L}\p{N}]/u,
-      escapeTest: /[&<>"']/,
-      escapeReplace: /[&<>"']/g,
-      escapeTestNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/,
-      escapeReplaceNoEncode: /[<>"']|&(?!(#\d{1,7}|#[Xx][a-fA-F0-9]{1,6}|\w+);)/g,
-      unescapeTest: /&(#(?:\d+)|(?:#x[0-9A-Fa-f]+)|(?:\w+));?/ig,
-      caret: /(^|[^\[])\^/g,
-      percentDecode: /%25/g,
-      findPipe: /\|/g,
-      splitPipe: / \|/,
-      slashPipe: /\\\|/g,
-      carriageReturn: /\r\n|\r/g,
-      spaceLine: /^ +$/gm,
-      notSpaceStart: /^\S*/,
-      endingNewline: /\n$/,
-      listItemRegex: (bull) => new RegExp(`^( {0,3}${bull})((?:[	 ][^\\n]*)?(?:\\n|$))`),
-      nextBulletRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:[*+-]|\\d{1,9}[.)])((?:[ 	][^\\n]*)?(?:\\n|$))`),
-      hrRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}((?:- *){3,}|(?:_ *){3,}|(?:\\* *){3,})(?:\\n+|$)`),
-      fencesBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}(?:\`\`\`|~~~)`),
-      headingBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}#`),
-      htmlBeginRegex: (indent) => new RegExp(`^ {0,${Math.min(3, indent - 1)}}<(?:[a-z].*>|!--)`, "i")
-    };
-    var newline = /^(?:[ \t]*(?:\n|$))+/;
-    var blockCode = /^((?: {4}| {0,3}\t)[^\n]+(?:\n(?:[ \t]*(?:\n|$))*)?)+/;
-    var fences = /^ {0,3}(`{3,}(?=[^`\n]*(?:\n|$))|~{3,})([^\n]*)(?:\n|$)(?:|([\s\S]*?)(?:\n|$))(?: {0,3}\1[~`]* *(?=\n|$)|$)/;
-    var hr = /^ {0,3}((?:-[\t ]*){3,}|(?:_[ \t]*){3,}|(?:\*[ \t]*){3,})(?:\n+|$)/;
-    var heading = /^ {0,3}(#{1,6})(?=\s|$)(.*)(?:\n+|$)/;
-    var bullet = /(?:[*+-]|\d{1,9}[.)])/;
-    var lheadingCore = /^(?!bull |blockCode|fences|blockquote|heading|html|table)((?:.|\n(?!\s*?\n|bull |blockCode|fences|blockquote|heading|html|table))+?)\n {0,3}(=+|-+) *(?:\n+|$)/;
-    var lheading = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/\|table/g, "").getRegex();
-    var lheadingGfm = edit(lheadingCore).replace(/bull/g, bullet).replace(/blockCode/g, /(?: {4}| {0,3}\t)/).replace(/fences/g, / {0,3}(?:`{3,}|~{3,})/).replace(/blockquote/g, / {0,3}>/).replace(/heading/g, / {0,3}#{1,6}/).replace(/html/g, / {0,3}<[^\n>]+>\n/).replace(/table/g, / {0,3}\|?(?:[:\- ]*\|)+[\:\- ]*\n/).getRegex();
-    var _paragraph = /^([^\n]+(?:\n(?!hr|heading|lheading|blockquote|fences|list|html|table| +\n)[^\n]+)*)/;
-    var blockText = /^[^\n]+/;
-    var _blockLabel = /(?!\s*\])(?:\\.|[^\[\]\\])+/;
-    var def = edit(/^ {0,3}\[(label)\]: *(?:\n[ \t]*)?([^<\s][^\s]*|<.*?>)(?:(?: +(?:\n[ \t]*)?| *\n[ \t]*)(title))? *(?:\n+|$)/).replace("label", _blockLabel).replace("title", /(?:"(?:\\"?|[^"\\])*"|'[^'\n]*(?:\n[^'\n]+)*\n?'|\([^()]*\))/).getRegex();
-    var list = edit(/^( {0,3}bull)([ \t][^\n]+?)?(?:\n|$)/).replace(/bull/g, bullet).getRegex();
-    var _tag = "address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h[1-6]|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|meta|nav|noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul";
-    var _comment = /<!--(?:-?>|[\s\S]*?(?:-->|$))/;
-    var html = edit(
-      "^ {0,3}(?:<(script|pre|style|textarea)[\\s>][\\s\\S]*?(?:</\\1>[^\\n]*\\n+|$)|comment[^\\n]*(\\n+|$)|<\\?[\\s\\S]*?(?:\\?>\\n*|$)|<![A-Z][\\s\\S]*?(?:>\\n*|$)|<!\\[CDATA\\[[\\s\\S]*?(?:\\]\\]>\\n*|$)|</?(tag)(?: +|\\n|/?>)[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|<(?!script|pre|style|textarea)([a-z][\\w-]*)(?:attribute)*? */?>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$)|</(?!script|pre|style|textarea)[a-z][\\w-]*\\s*>(?=[ \\t]*(?:\\n|$))[\\s\\S]*?(?:(?:\\n[ 	]*)+\\n|$))",
-      "i"
-    ).replace("comment", _comment).replace("tag", _tag).replace("attribute", / +[a-zA-Z:_][\w.:-]*(?: *= *"[^"\n]*"| *= *'[^'\n]*'| *= *[^\s"'=<>`]+)?/).getRegex();
-    var paragraph = edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("|table", "").replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
-    var blockquote = edit(/^( {0,3}> ?(paragraph|[^\n]*)(?:\n|$))+/).replace("paragraph", paragraph).getRegex();
-    var blockNormal = {
-      blockquote,
-      code: blockCode,
-      def,
-      fences,
-      heading,
-      hr,
-      html,
-      lheading,
-      list,
-      newline,
-      paragraph,
-      table: noopTest,
-      text: blockText
-    };
-    var gfmTable = edit(
-      "^ *([^\\n ].*)\\n {0,3}((?:\\| *)?:?-+:? *(?:\\| *:?-+:? *)*(?:\\| *)?)(?:\\n((?:(?! *\\n|hr|heading|blockquote|code|fences|list|html).*(?:\\n|$))*)\\n*|$)"
-    ).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("blockquote", " {0,3}>").replace("code", "(?: {4}| {0,3}	)[^\\n]").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex();
-    var blockGfm = {
-      ...blockNormal,
-      lheading: lheadingGfm,
-      table: gfmTable,
-      paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " {0,3}#{1,6}(?:\\s|$)").replace("|lheading", "").replace("table", gfmTable).replace("blockquote", " {0,3}>").replace("fences", " {0,3}(?:`{3,}(?=[^`\\n]*\\n)|~{3,})[^\\n]*\\n").replace("list", " {0,3}(?:[*+-]|1[.)]) ").replace("html", "</?(?:tag)(?: +|\\n|/?>)|<(?:script|pre|style|textarea|!--)").replace("tag", _tag).getRegex()
-    };
-    var blockPedantic = {
-      ...blockNormal,
-      html: edit(
-        `^ *(?:comment *(?:\\n|\\s*$)|<(tag)[\\s\\S]+?</\\1> *(?:\\n{2,}|\\s*$)|<tag(?:"[^"]*"|'[^']*'|\\s[^'"/>\\s]*)*?/?> *(?:\\n{2,}|\\s*$))`
-      ).replace("comment", _comment).replace(/tag/g, "(?!(?:a|em|strong|small|s|cite|q|dfn|abbr|data|time|code|var|samp|kbd|sub|sup|i|b|u|mark|ruby|rt|rp|bdi|bdo|span|br|wbr|ins|del|img)\\b)\\w+(?!:|[^\\w\\s@]*@)\\b").getRegex(),
-      def: /^ *\[([^\]]+)\]: *<?([^\s>]+)>?(?: +(["(][^\n]+[")]))? *(?:\n+|$)/,
-      heading: /^(#{1,6})(.*)(?:\n+|$)/,
-      fences: noopTest,
-      // fences not supported
-      lheading: /^(.+?)\n {0,3}(=+|-+) *(?:\n+|$)/,
-      paragraph: edit(_paragraph).replace("hr", hr).replace("heading", " *#{1,6} *[^\n]").replace("lheading", lheading).replace("|table", "").replace("blockquote", " {0,3}>").replace("|fences", "").replace("|list", "").replace("|html", "").replace("|tag", "").getRegex()
-    };
-    var escape = /^\\([!"#$%&'()*+,\-./:;<=>?@\[\]\\^_`{|}~])/;
-    var inlineCode = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/;
-    var br = /^( {2,}|\\)\n(?!\s*$)/;
-    var inlineText = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/;
-    var _punctuation = /[\p{P}\p{S}]/u;
-    var _punctuationOrSpace = /[\s\p{P}\p{S}]/u;
-    var _notPunctuationOrSpace = /[^\s\p{P}\p{S}]/u;
-    var punctuation = edit(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, _punctuationOrSpace).getRegex();
-    var _punctuationGfmStrongEm = /(?!~)[\p{P}\p{S}]/u;
-    var _punctuationOrSpaceGfmStrongEm = /(?!~)[\s\p{P}\p{S}]/u;
-    var _notPunctuationOrSpaceGfmStrongEm = /(?:[^\s\p{P}\p{S}]|~)/u;
-    var blockSkip = /\[[^[\]]*?\]\((?:\\.|[^\\\(\)]|\((?:\\.|[^\\\(\)])*\))*\)|`[^`]*?`|<[^<>]*?>/g;
-    var emStrongLDelimCore = /^(?:\*+(?:((?!\*)punct)|[^\s*]))|^_+(?:((?!_)punct)|([^\s_]))/;
-    var emStrongLDelim = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuation).getRegex();
-    var emStrongLDelimGfm = edit(emStrongLDelimCore, "u").replace(/punct/g, _punctuationGfmStrongEm).getRegex();
-    var emStrongRDelimAstCore = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)";
-    var emStrongRDelimAst = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
-    var emStrongRDelimAstGfm = edit(emStrongRDelimAstCore, "gu").replace(/notPunctSpace/g, _notPunctuationOrSpaceGfmStrongEm).replace(/punctSpace/g, _punctuationOrSpaceGfmStrongEm).replace(/punct/g, _punctuationGfmStrongEm).getRegex();
-    var emStrongRDelimUnd = edit(
-      "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)",
-      "gu"
-    ).replace(/notPunctSpace/g, _notPunctuationOrSpace).replace(/punctSpace/g, _punctuationOrSpace).replace(/punct/g, _punctuation).getRegex();
-    var anyPunctuation = edit(/\\(punct)/, "gu").replace(/punct/g, _punctuation).getRegex();
-    var autolink = edit(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex();
-    var _inlineComment = edit(_comment).replace("(?:-->|$)", "-->").getRegex();
-    var tag = edit(
-      "^comment|^</[a-zA-Z][\\w:-]*\\s*>|^<[a-zA-Z][\\w-]*(?:attribute)*?\\s*/?>|^<\\?[\\s\\S]*?\\?>|^<![a-zA-Z]+\\s[\\s\\S]*?>|^<!\\[CDATA\\[[\\s\\S]*?\\]\\]>"
-    ).replace("comment", _inlineComment).replace("attribute", /\s+[a-zA-Z:_][\w.:-]*(?:\s*=\s*"[^"]*"|\s*=\s*'[^']*'|\s*=\s*[^\s"'=<>`]+)?/).getRegex();
-    var _inlineLabel = /(?:\[(?:\\.|[^\[\]\\])*\]|\\.|`[^`]*`|[^\[\]\\`])*?/;
-    var link = edit(/^!?\[(label)\]\(\s*(href)(?:(?:[ \t]*(?:\n[ \t]*)?)(title))?\s*\)/).replace("label", _inlineLabel).replace("href", /<(?:\\.|[^\n<>\\])+>|[^ \t\n\x00-\x1f]*/).replace("title", /"(?:\\"?|[^"\\])*"|'(?:\\'?|[^'\\])*'|\((?:\\\)?|[^)\\])*\)/).getRegex();
-    var reflink = edit(/^!?\[(label)\]\[(ref)\]/).replace("label", _inlineLabel).replace("ref", _blockLabel).getRegex();
-    var nolink = edit(/^!?\[(ref)\](?:\[\])?/).replace("ref", _blockLabel).getRegex();
-    var reflinkSearch = edit("reflink|nolink(?!\\()", "g").replace("reflink", reflink).replace("nolink", nolink).getRegex();
-    var inlineNormal = {
-      _backpedal: noopTest,
-      // only used for GFM url
-      anyPunctuation,
-      autolink,
-      blockSkip,
-      br,
-      code: inlineCode,
-      del: noopTest,
-      emStrongLDelim,
-      emStrongRDelimAst,
-      emStrongRDelimUnd,
-      escape,
-      link,
-      nolink,
-      punctuation,
-      reflink,
-      reflinkSearch,
-      tag,
-      text: inlineText,
-      url: noopTest
-    };
-    var inlinePedantic = {
-      ...inlineNormal,
-      link: edit(/^!?\[(label)\]\((.*?)\)/).replace("label", _inlineLabel).getRegex(),
-      reflink: edit(/^!?\[(label)\]\s*\[([^\]]*)\]/).replace("label", _inlineLabel).getRegex()
-    };
-    var inlineGfm = {
-      ...inlineNormal,
-      emStrongRDelimAst: emStrongRDelimAstGfm,
-      emStrongLDelim: emStrongLDelimGfm,
-      url: edit(/^((?:ftp|https?):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/, "i").replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![-_])/).getRegex(),
-      _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/,
-      del: /^(~~?)(?=[^\s~])((?:\\.|[^\\])*?(?:\\.|[^\s~\\]))\1(?=[^~]|$)/,
-      text: /^([`~]+|[^`~])(?:(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|https?:\/\/|ftp:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/
-    };
-    var inlineBreaks = {
-      ...inlineGfm,
-      br: edit(br).replace("{2,}", "*").getRegex(),
-      text: edit(inlineGfm.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex()
-    };
-    var block = {
-      normal: blockNormal,
-      gfm: blockGfm,
-      pedantic: blockPedantic
-    };
-    var inline = {
-      normal: inlineNormal,
-      gfm: inlineGfm,
-      breaks: inlineBreaks,
-      pedantic: inlinePedantic
-    };
-    var escapeReplacements = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    };
-    var getEscapeReplacement = (ch) => escapeReplacements[ch];
-    function escape2(html2, encode) {
-      if (encode) {
-        if (other.escapeTest.test(html2)) {
-          return html2.replace(other.escapeReplace, getEscapeReplacement);
-        }
-      } else {
-        if (other.escapeTestNoEncode.test(html2)) {
-          return html2.replace(other.escapeReplaceNoEncode, getEscapeReplacement);
-        }
-      }
-      return html2;
-    }
-    function cleanUrl(href) {
-      try {
-        href = encodeURI(href).replace(other.percentDecode, "%");
-      } catch {
-        return null;
-      }
-      return href;
-    }
-    function splitCells(tableRow, count) {
-      const row = tableRow.replace(other.findPipe, (match, offset, str) => {
-        let escaped = false;
-        let curr = offset;
-        while (--curr >= 0 && str[curr] === "\\") escaped = !escaped;
-        if (escaped) {
-          return "|";
-        } else {
-          return " |";
-        }
-      }), cells = row.split(other.splitPipe);
-      let i = 0;
-      if (!cells[0].trim()) {
-        cells.shift();
-      }
-      if (cells.length > 0 && !cells.at(-1)?.trim()) {
-        cells.pop();
-      }
-      if (count) {
-        if (cells.length > count) {
-          cells.splice(count);
-        } else {
-          while (cells.length < count) cells.push("");
-        }
-      }
-      for (; i < cells.length; i++) {
-        cells[i] = cells[i].trim().replace(other.slashPipe, "|");
-      }
-      return cells;
-    }
-    function rtrim(str, c, invert) {
-      const l = str.length;
-      if (l === 0) {
-        return "";
-      }
-      let suffLen = 0;
-      while (suffLen < l) {
-        const currChar = str.charAt(l - suffLen - 1);
-        if (currChar === c && !invert) {
-          suffLen++;
-        } else if (currChar !== c && invert) {
-          suffLen++;
-        } else {
-          break;
-        }
-      }
-      return str.slice(0, l - suffLen);
-    }
-    function findClosingBracket(str, b) {
-      if (str.indexOf(b[1]) === -1) {
-        return -1;
-      }
-      let level = 0;
-      for (let i = 0; i < str.length; i++) {
-        if (str[i] === "\\") {
-          i++;
-        } else if (str[i] === b[0]) {
-          level++;
-        } else if (str[i] === b[1]) {
-          level--;
-          if (level < 0) {
-            return i;
-          }
-        }
-      }
-      if (level > 0) {
-        return -2;
-      }
-      return -1;
-    }
-    function outputLink(cap, link2, raw, lexer2, rules) {
-      const href = link2.href;
-      const title = link2.title || null;
-      const text = cap[1].replace(rules.other.outputLinkReplace, "$1");
-      lexer2.state.inLink = true;
-      const token = {
-        type: cap[0].charAt(0) === "!" ? "image" : "link",
-        raw,
-        href,
-        title,
-        text,
-        tokens: lexer2.inlineTokens(text)
-      };
-      lexer2.state.inLink = false;
-      return token;
-    }
-    function indentCodeCompensation(raw, text, rules) {
-      const matchIndentToCode = raw.match(rules.other.indentCodeCompensation);
-      if (matchIndentToCode === null) {
-        return text;
-      }
-      const indentToCode = matchIndentToCode[1];
-      return text.split("\n").map((node) => {
-        const matchIndentInNode = node.match(rules.other.beginningSpace);
-        if (matchIndentInNode === null) {
-          return node;
-        }
-        const [indentInNode] = matchIndentInNode;
-        if (indentInNode.length >= indentToCode.length) {
-          return node.slice(indentToCode.length);
-        }
-        return node;
-      }).join("\n");
-    }
-    var _Tokenizer = class {
-      options;
-      rules;
-      // set by the lexer
-      lexer;
-      // set by the lexer
-      constructor(options2) {
-        this.options = options2 || _defaults;
-      }
-      space(src) {
-        const cap = this.rules.block.newline.exec(src);
-        if (cap && cap[0].length > 0) {
-          return {
-            type: "space",
-            raw: cap[0]
-          };
-        }
-      }
-      code(src) {
-        const cap = this.rules.block.code.exec(src);
-        if (cap) {
-          const text = cap[0].replace(this.rules.other.codeRemoveIndent, "");
-          return {
-            type: "code",
-            raw: cap[0],
-            codeBlockStyle: "indented",
-            text: !this.options.pedantic ? rtrim(text, "\n") : text
-          };
-        }
-      }
-      fences(src) {
-        const cap = this.rules.block.fences.exec(src);
-        if (cap) {
-          const raw = cap[0];
-          const text = indentCodeCompensation(raw, cap[3] || "", this.rules);
-          return {
-            type: "code",
-            raw,
-            lang: cap[2] ? cap[2].trim().replace(this.rules.inline.anyPunctuation, "$1") : cap[2],
-            text
-          };
-        }
-      }
-      heading(src) {
-        const cap = this.rules.block.heading.exec(src);
-        if (cap) {
-          let text = cap[2].trim();
-          if (this.rules.other.endingHash.test(text)) {
-            const trimmed = rtrim(text, "#");
-            if (this.options.pedantic) {
-              text = trimmed.trim();
-            } else if (!trimmed || this.rules.other.endingSpaceChar.test(trimmed)) {
-              text = trimmed.trim();
-            }
-          }
-          return {
-            type: "heading",
-            raw: cap[0],
-            depth: cap[1].length,
-            text,
-            tokens: this.lexer.inline(text)
-          };
-        }
-      }
-      hr(src) {
-        const cap = this.rules.block.hr.exec(src);
-        if (cap) {
-          return {
-            type: "hr",
-            raw: rtrim(cap[0], "\n")
-          };
-        }
-      }
-      blockquote(src) {
-        const cap = this.rules.block.blockquote.exec(src);
-        if (cap) {
-          let lines = rtrim(cap[0], "\n").split("\n");
-          let raw = "";
-          let text = "";
-          const tokens = [];
-          while (lines.length > 0) {
-            let inBlockquote = false;
-            const currentLines = [];
-            let i;
-            for (i = 0; i < lines.length; i++) {
-              if (this.rules.other.blockquoteStart.test(lines[i])) {
-                currentLines.push(lines[i]);
-                inBlockquote = true;
-              } else if (!inBlockquote) {
-                currentLines.push(lines[i]);
-              } else {
-                break;
-              }
-            }
-            lines = lines.slice(i);
-            const currentRaw = currentLines.join("\n");
-            const currentText = currentRaw.replace(this.rules.other.blockquoteSetextReplace, "\n    $1").replace(this.rules.other.blockquoteSetextReplace2, "");
-            raw = raw ? `${raw}
-${currentRaw}` : currentRaw;
-            text = text ? `${text}
-${currentText}` : currentText;
-            const top = this.lexer.state.top;
-            this.lexer.state.top = true;
-            this.lexer.blockTokens(currentText, tokens, true);
-            this.lexer.state.top = top;
-            if (lines.length === 0) {
-              break;
-            }
-            const lastToken = tokens.at(-1);
-            if (lastToken?.type === "code") {
-              break;
-            } else if (lastToken?.type === "blockquote") {
-              const oldToken = lastToken;
-              const newText = oldToken.raw + "\n" + lines.join("\n");
-              const newToken = this.blockquote(newText);
-              tokens[tokens.length - 1] = newToken;
-              raw = raw.substring(0, raw.length - oldToken.raw.length) + newToken.raw;
-              text = text.substring(0, text.length - oldToken.text.length) + newToken.text;
-              break;
-            } else if (lastToken?.type === "list") {
-              const oldToken = lastToken;
-              const newText = oldToken.raw + "\n" + lines.join("\n");
-              const newToken = this.list(newText);
-              tokens[tokens.length - 1] = newToken;
-              raw = raw.substring(0, raw.length - lastToken.raw.length) + newToken.raw;
-              text = text.substring(0, text.length - oldToken.raw.length) + newToken.raw;
-              lines = newText.substring(tokens.at(-1).raw.length).split("\n");
-              continue;
-            }
-          }
-          return {
-            type: "blockquote",
-            raw,
-            tokens,
-            text
-          };
-        }
-      }
-      list(src) {
-        let cap = this.rules.block.list.exec(src);
-        if (cap) {
-          let bull = cap[1].trim();
-          const isordered = bull.length > 1;
-          const list2 = {
-            type: "list",
-            raw: "",
-            ordered: isordered,
-            start: isordered ? +bull.slice(0, -1) : "",
-            loose: false,
-            items: []
-          };
-          bull = isordered ? `\\d{1,9}\\${bull.slice(-1)}` : `\\${bull}`;
-          if (this.options.pedantic) {
-            bull = isordered ? bull : "[*+-]";
-          }
-          const itemRegex = this.rules.other.listItemRegex(bull);
-          let endsWithBlankLine = false;
-          while (src) {
-            let endEarly = false;
-            let raw = "";
-            let itemContents = "";
-            if (!(cap = itemRegex.exec(src))) {
-              break;
-            }
-            if (this.rules.block.hr.test(src)) {
-              break;
-            }
-            raw = cap[0];
-            src = src.substring(raw.length);
-            let line = cap[2].split("\n", 1)[0].replace(this.rules.other.listReplaceTabs, (t) => " ".repeat(3 * t.length));
-            let nextLine = src.split("\n", 1)[0];
-            let blankLine = !line.trim();
-            let indent = 0;
-            if (this.options.pedantic) {
-              indent = 2;
-              itemContents = line.trimStart();
-            } else if (blankLine) {
-              indent = cap[1].length + 1;
-            } else {
-              indent = cap[2].search(this.rules.other.nonSpaceChar);
-              indent = indent > 4 ? 1 : indent;
-              itemContents = line.slice(indent);
-              indent += cap[1].length;
-            }
-            if (blankLine && this.rules.other.blankLine.test(nextLine)) {
-              raw += nextLine + "\n";
-              src = src.substring(nextLine.length + 1);
-              endEarly = true;
-            }
-            if (!endEarly) {
-              const nextBulletRegex = this.rules.other.nextBulletRegex(indent);
-              const hrRegex = this.rules.other.hrRegex(indent);
-              const fencesBeginRegex = this.rules.other.fencesBeginRegex(indent);
-              const headingBeginRegex = this.rules.other.headingBeginRegex(indent);
-              const htmlBeginRegex = this.rules.other.htmlBeginRegex(indent);
-              while (src) {
-                const rawLine = src.split("\n", 1)[0];
-                let nextLineWithoutTabs;
-                nextLine = rawLine;
-                if (this.options.pedantic) {
-                  nextLine = nextLine.replace(this.rules.other.listReplaceNesting, "  ");
-                  nextLineWithoutTabs = nextLine;
-                } else {
-                  nextLineWithoutTabs = nextLine.replace(this.rules.other.tabCharGlobal, "    ");
-                }
-                if (fencesBeginRegex.test(nextLine)) {
-                  break;
-                }
-                if (headingBeginRegex.test(nextLine)) {
-                  break;
-                }
-                if (htmlBeginRegex.test(nextLine)) {
-                  break;
-                }
-                if (nextBulletRegex.test(nextLine)) {
-                  break;
-                }
-                if (hrRegex.test(nextLine)) {
-                  break;
-                }
-                if (nextLineWithoutTabs.search(this.rules.other.nonSpaceChar) >= indent || !nextLine.trim()) {
-                  itemContents += "\n" + nextLineWithoutTabs.slice(indent);
-                } else {
-                  if (blankLine) {
-                    break;
-                  }
-                  if (line.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4) {
-                    break;
-                  }
-                  if (fencesBeginRegex.test(line)) {
-                    break;
-                  }
-                  if (headingBeginRegex.test(line)) {
-                    break;
-                  }
-                  if (hrRegex.test(line)) {
-                    break;
-                  }
-                  itemContents += "\n" + nextLine;
-                }
-                if (!blankLine && !nextLine.trim()) {
-                  blankLine = true;
-                }
-                raw += rawLine + "\n";
-                src = src.substring(rawLine.length + 1);
-                line = nextLineWithoutTabs.slice(indent);
-              }
-            }
-            if (!list2.loose) {
-              if (endsWithBlankLine) {
-                list2.loose = true;
-              } else if (this.rules.other.doubleBlankLine.test(raw)) {
-                endsWithBlankLine = true;
-              }
-            }
-            let istask = null;
-            let ischecked;
-            if (this.options.gfm) {
-              istask = this.rules.other.listIsTask.exec(itemContents);
-              if (istask) {
-                ischecked = istask[0] !== "[ ] ";
-                itemContents = itemContents.replace(this.rules.other.listReplaceTask, "");
-              }
-            }
-            list2.items.push({
-              type: "list_item",
-              raw,
-              task: !!istask,
-              checked: ischecked,
-              loose: false,
-              text: itemContents,
-              tokens: []
-            });
-            list2.raw += raw;
-          }
-          const lastItem = list2.items.at(-1);
-          if (lastItem) {
-            lastItem.raw = lastItem.raw.trimEnd();
-            lastItem.text = lastItem.text.trimEnd();
-          } else {
-            return;
-          }
-          list2.raw = list2.raw.trimEnd();
-          for (let i = 0; i < list2.items.length; i++) {
-            this.lexer.state.top = false;
-            list2.items[i].tokens = this.lexer.blockTokens(list2.items[i].text, []);
-            if (!list2.loose) {
-              const spacers = list2.items[i].tokens.filter((t) => t.type === "space");
-              const hasMultipleLineBreaks = spacers.length > 0 && spacers.some((t) => this.rules.other.anyLine.test(t.raw));
-              list2.loose = hasMultipleLineBreaks;
-            }
-          }
-          if (list2.loose) {
-            for (let i = 0; i < list2.items.length; i++) {
-              list2.items[i].loose = true;
-            }
-          }
-          return list2;
-        }
-      }
-      html(src) {
-        const cap = this.rules.block.html.exec(src);
-        if (cap) {
-          const token = {
-            type: "html",
-            block: true,
-            raw: cap[0],
-            pre: cap[1] === "pre" || cap[1] === "script" || cap[1] === "style",
-            text: cap[0]
-          };
-          return token;
-        }
-      }
-      def(src) {
-        const cap = this.rules.block.def.exec(src);
-        if (cap) {
-          const tag2 = cap[1].toLowerCase().replace(this.rules.other.multipleSpaceGlobal, " ");
-          const href = cap[2] ? cap[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "";
-          const title = cap[3] ? cap[3].substring(1, cap[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : cap[3];
-          return {
-            type: "def",
-            tag: tag2,
-            raw: cap[0],
-            href,
-            title
-          };
-        }
-      }
-      table(src) {
-        const cap = this.rules.block.table.exec(src);
-        if (!cap) {
-          return;
-        }
-        if (!this.rules.other.tableDelimiter.test(cap[2])) {
-          return;
-        }
-        const headers = splitCells(cap[1]);
-        const aligns = cap[2].replace(this.rules.other.tableAlignChars, "").split("|");
-        const rows = cap[3]?.trim() ? cap[3].replace(this.rules.other.tableRowBlankLine, "").split("\n") : [];
-        const item = {
-          type: "table",
-          raw: cap[0],
-          header: [],
-          align: [],
-          rows: []
-        };
-        if (headers.length !== aligns.length) {
-          return;
-        }
-        for (const align of aligns) {
-          if (this.rules.other.tableAlignRight.test(align)) {
-            item.align.push("right");
-          } else if (this.rules.other.tableAlignCenter.test(align)) {
-            item.align.push("center");
-          } else if (this.rules.other.tableAlignLeft.test(align)) {
-            item.align.push("left");
-          } else {
-            item.align.push(null);
-          }
-        }
-        for (let i = 0; i < headers.length; i++) {
-          item.header.push({
-            text: headers[i],
-            tokens: this.lexer.inline(headers[i]),
-            header: true,
-            align: item.align[i]
-          });
-        }
-        for (const row of rows) {
-          item.rows.push(splitCells(row, item.header.length).map((cell, i) => {
-            return {
-              text: cell,
-              tokens: this.lexer.inline(cell),
-              header: false,
-              align: item.align[i]
-            };
-          }));
-        }
-        return item;
-      }
-      lheading(src) {
-        const cap = this.rules.block.lheading.exec(src);
-        if (cap) {
-          return {
-            type: "heading",
-            raw: cap[0],
-            depth: cap[2].charAt(0) === "=" ? 1 : 2,
-            text: cap[1],
-            tokens: this.lexer.inline(cap[1])
-          };
-        }
-      }
-      paragraph(src) {
-        const cap = this.rules.block.paragraph.exec(src);
-        if (cap) {
-          const text = cap[1].charAt(cap[1].length - 1) === "\n" ? cap[1].slice(0, -1) : cap[1];
-          return {
-            type: "paragraph",
-            raw: cap[0],
-            text,
-            tokens: this.lexer.inline(text)
-          };
-        }
-      }
-      text(src) {
-        const cap = this.rules.block.text.exec(src);
-        if (cap) {
-          return {
-            type: "text",
-            raw: cap[0],
-            text: cap[0],
-            tokens: this.lexer.inline(cap[0])
-          };
-        }
-      }
-      escape(src) {
-        const cap = this.rules.inline.escape.exec(src);
-        if (cap) {
-          return {
-            type: "escape",
-            raw: cap[0],
-            text: cap[1]
-          };
-        }
-      }
-      tag(src) {
-        const cap = this.rules.inline.tag.exec(src);
-        if (cap) {
-          if (!this.lexer.state.inLink && this.rules.other.startATag.test(cap[0])) {
-            this.lexer.state.inLink = true;
-          } else if (this.lexer.state.inLink && this.rules.other.endATag.test(cap[0])) {
-            this.lexer.state.inLink = false;
-          }
-          if (!this.lexer.state.inRawBlock && this.rules.other.startPreScriptTag.test(cap[0])) {
-            this.lexer.state.inRawBlock = true;
-          } else if (this.lexer.state.inRawBlock && this.rules.other.endPreScriptTag.test(cap[0])) {
-            this.lexer.state.inRawBlock = false;
-          }
-          return {
-            type: "html",
-            raw: cap[0],
-            inLink: this.lexer.state.inLink,
-            inRawBlock: this.lexer.state.inRawBlock,
-            block: false,
-            text: cap[0]
-          };
-        }
-      }
-      link(src) {
-        const cap = this.rules.inline.link.exec(src);
-        if (cap) {
-          const trimmedUrl = cap[2].trim();
-          if (!this.options.pedantic && this.rules.other.startAngleBracket.test(trimmedUrl)) {
-            if (!this.rules.other.endAngleBracket.test(trimmedUrl)) {
-              return;
-            }
-            const rtrimSlash = rtrim(trimmedUrl.slice(0, -1), "\\");
-            if ((trimmedUrl.length - rtrimSlash.length) % 2 === 0) {
-              return;
-            }
-          } else {
-            const lastParenIndex = findClosingBracket(cap[2], "()");
-            if (lastParenIndex === -2) {
-              return;
-            }
-            if (lastParenIndex > -1) {
-              const start = cap[0].indexOf("!") === 0 ? 5 : 4;
-              const linkLen = start + cap[1].length + lastParenIndex;
-              cap[2] = cap[2].substring(0, lastParenIndex);
-              cap[0] = cap[0].substring(0, linkLen).trim();
-              cap[3] = "";
-            }
-          }
-          let href = cap[2];
-          let title = "";
-          if (this.options.pedantic) {
-            const link2 = this.rules.other.pedanticHrefTitle.exec(href);
-            if (link2) {
-              href = link2[1];
-              title = link2[3];
-            }
-          } else {
-            title = cap[3] ? cap[3].slice(1, -1) : "";
-          }
-          href = href.trim();
-          if (this.rules.other.startAngleBracket.test(href)) {
-            if (this.options.pedantic && !this.rules.other.endAngleBracket.test(trimmedUrl)) {
-              href = href.slice(1);
-            } else {
-              href = href.slice(1, -1);
-            }
-          }
-          return outputLink(cap, {
-            href: href ? href.replace(this.rules.inline.anyPunctuation, "$1") : href,
-            title: title ? title.replace(this.rules.inline.anyPunctuation, "$1") : title
-          }, cap[0], this.lexer, this.rules);
-        }
-      }
-      reflink(src, links) {
-        let cap;
-        if ((cap = this.rules.inline.reflink.exec(src)) || (cap = this.rules.inline.nolink.exec(src))) {
-          const linkString = (cap[2] || cap[1]).replace(this.rules.other.multipleSpaceGlobal, " ");
-          const link2 = links[linkString.toLowerCase()];
-          if (!link2) {
-            const text = cap[0].charAt(0);
-            return {
-              type: "text",
-              raw: text,
-              text
-            };
-          }
-          return outputLink(cap, link2, cap[0], this.lexer, this.rules);
-        }
-      }
-      emStrong(src, maskedSrc, prevChar = "") {
-        let match = this.rules.inline.emStrongLDelim.exec(src);
-        if (!match) return;
-        if (match[3] && prevChar.match(this.rules.other.unicodeAlphaNumeric)) return;
-        const nextChar = match[1] || match[2] || "";
-        if (!nextChar || !prevChar || this.rules.inline.punctuation.exec(prevChar)) {
-          const lLength = [...match[0]].length - 1;
-          let rDelim, rLength, delimTotal = lLength, midDelimTotal = 0;
-          const endReg = match[0][0] === "*" ? this.rules.inline.emStrongRDelimAst : this.rules.inline.emStrongRDelimUnd;
-          endReg.lastIndex = 0;
-          maskedSrc = maskedSrc.slice(-1 * src.length + lLength);
-          while ((match = endReg.exec(maskedSrc)) != null) {
-            rDelim = match[1] || match[2] || match[3] || match[4] || match[5] || match[6];
-            if (!rDelim) continue;
-            rLength = [...rDelim].length;
-            if (match[3] || match[4]) {
-              delimTotal += rLength;
-              continue;
-            } else if (match[5] || match[6]) {
-              if (lLength % 3 && !((lLength + rLength) % 3)) {
-                midDelimTotal += rLength;
-                continue;
-              }
-            }
-            delimTotal -= rLength;
-            if (delimTotal > 0) continue;
-            rLength = Math.min(rLength, rLength + delimTotal + midDelimTotal);
-            const lastCharLength = [...match[0]][0].length;
-            const raw = src.slice(0, lLength + match.index + lastCharLength + rLength);
-            if (Math.min(lLength, rLength) % 2) {
-              const text2 = raw.slice(1, -1);
-              return {
-                type: "em",
-                raw,
-                text: text2,
-                tokens: this.lexer.inlineTokens(text2)
-              };
-            }
-            const text = raw.slice(2, -2);
-            return {
-              type: "strong",
-              raw,
-              text,
-              tokens: this.lexer.inlineTokens(text)
-            };
-          }
-        }
-      }
-      codespan(src) {
-        const cap = this.rules.inline.code.exec(src);
-        if (cap) {
-          let text = cap[2].replace(this.rules.other.newLineCharGlobal, " ");
-          const hasNonSpaceChars = this.rules.other.nonSpaceChar.test(text);
-          const hasSpaceCharsOnBothEnds = this.rules.other.startingSpaceChar.test(text) && this.rules.other.endingSpaceChar.test(text);
-          if (hasNonSpaceChars && hasSpaceCharsOnBothEnds) {
-            text = text.substring(1, text.length - 1);
-          }
-          return {
-            type: "codespan",
-            raw: cap[0],
-            text
-          };
-        }
-      }
-      br(src) {
-        const cap = this.rules.inline.br.exec(src);
-        if (cap) {
-          return {
-            type: "br",
-            raw: cap[0]
-          };
-        }
-      }
-      del(src) {
-        const cap = this.rules.inline.del.exec(src);
-        if (cap) {
-          return {
-            type: "del",
-            raw: cap[0],
-            text: cap[2],
-            tokens: this.lexer.inlineTokens(cap[2])
-          };
-        }
-      }
-      autolink(src) {
-        const cap = this.rules.inline.autolink.exec(src);
-        if (cap) {
-          let text, href;
-          if (cap[2] === "@") {
-            text = cap[1];
-            href = "mailto:" + text;
-          } else {
-            text = cap[1];
-            href = text;
-          }
-          return {
-            type: "link",
-            raw: cap[0],
-            text,
-            href,
-            tokens: [
-              {
-                type: "text",
-                raw: text,
-                text
-              }
-            ]
-          };
-        }
-      }
-      url(src) {
-        let cap;
-        if (cap = this.rules.inline.url.exec(src)) {
-          let text, href;
-          if (cap[2] === "@") {
-            text = cap[0];
-            href = "mailto:" + text;
-          } else {
-            let prevCapZero;
-            do {
-              prevCapZero = cap[0];
-              cap[0] = this.rules.inline._backpedal.exec(cap[0])?.[0] ?? "";
-            } while (prevCapZero !== cap[0]);
-            text = cap[0];
-            if (cap[1] === "www.") {
-              href = "http://" + cap[0];
-            } else {
-              href = cap[0];
-            }
-          }
-          return {
-            type: "link",
-            raw: cap[0],
-            text,
-            href,
-            tokens: [
-              {
-                type: "text",
-                raw: text,
-                text
-              }
-            ]
-          };
-        }
-      }
-      inlineText(src) {
-        const cap = this.rules.inline.text.exec(src);
-        if (cap) {
-          const escaped = this.lexer.state.inRawBlock;
-          return {
-            type: "text",
-            raw: cap[0],
-            text: cap[0],
-            escaped
-          };
-        }
-      }
-    };
-    var _Lexer = class __Lexer {
-      tokens;
-      options;
-      state;
-      tokenizer;
-      inlineQueue;
-      constructor(options2) {
-        this.tokens = [];
-        this.tokens.links = /* @__PURE__ */ Object.create(null);
-        this.options = options2 || _defaults;
-        this.options.tokenizer = this.options.tokenizer || new _Tokenizer();
-        this.tokenizer = this.options.tokenizer;
-        this.tokenizer.options = this.options;
-        this.tokenizer.lexer = this;
-        this.inlineQueue = [];
-        this.state = {
-          inLink: false,
-          inRawBlock: false,
-          top: true
-        };
-        const rules = {
-          other,
-          block: block.normal,
-          inline: inline.normal
-        };
-        if (this.options.pedantic) {
-          rules.block = block.pedantic;
-          rules.inline = inline.pedantic;
-        } else if (this.options.gfm) {
-          rules.block = block.gfm;
-          if (this.options.breaks) {
-            rules.inline = inline.breaks;
-          } else {
-            rules.inline = inline.gfm;
-          }
-        }
-        this.tokenizer.rules = rules;
-      }
-      /**
-       * Expose Rules
-       */
-      static get rules() {
-        return {
-          block,
-          inline
-        };
-      }
-      /**
-       * Static Lex Method
-       */
-      static lex(src, options2) {
-        const lexer2 = new __Lexer(options2);
-        return lexer2.lex(src);
-      }
-      /**
-       * Static Lex Inline Method
-       */
-      static lexInline(src, options2) {
-        const lexer2 = new __Lexer(options2);
-        return lexer2.inlineTokens(src);
-      }
-      /**
-       * Preprocessing
-       */
-      lex(src) {
-        src = src.replace(other.carriageReturn, "\n");
-        this.blockTokens(src, this.tokens);
-        for (let i = 0; i < this.inlineQueue.length; i++) {
-          const next = this.inlineQueue[i];
-          this.inlineTokens(next.src, next.tokens);
-        }
-        this.inlineQueue = [];
-        return this.tokens;
-      }
-      blockTokens(src, tokens = [], lastParagraphClipped = false) {
-        if (this.options.pedantic) {
-          src = src.replace(other.tabCharGlobal, "    ").replace(other.spaceLine, "");
-        }
-        while (src) {
-          let token;
-          if (this.options.extensions?.block?.some((extTokenizer) => {
-            if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
-              src = src.substring(token.raw.length);
-              tokens.push(token);
-              return true;
-            }
-            return false;
-          })) {
-            continue;
-          }
-          if (token = this.tokenizer.space(src)) {
-            src = src.substring(token.raw.length);
-            const lastToken = tokens.at(-1);
-            if (token.raw.length === 1 && lastToken !== void 0) {
-              lastToken.raw += "\n";
-            } else {
-              tokens.push(token);
-            }
-            continue;
-          }
-          if (token = this.tokenizer.code(src)) {
-            src = src.substring(token.raw.length);
-            const lastToken = tokens.at(-1);
-            if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
-              lastToken.raw += "\n" + token.raw;
-              lastToken.text += "\n" + token.text;
-              this.inlineQueue.at(-1).src = lastToken.text;
-            } else {
-              tokens.push(token);
-            }
-            continue;
-          }
-          if (token = this.tokenizer.fences(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.heading(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.hr(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.blockquote(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.list(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.html(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.def(src)) {
-            src = src.substring(token.raw.length);
-            const lastToken = tokens.at(-1);
-            if (lastToken?.type === "paragraph" || lastToken?.type === "text") {
-              lastToken.raw += "\n" + token.raw;
-              lastToken.text += "\n" + token.raw;
-              this.inlineQueue.at(-1).src = lastToken.text;
-            } else if (!this.tokens.links[token.tag]) {
-              this.tokens.links[token.tag] = {
-                href: token.href,
-                title: token.title
-              };
-            }
-            continue;
-          }
-          if (token = this.tokenizer.table(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.lheading(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          let cutSrc = src;
-          if (this.options.extensions?.startBlock) {
-            let startIndex = Infinity;
-            const tempSrc = src.slice(1);
-            let tempStart;
-            this.options.extensions.startBlock.forEach((getStartIndex) => {
-              tempStart = getStartIndex.call({ lexer: this }, tempSrc);
-              if (typeof tempStart === "number" && tempStart >= 0) {
-                startIndex = Math.min(startIndex, tempStart);
-              }
-            });
-            if (startIndex < Infinity && startIndex >= 0) {
-              cutSrc = src.substring(0, startIndex + 1);
-            }
-          }
-          if (this.state.top && (token = this.tokenizer.paragraph(cutSrc))) {
-            const lastToken = tokens.at(-1);
-            if (lastParagraphClipped && lastToken?.type === "paragraph") {
-              lastToken.raw += "\n" + token.raw;
-              lastToken.text += "\n" + token.text;
-              this.inlineQueue.pop();
-              this.inlineQueue.at(-1).src = lastToken.text;
-            } else {
-              tokens.push(token);
-            }
-            lastParagraphClipped = cutSrc.length !== src.length;
-            src = src.substring(token.raw.length);
-            continue;
-          }
-          if (token = this.tokenizer.text(src)) {
-            src = src.substring(token.raw.length);
-            const lastToken = tokens.at(-1);
-            if (lastToken?.type === "text") {
-              lastToken.raw += "\n" + token.raw;
-              lastToken.text += "\n" + token.text;
-              this.inlineQueue.pop();
-              this.inlineQueue.at(-1).src = lastToken.text;
-            } else {
-              tokens.push(token);
-            }
-            continue;
-          }
-          if (src) {
-            const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
-            if (this.options.silent) {
-              console.error(errMsg);
-              break;
-            } else {
-              throw new Error(errMsg);
-            }
-          }
-        }
-        this.state.top = true;
-        return tokens;
-      }
-      inline(src, tokens = []) {
-        this.inlineQueue.push({ src, tokens });
-        return tokens;
-      }
-      /**
-       * Lexing/Compiling
-       */
-      inlineTokens(src, tokens = []) {
-        let maskedSrc = src;
-        let match = null;
-        if (this.tokens.links) {
-          const links = Object.keys(this.tokens.links);
-          if (links.length > 0) {
-            while ((match = this.tokenizer.rules.inline.reflinkSearch.exec(maskedSrc)) != null) {
-              if (links.includes(match[0].slice(match[0].lastIndexOf("[") + 1, -1))) {
-                maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.reflinkSearch.lastIndex);
-              }
-            }
-          }
-        }
-        while ((match = this.tokenizer.rules.inline.anyPunctuation.exec(maskedSrc)) != null) {
-          maskedSrc = maskedSrc.slice(0, match.index) + "++" + maskedSrc.slice(this.tokenizer.rules.inline.anyPunctuation.lastIndex);
-        }
-        while ((match = this.tokenizer.rules.inline.blockSkip.exec(maskedSrc)) != null) {
-          maskedSrc = maskedSrc.slice(0, match.index) + "[" + "a".repeat(match[0].length - 2) + "]" + maskedSrc.slice(this.tokenizer.rules.inline.blockSkip.lastIndex);
-        }
-        let keepPrevChar = false;
-        let prevChar = "";
-        while (src) {
-          if (!keepPrevChar) {
-            prevChar = "";
-          }
-          keepPrevChar = false;
-          let token;
-          if (this.options.extensions?.inline?.some((extTokenizer) => {
-            if (token = extTokenizer.call({ lexer: this }, src, tokens)) {
-              src = src.substring(token.raw.length);
-              tokens.push(token);
-              return true;
-            }
-            return false;
-          })) {
-            continue;
-          }
-          if (token = this.tokenizer.escape(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.tag(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.link(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.reflink(src, this.tokens.links)) {
-            src = src.substring(token.raw.length);
-            const lastToken = tokens.at(-1);
-            if (token.type === "text" && lastToken?.type === "text") {
-              lastToken.raw += token.raw;
-              lastToken.text += token.text;
-            } else {
-              tokens.push(token);
-            }
-            continue;
-          }
-          if (token = this.tokenizer.emStrong(src, maskedSrc, prevChar)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.codespan(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.br(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.del(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (token = this.tokenizer.autolink(src)) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          if (!this.state.inLink && (token = this.tokenizer.url(src))) {
-            src = src.substring(token.raw.length);
-            tokens.push(token);
-            continue;
-          }
-          let cutSrc = src;
-          if (this.options.extensions?.startInline) {
-            let startIndex = Infinity;
-            const tempSrc = src.slice(1);
-            let tempStart;
-            this.options.extensions.startInline.forEach((getStartIndex) => {
-              tempStart = getStartIndex.call({ lexer: this }, tempSrc);
-              if (typeof tempStart === "number" && tempStart >= 0) {
-                startIndex = Math.min(startIndex, tempStart);
-              }
-            });
-            if (startIndex < Infinity && startIndex >= 0) {
-              cutSrc = src.substring(0, startIndex + 1);
-            }
-          }
-          if (token = this.tokenizer.inlineText(cutSrc)) {
-            src = src.substring(token.raw.length);
-            if (token.raw.slice(-1) !== "_") {
-              prevChar = token.raw.slice(-1);
-            }
-            keepPrevChar = true;
-            const lastToken = tokens.at(-1);
-            if (lastToken?.type === "text") {
-              lastToken.raw += token.raw;
-              lastToken.text += token.text;
-            } else {
-              tokens.push(token);
-            }
-            continue;
-          }
-          if (src) {
-            const errMsg = "Infinite loop on byte: " + src.charCodeAt(0);
-            if (this.options.silent) {
-              console.error(errMsg);
-              break;
-            } else {
-              throw new Error(errMsg);
-            }
-          }
-        }
-        return tokens;
-      }
-    };
-    var _Renderer = class {
-      options;
-      parser;
-      // set by the parser
-      constructor(options2) {
-        this.options = options2 || _defaults;
-      }
-      space(token) {
-        return "";
-      }
-      code({ text, lang, escaped }) {
-        const langString = (lang || "").match(other.notSpaceStart)?.[0];
-        const code = text.replace(other.endingNewline, "") + "\n";
-        if (!langString) {
-          return "<pre><code>" + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
-        }
-        return '<pre><code class="language-' + escape2(langString) + '">' + (escaped ? code : escape2(code, true)) + "</code></pre>\n";
-      }
-      blockquote({ tokens }) {
-        const body = this.parser.parse(tokens);
-        return `<blockquote>
-${body}</blockquote>
-`;
-      }
-      html({ text }) {
-        return text;
-      }
-      heading({ tokens, depth }) {
-        return `<h${depth}>${this.parser.parseInline(tokens)}</h${depth}>
-`;
-      }
-      hr(token) {
-        return "<hr>\n";
-      }
-      list(token) {
-        const ordered = token.ordered;
-        const start = token.start;
-        let body = "";
-        for (let j = 0; j < token.items.length; j++) {
-          const item = token.items[j];
-          body += this.listitem(item);
-        }
-        const type = ordered ? "ol" : "ul";
-        const startAttr = ordered && start !== 1 ? ' start="' + start + '"' : "";
-        return "<" + type + startAttr + ">\n" + body + "</" + type + ">\n";
-      }
-      listitem(item) {
-        let itemBody = "";
-        if (item.task) {
-          const checkbox = this.checkbox({ checked: !!item.checked });
-          if (item.loose) {
-            if (item.tokens[0]?.type === "paragraph") {
-              item.tokens[0].text = checkbox + " " + item.tokens[0].text;
-              if (item.tokens[0].tokens && item.tokens[0].tokens.length > 0 && item.tokens[0].tokens[0].type === "text") {
-                item.tokens[0].tokens[0].text = checkbox + " " + escape2(item.tokens[0].tokens[0].text);
-                item.tokens[0].tokens[0].escaped = true;
-              }
-            } else {
-              item.tokens.unshift({
-                type: "text",
-                raw: checkbox + " ",
-                text: checkbox + " ",
-                escaped: true
-              });
-            }
-          } else {
-            itemBody += checkbox + " ";
-          }
-        }
-        itemBody += this.parser.parse(item.tokens, !!item.loose);
-        return `<li>${itemBody}</li>
-`;
-      }
-      checkbox({ checked }) {
-        return "<input " + (checked ? 'checked="" ' : "") + 'disabled="" type="checkbox">';
-      }
-      paragraph({ tokens }) {
-        return `<p>${this.parser.parseInline(tokens)}</p>
-`;
-      }
-      table(token) {
-        let header = "";
-        let cell = "";
-        for (let j = 0; j < token.header.length; j++) {
-          cell += this.tablecell(token.header[j]);
-        }
-        header += this.tablerow({ text: cell });
-        let body = "";
-        for (let j = 0; j < token.rows.length; j++) {
-          const row = token.rows[j];
-          cell = "";
-          for (let k = 0; k < row.length; k++) {
-            cell += this.tablecell(row[k]);
-          }
-          body += this.tablerow({ text: cell });
-        }
-        if (body) body = `<tbody>${body}</tbody>`;
-        return "<table>\n<thead>\n" + header + "</thead>\n" + body + "</table>\n";
-      }
-      tablerow({ text }) {
-        return `<tr>
-${text}</tr>
-`;
-      }
-      tablecell(token) {
-        const content = this.parser.parseInline(token.tokens);
-        const type = token.header ? "th" : "td";
-        const tag2 = token.align ? `<${type} align="${token.align}">` : `<${type}>`;
-        return tag2 + content + `</${type}>
-`;
-      }
-      /**
-       * span level renderer
-       */
-      strong({ tokens }) {
-        return `<strong>${this.parser.parseInline(tokens)}</strong>`;
-      }
-      em({ tokens }) {
-        return `<em>${this.parser.parseInline(tokens)}</em>`;
-      }
-      codespan({ text }) {
-        return `<code>${escape2(text, true)}</code>`;
-      }
-      br(token) {
-        return "<br>";
-      }
-      del({ tokens }) {
-        return `<del>${this.parser.parseInline(tokens)}</del>`;
-      }
-      link({ href, title, tokens }) {
-        const text = this.parser.parseInline(tokens);
-        const cleanHref = cleanUrl(href);
-        if (cleanHref === null) {
-          return text;
-        }
-        href = cleanHref;
-        let out = '<a href="' + href + '"';
-        if (title) {
-          out += ' title="' + escape2(title) + '"';
-        }
-        out += ">" + text + "</a>";
-        return out;
-      }
-      image({ href, title, text, tokens }) {
-        if (tokens) {
-          text = this.parser.parseInline(tokens, this.parser.textRenderer);
-        }
-        const cleanHref = cleanUrl(href);
-        if (cleanHref === null) {
-          return escape2(text);
-        }
-        href = cleanHref;
-        let out = `<img src="${href}" alt="${text}"`;
-        if (title) {
-          out += ` title="${escape2(title)}"`;
-        }
-        out += ">";
-        return out;
-      }
-      text(token) {
-        return "tokens" in token && token.tokens ? this.parser.parseInline(token.tokens) : "escaped" in token && token.escaped ? token.text : escape2(token.text);
-      }
-    };
-    var _TextRenderer = class {
-      // no need for block level renderers
-      strong({ text }) {
-        return text;
-      }
-      em({ text }) {
-        return text;
-      }
-      codespan({ text }) {
-        return text;
-      }
-      del({ text }) {
-        return text;
-      }
-      html({ text }) {
-        return text;
-      }
-      text({ text }) {
-        return text;
-      }
-      link({ text }) {
-        return "" + text;
-      }
-      image({ text }) {
-        return "" + text;
-      }
-      br() {
-        return "";
-      }
-    };
-    var _Parser = class __Parser {
-      options;
-      renderer;
-      textRenderer;
-      constructor(options2) {
-        this.options = options2 || _defaults;
-        this.options.renderer = this.options.renderer || new _Renderer();
-        this.renderer = this.options.renderer;
-        this.renderer.options = this.options;
-        this.renderer.parser = this;
-        this.textRenderer = new _TextRenderer();
-      }
-      /**
-       * Static Parse Method
-       */
-      static parse(tokens, options2) {
-        const parser2 = new __Parser(options2);
-        return parser2.parse(tokens);
-      }
-      /**
-       * Static Parse Inline Method
-       */
-      static parseInline(tokens, options2) {
-        const parser2 = new __Parser(options2);
-        return parser2.parseInline(tokens);
-      }
-      /**
-       * Parse Loop
-       */
-      parse(tokens, top = true) {
-        let out = "";
-        for (let i = 0; i < tokens.length; i++) {
-          const anyToken = tokens[i];
-          if (this.options.extensions?.renderers?.[anyToken.type]) {
-            const genericToken = anyToken;
-            const ret = this.options.extensions.renderers[genericToken.type].call({ parser: this }, genericToken);
-            if (ret !== false || !["space", "hr", "heading", "code", "table", "blockquote", "list", "html", "paragraph", "text"].includes(genericToken.type)) {
-              out += ret || "";
-              continue;
-            }
-          }
-          const token = anyToken;
-          switch (token.type) {
-            case "space": {
-              out += this.renderer.space(token);
-              continue;
-            }
-            case "hr": {
-              out += this.renderer.hr(token);
-              continue;
-            }
-            case "heading": {
-              out += this.renderer.heading(token);
-              continue;
-            }
-            case "code": {
-              out += this.renderer.code(token);
-              continue;
-            }
-            case "table": {
-              out += this.renderer.table(token);
-              continue;
-            }
-            case "blockquote": {
-              out += this.renderer.blockquote(token);
-              continue;
-            }
-            case "list": {
-              out += this.renderer.list(token);
-              continue;
-            }
-            case "html": {
-              out += this.renderer.html(token);
-              continue;
-            }
-            case "paragraph": {
-              out += this.renderer.paragraph(token);
-              continue;
-            }
-            case "text": {
-              let textToken = token;
-              let body = this.renderer.text(textToken);
-              while (i + 1 < tokens.length && tokens[i + 1].type === "text") {
-                textToken = tokens[++i];
-                body += "\n" + this.renderer.text(textToken);
-              }
-              if (top) {
-                out += this.renderer.paragraph({
-                  type: "paragraph",
-                  raw: body,
-                  text: body,
-                  tokens: [{ type: "text", raw: body, text: body, escaped: true }]
-                });
-              } else {
-                out += body;
-              }
-              continue;
-            }
-            default: {
-              const errMsg = 'Token with "' + token.type + '" type was not found.';
-              if (this.options.silent) {
-                console.error(errMsg);
-                return "";
-              } else {
-                throw new Error(errMsg);
-              }
-            }
-          }
-        }
-        return out;
-      }
-      /**
-       * Parse Inline Tokens
-       */
-      parseInline(tokens, renderer = this.renderer) {
-        let out = "";
-        for (let i = 0; i < tokens.length; i++) {
-          const anyToken = tokens[i];
-          if (this.options.extensions?.renderers?.[anyToken.type]) {
-            const ret = this.options.extensions.renderers[anyToken.type].call({ parser: this }, anyToken);
-            if (ret !== false || !["escape", "html", "link", "image", "strong", "em", "codespan", "br", "del", "text"].includes(anyToken.type)) {
-              out += ret || "";
-              continue;
-            }
-          }
-          const token = anyToken;
-          switch (token.type) {
-            case "escape": {
-              out += renderer.text(token);
-              break;
-            }
-            case "html": {
-              out += renderer.html(token);
-              break;
-            }
-            case "link": {
-              out += renderer.link(token);
-              break;
-            }
-            case "image": {
-              out += renderer.image(token);
-              break;
-            }
-            case "strong": {
-              out += renderer.strong(token);
-              break;
-            }
-            case "em": {
-              out += renderer.em(token);
-              break;
-            }
-            case "codespan": {
-              out += renderer.codespan(token);
-              break;
-            }
-            case "br": {
-              out += renderer.br(token);
-              break;
-            }
-            case "del": {
-              out += renderer.del(token);
-              break;
-            }
-            case "text": {
-              out += renderer.text(token);
-              break;
-            }
-            default: {
-              const errMsg = 'Token with "' + token.type + '" type was not found.';
-              if (this.options.silent) {
-                console.error(errMsg);
-                return "";
-              } else {
-                throw new Error(errMsg);
-              }
-            }
-          }
-        }
-        return out;
-      }
-    };
-    var _Hooks = class {
-      options;
-      block;
-      constructor(options2) {
-        this.options = options2 || _defaults;
-      }
-      static passThroughHooks = /* @__PURE__ */ new Set([
-        "preprocess",
-        "postprocess",
-        "processAllTokens"
-      ]);
-      /**
-       * Process markdown before marked
-       */
-      preprocess(markdown) {
-        return markdown;
-      }
-      /**
-       * Process HTML after marked is finished
-       */
-      postprocess(html2) {
-        return html2;
-      }
-      /**
-       * Process all tokens before walk tokens
-       */
-      processAllTokens(tokens) {
-        return tokens;
-      }
-      /**
-       * Provide function to tokenize markdown
-       */
-      provideLexer() {
-        return this.block ? _Lexer.lex : _Lexer.lexInline;
-      }
-      /**
-       * Provide function to parse tokens
-       */
-      provideParser() {
-        return this.block ? _Parser.parse : _Parser.parseInline;
-      }
-    };
-    var Marked = class {
-      defaults = _getDefaults();
-      options = this.setOptions;
-      parse = this.parseMarkdown(true);
-      parseInline = this.parseMarkdown(false);
-      Parser = _Parser;
-      Renderer = _Renderer;
-      TextRenderer = _TextRenderer;
-      Lexer = _Lexer;
-      Tokenizer = _Tokenizer;
-      Hooks = _Hooks;
-      constructor(...args) {
-        this.use(...args);
-      }
-      /**
-       * Run callback for every token
-       */
-      walkTokens(tokens, callback) {
-        let values = [];
-        for (const token of tokens) {
-          values = values.concat(callback.call(this, token));
-          switch (token.type) {
-            case "table": {
-              const tableToken = token;
-              for (const cell of tableToken.header) {
-                values = values.concat(this.walkTokens(cell.tokens, callback));
-              }
-              for (const row of tableToken.rows) {
-                for (const cell of row) {
-                  values = values.concat(this.walkTokens(cell.tokens, callback));
-                }
-              }
-              break;
-            }
-            case "list": {
-              const listToken = token;
-              values = values.concat(this.walkTokens(listToken.items, callback));
-              break;
-            }
-            default: {
-              const genericToken = token;
-              if (this.defaults.extensions?.childTokens?.[genericToken.type]) {
-                this.defaults.extensions.childTokens[genericToken.type].forEach((childTokens) => {
-                  const tokens2 = genericToken[childTokens].flat(Infinity);
-                  values = values.concat(this.walkTokens(tokens2, callback));
-                });
-              } else if (genericToken.tokens) {
-                values = values.concat(this.walkTokens(genericToken.tokens, callback));
-              }
-            }
-          }
-        }
-        return values;
-      }
-      use(...args) {
-        const extensions = this.defaults.extensions || { renderers: {}, childTokens: {} };
-        args.forEach((pack) => {
-          const opts = { ...pack };
-          opts.async = this.defaults.async || opts.async || false;
-          if (pack.extensions) {
-            pack.extensions.forEach((ext) => {
-              if (!ext.name) {
-                throw new Error("extension name required");
-              }
-              if ("renderer" in ext) {
-                const prevRenderer = extensions.renderers[ext.name];
-                if (prevRenderer) {
-                  extensions.renderers[ext.name] = function(...args2) {
-                    let ret = ext.renderer.apply(this, args2);
-                    if (ret === false) {
-                      ret = prevRenderer.apply(this, args2);
-                    }
-                    return ret;
-                  };
-                } else {
-                  extensions.renderers[ext.name] = ext.renderer;
-                }
-              }
-              if ("tokenizer" in ext) {
-                if (!ext.level || ext.level !== "block" && ext.level !== "inline") {
-                  throw new Error("extension level must be 'block' or 'inline'");
-                }
-                const extLevel = extensions[ext.level];
-                if (extLevel) {
-                  extLevel.unshift(ext.tokenizer);
-                } else {
-                  extensions[ext.level] = [ext.tokenizer];
-                }
-                if (ext.start) {
-                  if (ext.level === "block") {
-                    if (extensions.startBlock) {
-                      extensions.startBlock.push(ext.start);
-                    } else {
-                      extensions.startBlock = [ext.start];
-                    }
-                  } else if (ext.level === "inline") {
-                    if (extensions.startInline) {
-                      extensions.startInline.push(ext.start);
-                    } else {
-                      extensions.startInline = [ext.start];
-                    }
-                  }
-                }
-              }
-              if ("childTokens" in ext && ext.childTokens) {
-                extensions.childTokens[ext.name] = ext.childTokens;
-              }
-            });
-            opts.extensions = extensions;
-          }
-          if (pack.renderer) {
-            const renderer = this.defaults.renderer || new _Renderer(this.defaults);
-            for (const prop in pack.renderer) {
-              if (!(prop in renderer)) {
-                throw new Error(`renderer '${prop}' does not exist`);
-              }
-              if (["options", "parser"].includes(prop)) {
-                continue;
-              }
-              const rendererProp = prop;
-              const rendererFunc = pack.renderer[rendererProp];
-              const prevRenderer = renderer[rendererProp];
-              renderer[rendererProp] = (...args2) => {
-                let ret = rendererFunc.apply(renderer, args2);
-                if (ret === false) {
-                  ret = prevRenderer.apply(renderer, args2);
-                }
-                return ret || "";
-              };
-            }
-            opts.renderer = renderer;
-          }
-          if (pack.tokenizer) {
-            const tokenizer = this.defaults.tokenizer || new _Tokenizer(this.defaults);
-            for (const prop in pack.tokenizer) {
-              if (!(prop in tokenizer)) {
-                throw new Error(`tokenizer '${prop}' does not exist`);
-              }
-              if (["options", "rules", "lexer"].includes(prop)) {
-                continue;
-              }
-              const tokenizerProp = prop;
-              const tokenizerFunc = pack.tokenizer[tokenizerProp];
-              const prevTokenizer = tokenizer[tokenizerProp];
-              tokenizer[tokenizerProp] = (...args2) => {
-                let ret = tokenizerFunc.apply(tokenizer, args2);
-                if (ret === false) {
-                  ret = prevTokenizer.apply(tokenizer, args2);
-                }
-                return ret;
-              };
-            }
-            opts.tokenizer = tokenizer;
-          }
-          if (pack.hooks) {
-            const hooks = this.defaults.hooks || new _Hooks();
-            for (const prop in pack.hooks) {
-              if (!(prop in hooks)) {
-                throw new Error(`hook '${prop}' does not exist`);
-              }
-              if (["options", "block"].includes(prop)) {
-                continue;
-              }
-              const hooksProp = prop;
-              const hooksFunc = pack.hooks[hooksProp];
-              const prevHook = hooks[hooksProp];
-              if (_Hooks.passThroughHooks.has(prop)) {
-                hooks[hooksProp] = (arg) => {
-                  if (this.defaults.async) {
-                    return Promise.resolve(hooksFunc.call(hooks, arg)).then((ret2) => {
-                      return prevHook.call(hooks, ret2);
-                    });
-                  }
-                  const ret = hooksFunc.call(hooks, arg);
-                  return prevHook.call(hooks, ret);
-                };
-              } else {
-                hooks[hooksProp] = (...args2) => {
-                  let ret = hooksFunc.apply(hooks, args2);
-                  if (ret === false) {
-                    ret = prevHook.apply(hooks, args2);
-                  }
-                  return ret;
-                };
-              }
-            }
-            opts.hooks = hooks;
-          }
-          if (pack.walkTokens) {
-            const walkTokens2 = this.defaults.walkTokens;
-            const packWalktokens = pack.walkTokens;
-            opts.walkTokens = function(token) {
-              let values = [];
-              values.push(packWalktokens.call(this, token));
-              if (walkTokens2) {
-                values = values.concat(walkTokens2.call(this, token));
-              }
-              return values;
-            };
-          }
-          this.defaults = { ...this.defaults, ...opts };
-        });
-        return this;
-      }
-      setOptions(opt) {
-        this.defaults = { ...this.defaults, ...opt };
-        return this;
-      }
-      lexer(src, options2) {
-        return _Lexer.lex(src, options2 ?? this.defaults);
-      }
-      parser(tokens, options2) {
-        return _Parser.parse(tokens, options2 ?? this.defaults);
-      }
-      parseMarkdown(blockType) {
-        const parse2 = (src, options2) => {
-          const origOpt = { ...options2 };
-          const opt = { ...this.defaults, ...origOpt };
-          const throwError = this.onError(!!opt.silent, !!opt.async);
-          if (this.defaults.async === true && origOpt.async === false) {
-            return throwError(new Error("marked(): The async option was set to true by an extension. Remove async: false from the parse options object to return a Promise."));
-          }
-          if (typeof src === "undefined" || src === null) {
-            return throwError(new Error("marked(): input parameter is undefined or null"));
-          }
-          if (typeof src !== "string") {
-            return throwError(new Error("marked(): input parameter is of type " + Object.prototype.toString.call(src) + ", string expected"));
-          }
-          if (opt.hooks) {
-            opt.hooks.options = opt;
-            opt.hooks.block = blockType;
-          }
-          const lexer2 = opt.hooks ? opt.hooks.provideLexer() : blockType ? _Lexer.lex : _Lexer.lexInline;
-          const parser2 = opt.hooks ? opt.hooks.provideParser() : blockType ? _Parser.parse : _Parser.parseInline;
-          if (opt.async) {
-            return Promise.resolve(opt.hooks ? opt.hooks.preprocess(src) : src).then((src2) => lexer2(src2, opt)).then((tokens) => opt.hooks ? opt.hooks.processAllTokens(tokens) : tokens).then((tokens) => opt.walkTokens ? Promise.all(this.walkTokens(tokens, opt.walkTokens)).then(() => tokens) : tokens).then((tokens) => parser2(tokens, opt)).then((html2) => opt.hooks ? opt.hooks.postprocess(html2) : html2).catch(throwError);
-          }
-          try {
-            if (opt.hooks) {
-              src = opt.hooks.preprocess(src);
-            }
-            let tokens = lexer2(src, opt);
-            if (opt.hooks) {
-              tokens = opt.hooks.processAllTokens(tokens);
-            }
-            if (opt.walkTokens) {
-              this.walkTokens(tokens, opt.walkTokens);
-            }
-            let html2 = parser2(tokens, opt);
-            if (opt.hooks) {
-              html2 = opt.hooks.postprocess(html2);
-            }
-            return html2;
-          } catch (e) {
-            return throwError(e);
-          }
-        };
-        return parse2;
-      }
-      onError(silent, async) {
-        return (e) => {
-          e.message += "\nPlease report this to https://github.com/markedjs/marked.";
-          if (silent) {
-            const msg = "<p>An error occurred:</p><pre>" + escape2(e.message + "", true) + "</pre>";
-            if (async) {
-              return Promise.resolve(msg);
-            }
-            return msg;
-          }
-          if (async) {
-            return Promise.reject(e);
-          }
-          throw e;
-        };
-      }
-    };
-    var markedInstance = new Marked();
-    function marked(src, opt) {
-      return markedInstance.parse(src, opt);
-    }
-    marked.options = marked.setOptions = function(options2) {
-      markedInstance.setOptions(options2);
-      marked.defaults = markedInstance.defaults;
-      changeDefaults(marked.defaults);
-      return marked;
-    };
-    marked.getDefaults = _getDefaults;
-    marked.defaults = _defaults;
-    marked.use = function(...args) {
-      markedInstance.use(...args);
-      marked.defaults = markedInstance.defaults;
-      changeDefaults(marked.defaults);
-      return marked;
-    };
-    marked.walkTokens = function(tokens, callback) {
-      return markedInstance.walkTokens(tokens, callback);
-    };
-    marked.parseInline = markedInstance.parseInline;
-    marked.Parser = _Parser;
-    marked.parser = _Parser.parse;
-    marked.Renderer = _Renderer;
-    marked.TextRenderer = _TextRenderer;
-    marked.Lexer = _Lexer;
-    marked.lexer = _Lexer.lex;
-    marked.Tokenizer = _Tokenizer;
-    marked.Hooks = _Hooks;
-    marked.parse = marked;
-    var options = marked.options;
-    var setOptions = marked.setOptions;
-    var use = marked.use;
-    var walkTokens = marked.walkTokens;
-    var parseInline = marked.parseInline;
-    var parse = marked;
-    var parser = _Parser.parse;
-    var lexer = _Lexer.lex;
+    return () => controller.abort();
+  }, [url, revision]);
+  return state?.url === url ? state : { status: "loading", data: null };
+}
+function errorText(t, error) {
+  return t(error.key ?? "error.network", { status: error.status });
+}
+async function copyText(text2) {
+  const copied = navigator.clipboard?.writeText ? await navigator.clipboard.writeText(text2).then(() => true, () => false) : false;
+  if (copied) return;
+  const area = document.createElement("textarea");
+  area.value = text2;
+  area.readOnly = true;
+  area.style.cssText = "position:fixed;opacity:0";
+  document.body.appendChild(area);
+  try {
+    area.select();
+    if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
+  } finally {
+    area.remove();
   }
-});
-
-// node_modules/dompurify/dist/purify.cjs.js
-var require_purify_cjs = __commonJS({
-  "node_modules/dompurify/dist/purify.cjs.js"(exports2, module2) {
-    "use strict";
-    function _OverloadYield(e, d) {
-      this.v = e, this.k = d;
-    }
-    function _arrayLikeToArray(r, a) {
-      (null == a || a > r.length) && (a = r.length);
-      for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-      return n;
-    }
-    function _arrayWithHoles(r) {
-      if (Array.isArray(r)) return r;
-    }
-    function _iterableToArrayLimit(r, l) {
-      var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-      if (null != t) {
-        var e, n, i, u, a = [], f = true, o = false;
-        try {
-          if (i = (t = t.call(r)).next, 0 === l) {
-            if (Object(t) !== t) return;
-            f = false;
-          } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = true) ;
-        } catch (r2) {
-          o = true, n = r2;
-        } finally {
-          try {
-            if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
-          } finally {
-            if (o) throw n;
-          }
-        }
-        return a;
-      }
-    }
-    function _nonIterableRest() {
-      throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-    }
-    function _slicedToArray(r, e) {
-      return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
-    }
-    function _unsupportedIterableToArray(r, a) {
-      if (r) {
-        if ("string" == typeof r) return _arrayLikeToArray(r, a);
-        var t = {}.toString.call(r).slice(8, -1);
-        return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-      }
-    }
-    function AsyncGenerator(e) {
-      var t, n;
-      function resume(t2, n2) {
-        try {
-          var r = e[t2](n2), o = r.value, u = o instanceof _OverloadYield;
-          Promise.resolve(u ? o.v : o).then(function(n3) {
-            if (u) {
-              var i = "return" === t2 && o.k ? t2 : "next";
-              if (!o.k || n3.done) return resume(i, n3);
-              n3 = e[i](n3).value;
-            }
-            settle(!!r.done, n3);
-          }, function(e2) {
-            resume("throw", e2);
-          });
-        } catch (e2) {
-          settle(2, e2);
-        }
-      }
-      function settle(e2, r) {
-        2 === e2 ? t.reject(r) : t.resolve({
-          value: r,
-          done: e2
-        }), (t = t.next) ? resume(t.key, t.arg) : n = null;
-      }
-      this._invoke = function(e2, r) {
-        return new Promise(function(o, u) {
-          var i = {
-            key: e2,
-            arg: r,
-            resolve: o,
-            reject: u,
-            next: null
-          };
-          n ? n = n.next = i : (t = n = i, resume(e2, r));
-        });
-      }, "function" != typeof e.return && (this.return = void 0);
-    }
-    AsyncGenerator.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function() {
-      return this;
-    }, AsyncGenerator.prototype.next = function(e) {
-      return this._invoke("next", e);
-    }, AsyncGenerator.prototype.throw = function(e) {
-      return this._invoke("throw", e);
-    }, AsyncGenerator.prototype.return = function(e) {
-      return this._invoke("return", e);
-    };
-    var entries = Object.entries;
-    var objectKeys = Object.keys;
-    var setPrototypeOf = Object.setPrototypeOf;
-    var isFrozen = Object.isFrozen;
-    var getPrototypeOf = Object.getPrototypeOf;
-    var getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-    var freeze = Object.freeze;
-    var seal = Object.seal;
-    var create = Object.create;
-    var _ref = typeof Reflect !== "undefined" && Reflect;
-    var apply = _ref.apply;
-    var construct = _ref.construct;
-    if (!freeze) freeze = function freeze2(x) {
-      return x;
-    };
-    if (!seal) seal = function seal2(x) {
-      return x;
-    };
-    if (!apply) apply = function apply2(func, thisArg) {
-      for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
-      return func.apply(thisArg, args);
-    };
-    if (!construct) construct = function construct2(Func) {
-      for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) args[_key2 - 1] = arguments[_key2];
-      return new Func(...args);
-    };
-    var arrayForEach = unapply(Array.prototype.forEach);
-    var arrayLastIndexOf = unapply(Array.prototype.lastIndexOf);
-    var arrayPop = unapply(Array.prototype.pop);
-    var arrayPush = unapply(Array.prototype.push);
-    var arraySlice = unapply(Array.prototype.slice);
-    var arraySplice = unapply(Array.prototype.splice);
-    var arrayIsArray = Array.isArray;
-    var setCreate = unconstruct(Set);
-    var setAdd = unapply(Set.prototype.add);
-    var setHas = unapply(Set.prototype.has);
-    var setDelete = unapply(Set.prototype.delete);
-    var mapCreate = unconstruct(Map);
-    var mapGet = unapply(Map.prototype.get);
-    var mapSet = unapply(Map.prototype.set);
-    var stringToLowerCase = unapply(String.prototype.toLowerCase);
-    var stringToString = unapply(String.prototype.toString);
-    var stringMatch = unapply(String.prototype.match);
-    var stringReplace = unapply(String.prototype.replace);
-    var stringIndexOf = unapply(String.prototype.indexOf);
-    var stringTrim = unapply(String.prototype.trim);
-    var numberToString = unapply(Number.prototype.toString);
-    var booleanToString = unapply(Boolean.prototype.toString);
-    var bigintToString = typeof BigInt === "undefined" ? null : unapply(BigInt.prototype.toString);
-    var symbolToString = typeof Symbol === "undefined" ? null : unapply(Symbol.prototype.toString);
-    var objectHasOwnProperty = unapply(Object.prototype.hasOwnProperty);
-    var objectToString = unapply(Object.prototype.toString);
-    var regExpTestRaw = RegExp.prototype.test;
-    var regExpTest = function regExpTest2(regExp, value) {
-      if (regExp instanceof RegExp) regExp.lastIndex = 0;
-      return apply(regExpTestRaw, regExp, [value]);
-    };
-    var typeErrorCreate = unconstruct(TypeError);
-    function unapply(func) {
-      return function(thisArg) {
-        for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) args[_key3 - 1] = arguments[_key3];
-        return apply(func, thisArg, args);
-      };
-    }
-    function unconstruct(Func) {
-      return function() {
-        for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) args[_key4] = arguments[_key4];
-        return construct(Func, args);
-      };
-    }
-    function addToSet(set, array) {
-      let transformCaseFunc = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : stringToLowerCase;
-      if (setPrototypeOf) setPrototypeOf(set, null);
-      if (!arrayIsArray(array)) return set;
-      let l = array.length;
-      while (l--) {
-        let element = array[l];
-        if (typeof element === "string") {
-          const lcElement = transformCaseFunc(element);
-          if (lcElement !== element) {
-            if (!isFrozen(array)) array[l] = lcElement;
-            element = lcElement;
-          }
-        }
-        set[element] = true;
-      }
-      return set;
-    }
-    function cleanArray(array) {
-      for (let index = 0; index < array.length; index++) if (!objectHasOwnProperty(array, index)) array[index] = null;
-      return array;
-    }
-    function clone(object) {
-      const newObject = create(null);
-      for (const _ref2 of entries(object)) {
-        var _ref3 = _slicedToArray(_ref2, 2);
-        const property = _ref3[0];
-        const value = _ref3[1];
-        if (objectHasOwnProperty(object, property)) {
-          if (arrayIsArray(value)) newObject[property] = cleanArray(value);
-          else if (value && typeof value === "object" && value.constructor === Object) newObject[property] = clone(value);
-          else newObject[property] = value;
-        }
-      }
-      return newObject;
-    }
-    function cloneSet(set) {
-      const newSet = create(null);
-      const keys = objectKeys(set);
-      let l = keys.length;
-      while (l--) newSet[keys[l]] = set[keys[l]];
-      return newSet;
-    }
-    function stringifyValue(value) {
-      switch (typeof value) {
-        case "string":
-          return value;
-        case "number":
-          return numberToString(value);
-        case "boolean":
-          return booleanToString(value);
-        case "bigint":
-          return bigintToString ? bigintToString(value) : "0";
-        case "symbol":
-          return symbolToString ? symbolToString(value) : "Symbol()";
-        case "undefined":
-          return objectToString(value);
-        case "function":
-        case "object": {
-          if (value === null) return objectToString(value);
-          const valueAsRecord = value;
-          const valueToString = lookupGetter(valueAsRecord, "toString");
-          if (typeof valueToString === "function") {
-            const stringified = valueToString(valueAsRecord);
-            return typeof stringified === "string" ? stringified : objectToString(stringified);
-          }
-          return objectToString(value);
-        }
-        default:
-          return objectToString(value);
-      }
-    }
-    function lookupGetter(object, prop) {
-      while (object !== null) {
-        const desc = getOwnPropertyDescriptor(object, prop);
-        if (desc) {
-          if (desc.get) return unapply(desc.get);
-          if (typeof desc.value === "function") return unapply(desc.value);
-        }
-        object = getPrototypeOf(object);
-      }
-      function fallbackValue() {
-        return null;
-      }
-      return fallbackValue;
-    }
-    function lookupAccessor(object, prop) {
-      while (object !== null) {
-        const desc = getOwnPropertyDescriptor(object, prop);
-        if (desc) return desc.get ? unapply(desc.get) : null;
-        object = getPrototypeOf(object);
-      }
-      return null;
-    }
-    function isRegex(value) {
-      if (!value) return false;
-      try {
-        regExpTest(value, "");
-        return true;
-      } catch (_unused) {
-        return false;
-      }
-    }
-    var html$1 = freeze([
-      "a",
-      "abbr",
-      "acronym",
-      "address",
-      "area",
-      "article",
-      "aside",
-      "audio",
-      "b",
-      "bdi",
-      "bdo",
-      "big",
-      "blink",
-      "blockquote",
-      "body",
-      "br",
-      "button",
-      "canvas",
-      "caption",
-      "center",
-      "cite",
-      "code",
-      "col",
-      "colgroup",
-      "content",
-      "data",
-      "datalist",
-      "dd",
-      "decorator",
-      "del",
-      "details",
-      "dfn",
-      "dialog",
-      "dir",
+}
+function decode(text2) {
+  try {
+    return decodeURIComponent(text2);
+  } catch (malformedEscape) {
+    return void 0;
+  }
+}
+function linkedTab(href, currentPath, paths) {
+  if (/^(?:[#/\\]|[a-z][a-z\d+.-]*:)/i.test(href)) return void 0;
+  try {
+    const base = new URL(currentPath.split("/").map(encodeURIComponent).join("/"), "https://sdd.invalid/feature/");
+    const target = new URL(href, base);
+    const pathname = decode(target.pathname);
+    return DOC_TABS.find((key) => pathname === "/feature/" + paths[key]);
+  } catch (invalidLink) {
+    return void 0;
+  }
+}
+function chip(text2) {
+  return (0, import_react2.createElement)("span", { className: "sddwb-chip" }, text2);
+}
+function DocumentPane({ workspaceId, featureName, docKey, paths, revision, onSelect, t }) {
+  const [retry, setRetry] = (0, import_react2.useState)(0);
+  const [unsupported, setUnsupported] = (0, import_react2.useState)(null);
+  const url = endpoint("doc", { workspaceId, feature: featureName, doc: docKey });
+  const result = useJson(url, revision + retry);
+  if (result.status === "error") {
+    return (0, import_react2.createElement)(
       "div",
-      "dl",
-      "dt",
-      "element",
-      "em",
-      "fieldset",
-      "figcaption",
-      "figure",
-      "font",
-      "footer",
-      "form",
-      "h1",
-      "h2",
-      "h3",
-      "h4",
-      "h5",
-      "h6",
-      "head",
-      "header",
-      "hgroup",
-      "hr",
-      "html",
-      "i",
-      "img",
-      "input",
-      "ins",
-      "kbd",
-      "label",
-      "legend",
-      "li",
-      "main",
-      "map",
-      "mark",
-      "marquee",
-      "menu",
-      "menuitem",
-      "meter",
-      "nav",
-      "nobr",
-      "ol",
-      "optgroup",
-      "option",
-      "output",
-      "p",
-      "picture",
-      "pre",
-      "progress",
-      "q",
-      "rp",
-      "rt",
-      "ruby",
-      "s",
-      "samp",
-      "search",
-      "section",
-      "select",
-      "shadow",
-      "slot",
-      "small",
-      "source",
-      "spacer",
-      "span",
-      "strike",
-      "strong",
-      "style",
-      "sub",
-      "summary",
-      "sup",
-      "table",
-      "tbody",
-      "td",
-      "template",
-      "textarea",
-      "tfoot",
-      "th",
-      "thead",
-      "time",
-      "tr",
-      "track",
-      "tt",
-      "u",
-      "ul",
-      "var",
-      "video",
-      "wbr"
-    ]);
-    var svg$1 = freeze([
-      "svg",
-      "a",
-      "altglyph",
-      "altglyphdef",
-      "altglyphitem",
-      "animatecolor",
-      "animatemotion",
-      "animatetransform",
-      "circle",
-      "clippath",
-      "defs",
-      "desc",
-      "ellipse",
-      "filter",
-      "font",
-      "g",
-      "glyph",
-      "glyphref",
-      "hkern",
-      "image",
-      "line",
-      "lineargradient",
-      "marker",
-      "mask",
-      "metadata",
-      "mpath",
-      "path",
-      "pattern",
-      "polygon",
-      "polyline",
-      "radialgradient",
-      "rect",
-      "stop",
-      "style",
-      "switch",
-      "symbol",
-      "text",
-      "textpath",
-      "title",
-      "tref",
-      "tspan",
-      "view",
-      "vkern"
-    ]);
-    var svgFilters = freeze([
-      "feBlend",
-      "feColorMatrix",
-      "feComponentTransfer",
-      "feComposite",
-      "feConvolveMatrix",
-      "feDiffuseLighting",
-      "feDisplacementMap",
-      "feDistantLight",
-      "feDropShadow",
-      "feFlood",
-      "feFuncA",
-      "feFuncB",
-      "feFuncG",
-      "feFuncR",
-      "feGaussianBlur",
-      "feImage",
-      "feMerge",
-      "feMergeNode",
-      "feMorphology",
-      "feOffset",
-      "fePointLight",
-      "feSpecularLighting",
-      "feSpotLight",
-      "feTile",
-      "feTurbulence"
-    ]);
-    var svgDisallowed = freeze([
-      "animate",
-      "color-profile",
-      "cursor",
-      "discard",
-      "font-face",
-      "font-face-format",
-      "font-face-name",
-      "font-face-src",
-      "font-face-uri",
-      "foreignobject",
-      "hatch",
-      "hatchpath",
-      "mesh",
-      "meshgradient",
-      "meshpatch",
-      "meshrow",
-      "missing-glyph",
-      "script",
-      "set",
-      "solidcolor",
-      "unknown",
-      "use"
-    ]);
-    var mathMl$1 = freeze([
-      "math",
-      "menclose",
-      "merror",
-      "mfenced",
-      "mfrac",
-      "mglyph",
-      "mi",
-      "mlabeledtr",
-      "mmultiscripts",
-      "mn",
-      "mo",
-      "mover",
-      "mpadded",
-      "mphantom",
-      "mroot",
-      "mrow",
-      "ms",
-      "mspace",
-      "msqrt",
-      "mstyle",
-      "msub",
-      "msup",
-      "msubsup",
-      "mtable",
-      "mtd",
-      "mtext",
-      "mtr",
-      "munder",
-      "munderover",
-      "mprescripts"
-    ]);
-    var mathMlDisallowed = freeze([
-      "maction",
-      "maligngroup",
-      "malignmark",
-      "mlongdiv",
-      "mscarries",
-      "mscarry",
-      "msgroup",
-      "mstack",
-      "msline",
-      "msrow",
-      "semantics",
-      "annotation",
-      "annotation-xml",
-      "mprescripts",
-      "none"
-    ]);
-    var text = freeze(["#text"]);
-    var html = freeze([
-      "accept",
-      "action",
-      "align",
-      "alt",
-      "autocapitalize",
-      "autocomplete",
-      "autopictureinpicture",
-      "autoplay",
-      "background",
-      "bgcolor",
-      "border",
-      "capture",
-      "cellpadding",
-      "cellspacing",
-      "checked",
-      "cite",
-      "class",
-      "clear",
-      "color",
-      "cols",
-      "colspan",
-      "command",
-      "commandfor",
-      "controls",
-      "controlslist",
-      "coords",
-      "crossorigin",
-      "datetime",
-      "decoding",
-      "default",
-      "dir",
-      "disabled",
-      "disablepictureinpicture",
-      "disableremoteplayback",
-      "download",
-      "draggable",
-      "enctype",
-      "enterkeyhint",
-      "exportparts",
-      "face",
-      "for",
-      "headers",
-      "height",
-      "hidden",
-      "high",
-      "href",
-      "hreflang",
-      "id",
-      "inert",
-      "inputmode",
-      "integrity",
-      "ismap",
-      "kind",
-      "label",
-      "lang",
-      "list",
-      "loading",
-      "loop",
-      "low",
-      "max",
-      "maxlength",
-      "media",
-      "method",
-      "min",
-      "minlength",
-      "multiple",
-      "muted",
-      "name",
-      "nonce",
-      "noshade",
-      "novalidate",
-      "nowrap",
-      "open",
-      "optimum",
-      "part",
-      "pattern",
-      "placeholder",
-      "playsinline",
-      "popover",
-      "popovertarget",
-      "popovertargetaction",
-      "poster",
-      "preload",
-      "pubdate",
-      "radiogroup",
-      "readonly",
-      "rel",
-      "required",
-      "rev",
-      "reversed",
-      "role",
-      "rows",
-      "rowspan",
-      "spellcheck",
-      "scope",
-      "selected",
-      "shape",
-      "size",
-      "sizes",
-      "slot",
-      "span",
-      "srclang",
-      "start",
-      "src",
-      "srcset",
-      "step",
-      "style",
-      "summary",
-      "tabindex",
-      "title",
-      "translate",
-      "type",
-      "usemap",
-      "valign",
-      "value",
-      "width",
-      "wrap",
-      "xmlns"
-    ]);
-    var svg = freeze([
-      "accent-height",
-      "accumulate",
-      "additive",
-      "alignment-baseline",
-      "amplitude",
-      "ascent",
-      "attributename",
-      "attributetype",
-      "azimuth",
-      "basefrequency",
-      "baseline-shift",
-      "begin",
-      "bias",
-      "by",
-      "class",
-      "clip",
-      "clippathunits",
-      "clip-path",
-      "clip-rule",
-      "color",
-      "color-interpolation",
-      "color-interpolation-filters",
-      "color-profile",
-      "color-rendering",
-      "cx",
-      "cy",
-      "d",
-      "dx",
-      "dy",
-      "diffuseconstant",
-      "direction",
-      "display",
-      "divisor",
-      "dominant-baseline",
-      "dur",
-      "edgemode",
-      "elevation",
-      "end",
-      "exponent",
-      "fill",
-      "fill-opacity",
-      "fill-rule",
-      "filter",
-      "filterunits",
-      "flood-color",
-      "flood-opacity",
-      "font-family",
-      "font-size",
-      "font-size-adjust",
-      "font-stretch",
-      "font-style",
-      "font-variant",
-      "font-weight",
-      "fx",
-      "fy",
-      "g1",
-      "g2",
-      "glyph-name",
-      "glyphref",
-      "gradientunits",
-      "gradienttransform",
-      "height",
-      "href",
-      "id",
-      "image-rendering",
-      "in",
-      "in2",
-      "intercept",
-      "k",
-      "k1",
-      "k2",
-      "k3",
-      "k4",
-      "kerning",
-      "keypoints",
-      "keysplines",
-      "keytimes",
-      "lang",
-      "lengthadjust",
-      "letter-spacing",
-      "kernelmatrix",
-      "kernelunitlength",
-      "lighting-color",
-      "local",
-      "marker-end",
-      "marker-mid",
-      "marker-start",
-      "markerheight",
-      "markerunits",
-      "markerwidth",
-      "maskcontentunits",
-      "maskunits",
-      "max",
-      "mask",
-      "mask-type",
-      "media",
-      "method",
-      "mode",
-      "min",
-      "name",
-      "numoctaves",
-      "offset",
-      "operator",
-      "opacity",
-      "order",
-      "orient",
-      "orientation",
-      "origin",
-      "overflow",
-      "paint-order",
-      "path",
-      "pathlength",
-      "patterncontentunits",
-      "patterntransform",
-      "patternunits",
-      "pointer-events",
-      "points",
-      "preservealpha",
-      "preserveaspectratio",
-      "primitiveunits",
-      "r",
-      "rx",
-      "ry",
-      "radius",
-      "refx",
-      "refy",
-      "repeatcount",
-      "repeatdur",
-      "restart",
-      "result",
-      "rotate",
-      "scale",
-      "seed",
-      "shape-rendering",
-      "slope",
-      "specularconstant",
-      "specularexponent",
-      "spreadmethod",
-      "startoffset",
-      "stddeviation",
-      "stitchtiles",
-      "stop-color",
-      "stop-opacity",
-      "stroke-dasharray",
-      "stroke-dashoffset",
-      "stroke-linecap",
-      "stroke-linejoin",
-      "stroke-miterlimit",
-      "stroke-opacity",
-      "stroke",
-      "stroke-width",
-      "style",
-      "surfacescale",
-      "systemlanguage",
-      "tabindex",
-      "tablevalues",
-      "targetx",
-      "targety",
-      "transform",
-      "transform-origin",
-      "text-anchor",
-      "text-decoration",
-      "text-orientation",
-      "text-rendering",
-      "textlength",
-      "type",
-      "u1",
-      "u2",
-      "unicode",
-      "values",
-      "vector-effect",
-      "viewbox",
-      "visibility",
-      "version",
-      "vert-adv-y",
-      "vert-origin-x",
-      "vert-origin-y",
-      "width",
-      "word-spacing",
-      "wrap",
-      "writing-mode",
-      "xchannelselector",
-      "ychannelselector",
-      "x",
-      "x1",
-      "x2",
-      "xmlns",
-      "y",
-      "y1",
-      "y2",
-      "z",
-      "zoomandpan"
-    ]);
-    var mathMl = freeze([
-      "accent",
-      "accentunder",
-      "align",
-      "bevelled",
-      "close",
-      "columnalign",
-      "columnlines",
-      "columnspacing",
-      "columnspan",
-      "denomalign",
-      "depth",
-      "dir",
-      "display",
-      "displaystyle",
-      "encoding",
-      "fence",
-      "frame",
-      "height",
-      "href",
-      "id",
-      "largeop",
-      "length",
-      "linethickness",
-      "lquote",
-      "lspace",
-      "mathbackground",
-      "mathcolor",
-      "mathsize",
-      "mathvariant",
-      "maxsize",
-      "minsize",
-      "movablelimits",
-      "notation",
-      "numalign",
-      "open",
-      "rowalign",
-      "rowlines",
-      "rowspacing",
-      "rowspan",
-      "rspace",
-      "rquote",
-      "scriptlevel",
-      "scriptminsize",
-      "scriptsizemultiplier",
-      "selection",
-      "separator",
-      "separators",
-      "stretchy",
-      "subscriptshift",
-      "supscriptshift",
-      "symmetric",
-      "voffset",
-      "width",
-      "xmlns"
-    ]);
-    var xml = freeze([
-      "xlink:href",
-      "xml:id",
-      "xlink:title",
-      "xml:space",
-      "xmlns:xlink"
-    ]);
-    var MUSTACHE_EXPR = seal(/{{[\w\W]*|^[\w\W]*}}/g);
-    var ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
-    var TMPLIT_EXPR = seal(/\${[\w\W]*/g);
-    var TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
-    var NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
-    var NUL = seal(/\u0000/g);
-    var DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/);
-    var ARIA_ATTR = seal(/^aria-[\-\w]+$/);
-    var IS_ALLOWED_URI = seal(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
-    var IS_SCRIPT_OR_DATA = seal(/^(?:\w+script|data):/i);
-    var ATTR_WHITESPACE = seal(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g);
-    var DOCTYPE_NAME = seal(/^html$/i);
-    var CUSTOM_ELEMENT = seal(/^[a-z][.\w]*(-[.\w]+)+$/i);
-    var ELEMENT_MARKUP_PROBE = seal(/<[/\w!]/g);
-    var COMMENT_MARKUP_PROBE = seal(/<[/\w]/g);
-    var COMMENT_UNSAFE = seal(/<[/\w]|^-?>|--!?>|<!-$/g);
-    var FALLBACK_TAG_CLOSE = seal(/<\/no(script|embed|frames)/i);
-    var SELF_CLOSING_TAG = seal(/\/>/i);
-    var ATTR_VALUE_BREAKOUT = seal(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
-    var LEADING_WHITESPACE = seal(/^[\r\n\t ]+/);
-    var NODE_TYPE = {
-      element: 1,
-      text: 3,
-      processingInstruction: 7,
-      comment: 8,
-      document: 9,
-      documentFragment: 11
-    };
-    var LITERAL_TEXT_ELEMENTS = freeze(addToSet({}, [
-      "style",
-      "script",
-      "xmp",
-      "iframe",
-      "noembed",
-      "noframes",
-      "plaintext",
-      "noscript"
-    ]));
-    var ESCAPABLE_TEXT_ELEMENTS = freeze(addToSet({}, ["textarea", "title"]));
-    var VOID_ELEMENTS = freeze(addToSet({}, [
-      "area",
-      "base",
-      "basefont",
-      "bgsound",
-      "br",
-      "col",
-      "embed",
-      "frame",
-      "hr",
-      "img",
-      "input",
-      "keygen",
-      "link",
-      "meta",
-      "param",
-      "source",
-      "track",
-      "wbr"
-    ]));
-    var getGlobal = function getGlobal2() {
-      return typeof window === "undefined" ? null : window;
-    };
-    var _createTrustedTypesPolicy = function _createTrustedTypesPolicy2(trustedTypes, purifyHostElement) {
-      if (typeof trustedTypes !== "object" || typeof trustedTypes.createPolicy !== "function") return null;
-      let suffix = null;
-      const ATTR_NAME = "data-tt-policy-suffix";
-      if (purifyHostElement && purifyHostElement.hasAttribute(ATTR_NAME)) suffix = purifyHostElement.getAttribute(ATTR_NAME);
-      const policyName = "dompurify" + (suffix ? "#" + suffix : "");
-      try {
-        return trustedTypes.createPolicy(policyName, {
-          createHTML(html2) {
-            return html2;
-          },
-          createScriptURL(scriptUrl) {
-            return scriptUrl;
+      { className: "sddwb-state", "data-kind": "error" },
+      (0, import_react2.createElement)("p", null, errorText(t, result.error)),
+      (0, import_react2.createElement)("button", { type: "button", className: "sddwb-button", onClick: () => setRetry((n) => n + 1) }, t("retry"))
+    );
+  }
+  if (!result.data) return (0, import_react2.createElement)("div", { className: "sddwb-state" }, t("loading"));
+  function follow(event) {
+    const anchor = event.target.closest?.("a");
+    if (!anchor) return;
+    const href = anchor.getAttribute("href") ?? "";
+    if (/^(mailto:|tel:)/i.test(href)) return;
+    event.preventDefault();
+    setUnsupported(null);
+    if (/^https?:\/\//i.test(href)) {
+      window.open(href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (href.startsWith("#")) {
+      const fragment = decode(href.slice(1));
+      const id = fragment && headingId(fragment);
+      const target = id && Array.from(event.currentTarget.querySelectorAll("[id]")).find((element) => element.id === id);
+      if (target) target.scrollIntoView({ block: "start" });
+      else setUnsupported(href);
+      return;
+    }
+    const key = linkedTab(href, result.data.path, paths);
+    if (key) onSelect(key);
+    else setUnsupported(href);
+  }
+  return (0, import_react2.createElement)(
+    import_react2.default.Fragment,
+    null,
+    unsupported && (0, import_react2.createElement)("p", { className: "sddwb-warning", role: "status" }, t("unsupportedLink", { href: unsupported })),
+    (0, import_react2.createElement)("div", {
+      className: "sddwb-doc",
+      onClick: follow,
+      dangerouslySetInnerHTML: { __html: renderMarkdown(result.data.content) }
+    })
+  );
+}
+function FeatureDetail({ feature, workspaceId, paths, revision, t }) {
+  const [docKey, setDocKey] = (0, import_react2.useState)("brief");
+  const [manualStage, setManualStage] = (0, import_react2.useState)(null);
+  const [copyState, setCopyState] = (0, import_react2.useState)("copy");
+  const stage = manualStage ?? suggestStage(feature.docs);
+  const command = "/" + stage + " " + feature.name;
+  (0, import_react2.useEffect)(() => {
+    if (copyState === "copy") return;
+    const timer = setTimeout(() => setCopyState("copy"), 3e3);
+    return () => clearTimeout(timer);
+  }, [copyState]);
+  async function copy() {
+    try {
+      await copyText(command);
+      setCopyState("copied");
+    } catch (clipboardUnavailable) {
+      setCopyState("copyFailed");
+    }
+  }
+  const value = (text2) => text2 || t("unspecified");
+  return (0, import_react2.createElement)(
+    import_react2.default.Fragment,
+    null,
+    (0, import_react2.createElement)("h2", { className: "sddwb-detail-title" }, feature.id + " \xB7 " + feature.title),
+    (0, import_react2.createElement)("p", { className: "sddwb-detail-summary" }, feature.summary || t("noSummary")),
+    (0, import_react2.createElement)(
+      "div",
+      { className: "sddwb-detail-meta" },
+      chip(t("profile", { value: value(feature.profile) })),
+      chip(t("phase", { value: value(feature.phase) })),
+      chip(t("priority", { value: value(feature.priority) })),
+      chip(t("owner", { value: value(feature.owner) }))
+    ),
+    (0, import_react2.createElement)(
+      "div",
+      { className: "sddwb-command" },
+      (0, import_react2.createElement)("span", { className: "sddwb-command-label" }, t("stage")),
+      (0, import_react2.createElement)(
+        "select",
+        {
+          className: "sddwb-select",
+          "aria-label": t("selectStage"),
+          value: stage,
+          onChange: (event) => {
+            setManualStage(event.target.value);
+            setCopyState("copy");
           }
-        });
-      } catch (_) {
-        console.warn("TrustedTypes policy " + policyName + " could not be created.");
-        return null;
-      }
-    };
-    var _createHooksMap = function _createHooksMap2() {
-      return {
-        afterSanitizeAttributes: [],
-        afterSanitizeElements: [],
-        afterSanitizeShadowDOM: [],
-        beforeSanitizeAttributes: [],
-        beforeSanitizeElements: [],
-        beforeSanitizeShadowDOM: [],
-        uponSanitizeAttribute: [],
-        uponSanitizeElement: [],
-        uponSanitizeShadowNode: []
-      };
-    };
-    var _resolveSetOption = function _resolveSetOption2(cfg, key, fallback, options) {
-      return objectHasOwnProperty(cfg, key) && arrayIsArray(cfg[key]) ? addToSet(options.base ? cloneSet(options.base) : {}, cfg[key], options.transform) : fallback;
-    };
-    var _resolveObjectOption = function _resolveObjectOption2(cfg, key, fallback) {
-      const value = objectHasOwnProperty(cfg, key) ? cfg[key] : void 0;
-      return value && typeof value === "object" ? clone(value) : fallback;
-    };
-    function createDOMPurify() {
-      let window2 = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
-      const DOMPurify = (root) => createDOMPurify(root);
-      DOMPurify.version = "3.5.0";
-      DOMPurify.removed = [];
-      if (!window2 || !window2.document || window2.document.nodeType !== NODE_TYPE.document || !window2.Element) {
-        DOMPurify.isSupported = false;
-        return DOMPurify;
-      }
-      let document2 = window2.document;
-      const originalDocument = document2;
-      const currentScript = originalDocument.currentScript;
-      const HTMLTemplateElement = window2.HTMLTemplateElement, Node = window2.Node, Element = window2.Element, NodeFilter = window2.NodeFilter, DOMParser = window2.DOMParser, trustedTypes = window2.trustedTypes;
-      const ElementPrototype = Element.prototype;
-      const cloneNode = lookupGetter(ElementPrototype, "cloneNode");
-      const remove = lookupGetter(ElementPrototype, "remove");
-      const removeChild = lookupGetter(ElementPrototype, "removeChild");
-      const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
-      const getNextSibling = lookupGetter(ElementPrototype, "nextSibling");
-      const getChildNodes = lookupGetter(ElementPrototype, "childNodes");
-      const getParentNode = lookupGetter(ElementPrototype, "parentNode");
-      const getShadowRoot = lookupGetter(ElementPrototype, "shadowRoot");
-      const getAttributes = lookupGetter(ElementPrototype, "attributes");
-      const getNodeType = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeType") : null;
-      const getNodeName = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeName") : null;
-      const getOwnerDocument = Node && Node.prototype ? lookupGetter(Node.prototype, "ownerDocument") : null;
-      const _readNodeType = function _readNodeType2(node) {
-        return getNodeType ? getNodeType(node) : node.nodeType;
-      };
-      const _readNodeName = function _readNodeName2(node) {
-        return getNodeName ? getNodeName(node) : node.nodeName;
-      };
-      const getNamespaceURI = lookupAccessor(ElementPrototype, "namespaceURI");
-      const _readNamespaceURI = function _readNamespaceURI2(element) {
-        return getNamespaceURI ? getNamespaceURI(element) : element.namespaceURI;
-      };
-      const _readAttributes = function _readAttributes2(node) {
-        return _readNodeType(node) === NODE_TYPE.element ? getAttributes(node) : null;
-      };
-      if (typeof HTMLTemplateElement === "function") {
-        const template = document2.createElement("template");
-        if (template.content && template.content.ownerDocument) document2 = template.content.ownerDocument;
-      }
-      let trustedTypesPolicy;
-      let emptyHTML = "";
-      let defaultTrustedTypesPolicy;
-      let defaultTrustedTypesPolicyResolved = false;
-      let IN_TRUSTED_TYPES_POLICY = 0;
-      const _assertNotInTrustedTypesPolicy = function _assertNotInTrustedTypesPolicy2() {
-        if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate('A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.');
-      };
-      const _createTrustedHTML = function _createTrustedHTML2(html2) {
-        _assertNotInTrustedTypesPolicy();
-        IN_TRUSTED_TYPES_POLICY++;
-        try {
-          return trustedTypesPolicy.createHTML(html2);
-        } finally {
-          IN_TRUSTED_TYPES_POLICY--;
-        }
-      };
-      const _signOutput = function _signOutput2(html2) {
-        return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(html2) : html2;
-      };
-      const _createTrustedScriptURL = function _createTrustedScriptURL2(scriptUrl) {
-        _assertNotInTrustedTypesPolicy();
-        IN_TRUSTED_TYPES_POLICY++;
-        try {
-          return trustedTypesPolicy.createScriptURL(scriptUrl);
-        } finally {
-          IN_TRUSTED_TYPES_POLICY--;
-        }
-      };
-      const _getDefaultTrustedTypesPolicy = function _getDefaultTrustedTypesPolicy2() {
-        if (!defaultTrustedTypesPolicyResolved) {
-          defaultTrustedTypesPolicy = _createTrustedTypesPolicy(trustedTypes, currentScript);
-          defaultTrustedTypesPolicyResolved = true;
-        }
-        return defaultTrustedTypesPolicy;
-      };
-      const _document = document2, implementation = _document.implementation, createNodeIterator = _document.createNodeIterator, createDocumentFragment = _document.createDocumentFragment, getElementsByTagName = _document.getElementsByTagName;
-      const importNode = originalDocument.importNode;
-      let hooks = _createHooksMap();
-      DOMPurify.isSupported = typeof entries === "function" && typeof getParentNode === "function" && implementation && implementation.createHTMLDocument !== void 0;
-      const MUSTACHE_EXPR$1 = MUSTACHE_EXPR, ERB_EXPR$1 = ERB_EXPR, TMPLIT_EXPR$1 = TMPLIT_EXPR, DATA_ATTR$1 = DATA_ATTR, ARIA_ATTR$1 = ARIA_ATTR, IS_SCRIPT_OR_DATA$1 = IS_SCRIPT_OR_DATA, ATTR_WHITESPACE$1 = ATTR_WHITESPACE, CUSTOM_ELEMENT$1 = CUSTOM_ELEMENT;
-      let IS_ALLOWED_URI$1 = IS_ALLOWED_URI;
-      let ALLOWED_TAGS = null;
-      const DEFAULT_ALLOWED_TAGS = addToSet({}, [
-        ...html$1,
-        ...svg$1,
-        ...svgFilters,
-        ...mathMl$1,
-        ...text
-      ]);
-      let ALLOWED_ATTR = null;
-      const DEFAULT_ALLOWED_ATTR = addToSet({}, [
-        ...html,
-        ...svg,
-        ...mathMl,
-        ...xml
-      ]);
-      let CUSTOM_ELEMENT_HANDLING = null;
-      let FORBID_TAGS = null;
-      let FORBID_ATTR = null;
-      const EXTRA_ELEMENT_HANDLING = Object.seal(create(null, {
-        tagCheck: {
-          writable: true,
-          configurable: false,
-          enumerable: true,
-          value: null
         },
-        attributeCheck: {
-          writable: true,
-          configurable: false,
-          enumerable: true,
-          value: null
-        }
-      }));
-      let ALLOW_ARIA_ATTR = true;
-      let ALLOW_DATA_ATTR = true;
-      let ALLOW_UNKNOWN_PROTOCOLS = false;
-      let ALLOW_SELF_CLOSE_IN_ATTR = true;
-      let SAFE_FOR_TEMPLATES = false;
-      let SAFE_FOR_XML = true;
-      let WHOLE_DOCUMENT = false;
-      let SET_CONFIG = false;
-      let SET_CONFIG_ALLOWED_TAGS = null;
-      let SET_CONFIG_ALLOWED_ATTR = null;
-      let FORCE_BODY = false;
-      let RETURN_DOM = false;
-      let RETURN_DOM_FRAGMENT = false;
-      let RETURN_TRUSTED_TYPE = false;
-      let SANITIZE_DOM = true;
-      let SANITIZE_NAMED_PROPS = false;
-      const SANITIZE_NAMED_PROPS_PREFIX = "user-content-";
-      let KEEP_CONTENT = true;
-      let IN_PLACE = false;
-      let IN_PLACE_VISITED = null;
-      let IN_PLACE_RETURNS = null;
-      let USE_PROFILES = false;
-      let FORBID_CONTENTS = null;
-      const DEFAULT_FORBID_CONTENTS = addToSet({}, [
-        "annotation-xml",
-        "audio",
-        "colgroup",
-        "desc",
-        "foreignobject",
-        "head",
-        "iframe",
-        "math",
-        "mi",
-        "mn",
-        "mo",
-        "ms",
-        "mtext",
-        "noembed",
-        "noframes",
-        "noscript",
-        "plaintext",
-        "script",
-        "selectedcontent",
-        "style",
-        "svg",
-        "template",
-        "thead",
-        "title",
-        "video",
-        "xmp"
-      ]);
-      let DATA_URI_TAGS = null;
-      const DEFAULT_DATA_URI_TAGS = addToSet({}, [
-        "audio",
-        "video",
-        "img",
-        "source",
-        "image",
-        "track"
-      ]);
-      let URI_SAFE_ATTRIBUTES = null;
-      const DEFAULT_URI_SAFE_ATTRIBUTES = addToSet({}, [
-        "alt",
-        "class",
-        "for",
-        "id",
-        "label",
-        "name",
-        "pattern",
-        "placeholder",
-        "role",
-        "summary",
-        "title",
-        "value",
-        "style",
-        "xmlns"
-      ]);
-      const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
-      const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-      const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
-      let NAMESPACE = HTML_NAMESPACE;
-      let IS_EMPTY_INPUT = false;
-      let ALLOWED_NAMESPACES = null;
-      const DEFAULT_ALLOWED_NAMESPACES = addToSet({}, [
-        MATHML_NAMESPACE,
-        SVG_NAMESPACE,
-        HTML_NAMESPACE
-      ], stringToString);
-      const DEFAULT_MATHML_TEXT_INTEGRATION_POINTS = freeze(addToSet({}, [
-        "mi",
-        "mo",
-        "mn",
-        "ms",
-        "mtext"
-      ]));
-      let MATHML_TEXT_INTEGRATION_POINTS = null;
-      const DEFAULT_HTML_INTEGRATION_POINTS = freeze(addToSet({}, ["annotation-xml"]));
-      let HTML_INTEGRATION_POINTS = null;
-      const DEFAULT_CUSTOM_ELEMENT_HANDLING = freeze(create(null));
-      const COMMON_SVG_AND_HTML_ELEMENTS = addToSet({}, [
-        "title",
-        "style",
-        "font",
-        "a",
-        "script"
-      ]);
-      let PARSER_MEDIA_TYPE = null;
-      const SUPPORTED_PARSER_MEDIA_TYPES = ["application/xhtml+xml", "text/html"];
-      const DEFAULT_PARSER_MEDIA_TYPE = "text/html";
-      let transformCaseFunc = null;
-      let CONFIG = null;
-      let ACTIVE_CONFIG = null;
-      const formElement = document2.createElement("form");
-      const isRegexOrFunction = function isRegexOrFunction2(testValue) {
-        return testValue instanceof RegExp || testValue instanceof Function;
-      };
-      const _parseConfig = function _parseConfig2() {
-        let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-        if (!cfg || typeof cfg !== "object") cfg = {};
-        cfg = clone(cfg);
-        PARSER_MEDIA_TYPE = SUPPORTED_PARSER_MEDIA_TYPES.indexOf(cfg.PARSER_MEDIA_TYPE) === -1 ? DEFAULT_PARSER_MEDIA_TYPE : cfg.PARSER_MEDIA_TYPE;
-        transformCaseFunc = PARSER_MEDIA_TYPE === "application/xhtml+xml" ? stringToString : stringToLowerCase;
-        ALLOWED_TAGS = _resolveSetOption(cfg, "ALLOWED_TAGS", DEFAULT_ALLOWED_TAGS, { transform: transformCaseFunc });
-        ALLOWED_ATTR = _resolveSetOption(cfg, "ALLOWED_ATTR", DEFAULT_ALLOWED_ATTR, { transform: transformCaseFunc });
-        ALLOWED_NAMESPACES = _resolveSetOption(cfg, "ALLOWED_NAMESPACES", DEFAULT_ALLOWED_NAMESPACES, { transform: stringToString });
-        URI_SAFE_ATTRIBUTES = _resolveSetOption(cfg, "ADD_URI_SAFE_ATTR", DEFAULT_URI_SAFE_ATTRIBUTES, {
-          transform: transformCaseFunc,
-          base: DEFAULT_URI_SAFE_ATTRIBUTES
-        });
-        DATA_URI_TAGS = _resolveSetOption(cfg, "ADD_DATA_URI_TAGS", DEFAULT_DATA_URI_TAGS, {
-          transform: transformCaseFunc,
-          base: DEFAULT_DATA_URI_TAGS
-        });
-        FORBID_CONTENTS = _resolveSetOption(cfg, "FORBID_CONTENTS", DEFAULT_FORBID_CONTENTS, { transform: transformCaseFunc });
-        FORBID_TAGS = _resolveSetOption(cfg, "FORBID_TAGS", create(null), { transform: transformCaseFunc });
-        FORBID_ATTR = _resolveSetOption(cfg, "FORBID_ATTR", create(null), { transform: transformCaseFunc });
-        USE_PROFILES = objectHasOwnProperty(cfg, "USE_PROFILES") ? cfg.USE_PROFILES && typeof cfg.USE_PROFILES === "object" ? clone(cfg.USE_PROFILES) : cfg.USE_PROFILES : false;
-        ALLOW_ARIA_ATTR = cfg.ALLOW_ARIA_ATTR !== false;
-        ALLOW_DATA_ATTR = cfg.ALLOW_DATA_ATTR !== false;
-        ALLOW_UNKNOWN_PROTOCOLS = cfg.ALLOW_UNKNOWN_PROTOCOLS || false;
-        ALLOW_SELF_CLOSE_IN_ATTR = cfg.ALLOW_SELF_CLOSE_IN_ATTR !== false;
-        SAFE_FOR_TEMPLATES = cfg.SAFE_FOR_TEMPLATES || false;
-        SAFE_FOR_XML = cfg.SAFE_FOR_XML !== false;
-        WHOLE_DOCUMENT = cfg.WHOLE_DOCUMENT || false;
-        RETURN_DOM = cfg.RETURN_DOM || false;
-        RETURN_DOM_FRAGMENT = cfg.RETURN_DOM_FRAGMENT || false;
-        RETURN_TRUSTED_TYPE = cfg.RETURN_TRUSTED_TYPE || false;
-        FORCE_BODY = cfg.FORCE_BODY || false;
-        SANITIZE_DOM = cfg.SANITIZE_DOM !== false;
-        SANITIZE_NAMED_PROPS = cfg.SANITIZE_NAMED_PROPS || false;
-        KEEP_CONTENT = cfg.KEEP_CONTENT !== false;
-        IN_PLACE = cfg.IN_PLACE || false;
-        IS_ALLOWED_URI$1 = isRegex(cfg.ALLOWED_URI_REGEXP) ? cfg.ALLOWED_URI_REGEXP : IS_ALLOWED_URI;
-        NAMESPACE = typeof cfg.NAMESPACE === "string" ? cfg.NAMESPACE : HTML_NAMESPACE;
-        MATHML_TEXT_INTEGRATION_POINTS = _resolveObjectOption(cfg, "MATHML_TEXT_INTEGRATION_POINTS", DEFAULT_MATHML_TEXT_INTEGRATION_POINTS);
-        HTML_INTEGRATION_POINTS = _resolveObjectOption(cfg, "HTML_INTEGRATION_POINTS", DEFAULT_HTML_INTEGRATION_POINTS);
-        const customElementHandling = _resolveObjectOption(cfg, "CUSTOM_ELEMENT_HANDLING", DEFAULT_CUSTOM_ELEMENT_HANDLING);
-        CUSTOM_ELEMENT_HANDLING = create(null);
-        if (objectHasOwnProperty(customElementHandling, "tagNameCheck") && isRegexOrFunction(customElementHandling.tagNameCheck)) CUSTOM_ELEMENT_HANDLING.tagNameCheck = customElementHandling.tagNameCheck;
-        if (objectHasOwnProperty(customElementHandling, "attributeNameCheck") && isRegexOrFunction(customElementHandling.attributeNameCheck)) CUSTOM_ELEMENT_HANDLING.attributeNameCheck = customElementHandling.attributeNameCheck;
-        if (objectHasOwnProperty(customElementHandling, "allowCustomizedBuiltInElements") && typeof customElementHandling.allowCustomizedBuiltInElements === "boolean") CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements = customElementHandling.allowCustomizedBuiltInElements;
-        seal(CUSTOM_ELEMENT_HANDLING);
-        if (SAFE_FOR_TEMPLATES) ALLOW_DATA_ATTR = false;
-        if (RETURN_DOM_FRAGMENT) RETURN_DOM = true;
-        if (USE_PROFILES) {
-          if ((objectHasOwnProperty(cfg, "ALLOWED_TAGS") || objectHasOwnProperty(cfg, "ALLOWED_ATTR")) && typeof console !== "undefined" && typeof console.warn === "function") console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together.");
-          ALLOWED_TAGS = addToSet({}, text);
-          ALLOWED_ATTR = create(null);
-          if (USE_PROFILES.html === true) {
-            addToSet(ALLOWED_TAGS, html$1);
-            addToSet(ALLOWED_ATTR, html);
-          }
-          if (USE_PROFILES.svg === true) {
-            addToSet(ALLOWED_TAGS, svg$1);
-            addToSet(ALLOWED_ATTR, svg);
-            addToSet(ALLOWED_ATTR, xml);
-          }
-          if (USE_PROFILES.svgFilters === true) {
-            addToSet(ALLOWED_TAGS, svgFilters);
-            addToSet(ALLOWED_ATTR, svg);
-            addToSet(ALLOWED_ATTR, xml);
-          }
-          if (USE_PROFILES.mathMl === true) {
-            addToSet(ALLOWED_TAGS, mathMl$1);
-            addToSet(ALLOWED_ATTR, mathMl);
-            addToSet(ALLOWED_ATTR, xml);
-          }
-        }
-        EXTRA_ELEMENT_HANDLING.tagCheck = null;
-        EXTRA_ELEMENT_HANDLING.attributeCheck = null;
-        if (objectHasOwnProperty(cfg, "ADD_TAGS")) {
-          if (typeof cfg.ADD_TAGS === "function") EXTRA_ELEMENT_HANDLING.tagCheck = cfg.ADD_TAGS;
-          else if (arrayIsArray(cfg.ADD_TAGS)) {
-            if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = cloneSet(ALLOWED_TAGS);
-            addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
-          }
-        }
-        if (objectHasOwnProperty(cfg, "ADD_ATTR")) {
-          if (typeof cfg.ADD_ATTR === "function") EXTRA_ELEMENT_HANDLING.attributeCheck = cfg.ADD_ATTR;
-          else if (arrayIsArray(cfg.ADD_ATTR)) {
-            if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = cloneSet(ALLOWED_ATTR);
-            addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
-          }
-        }
-        if (objectHasOwnProperty(cfg, "ADD_FORBID_CONTENTS") && arrayIsArray(cfg.ADD_FORBID_CONTENTS)) {
-          if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) FORBID_CONTENTS = cloneSet(FORBID_CONTENTS);
-          addToSet(FORBID_CONTENTS, cfg.ADD_FORBID_CONTENTS, transformCaseFunc);
-        }
-        if (KEEP_CONTENT) ALLOWED_TAGS["#text"] = true;
-        if (WHOLE_DOCUMENT) addToSet(ALLOWED_TAGS, [
-          "html",
-          "head",
-          "body"
-        ]);
-        if (ALLOWED_TAGS.table) {
-          ALLOWED_TAGS.tbody = true;
-          delete FORBID_TAGS.tbody;
-        }
-        if (cfg.TRUSTED_TYPES_POLICY) {
-          if (typeof cfg.TRUSTED_TYPES_POLICY.createHTML !== "function") throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
-          if (typeof cfg.TRUSTED_TYPES_POLICY.createScriptURL !== "function") throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
-          const previousTrustedTypesPolicy = trustedTypesPolicy;
-          trustedTypesPolicy = cfg.TRUSTED_TYPES_POLICY;
-          try {
-            emptyHTML = _createTrustedHTML("");
-          } catch (error) {
-            trustedTypesPolicy = previousTrustedTypesPolicy;
-            throw error;
-          }
-        } else if (cfg.TRUSTED_TYPES_POLICY === null) {
-          trustedTypesPolicy = void 0;
-          emptyHTML = "";
-        } else {
-          if (trustedTypesPolicy === void 0) trustedTypesPolicy = _getDefaultTrustedTypesPolicy();
-          if (trustedTypesPolicy && typeof emptyHTML === "string") emptyHTML = _createTrustedHTML("");
-        }
-        CONFIG = freeze(cfg);
-      };
-      const ALL_SVG_TAGS = addToSet({}, [
-        ...svg$1,
-        ...svgFilters,
-        ...svgDisallowed
-      ]);
-      const ALL_MATHML_TAGS = addToSet({}, [...mathMl$1, ...mathMlDisallowed]);
-      const _checkSvgNamespace = function _checkSvgNamespace2(tagName, parentNamespace, parentTagName) {
-        if (parentNamespace === HTML_NAMESPACE) return tagName === "svg";
-        if (parentNamespace === MATHML_NAMESPACE) return tagName === "svg" && (parentTagName === "annotation-xml" || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
-        return Boolean(ALL_SVG_TAGS[tagName]);
-      };
-      const _checkMathMlNamespace = function _checkMathMlNamespace2(tagName, parentNamespace, parentTagName) {
-        if (parentNamespace === HTML_NAMESPACE) return tagName === "math";
-        if (parentNamespace === SVG_NAMESPACE) return tagName === "math" && HTML_INTEGRATION_POINTS[parentTagName];
-        return Boolean(ALL_MATHML_TAGS[tagName]);
-      };
-      const _checkHtmlNamespace = function _checkHtmlNamespace2(tagName, parentNamespace, parentTagName) {
-        if (parentNamespace === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) return false;
-        if (parentNamespace === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) return false;
-        return !ALL_MATHML_TAGS[tagName] && (COMMON_SVG_AND_HTML_ELEMENTS[tagName] || !ALL_SVG_TAGS[tagName]);
-      };
-      const _checkValidNamespace = function _checkValidNamespace2(element) {
-        const elementNamespace = _readNamespaceURI(element);
-        const tagName = stringToLowerCase(_readNodeName(element));
-        const parentNode = getParentNode(element);
-        let parentNamespace = NAMESPACE;
-        let parentTagName = "template";
-        if (parentNode && _readNodeType(parentNode) === NODE_TYPE.element) {
-          parentNamespace = _readNamespaceURI(parentNode);
-          parentTagName = stringToLowerCase(_readNodeName(parentNode));
-        }
-        if (!ALLOWED_NAMESPACES[elementNamespace]) return false;
-        if (elementNamespace === SVG_NAMESPACE) return _checkSvgNamespace(tagName, parentNamespace, parentTagName);
-        if (elementNamespace === MATHML_NAMESPACE) return _checkMathMlNamespace(tagName, parentNamespace, parentTagName);
-        if (elementNamespace === HTML_NAMESPACE) return _checkHtmlNamespace(tagName, parentNamespace, parentTagName);
-        return PARSER_MEDIA_TYPE === "application/xhtml+xml";
-      };
-      const _forceRemove = function _forceRemove2(node) {
-        arrayPush(DOMPurify.removed, { element: node });
-        _unmarkVisited(node);
-        try {
-          getParentNode(node).removeChild(node);
-        } catch (_) {
-          remove(node);
-          if (!getParentNode(node)) throw typeErrorCreate("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
-        }
-      };
-      const _stripAttributeNode = function _stripAttributeNode2(element, attribute, name) {
-        try {
-          removeAttributeNode(element, attribute);
-        } catch (_) {
-          try {
-            element.removeAttribute(name);
-          } catch (_2) {
-          }
-        }
-      };
-      const _neutralizeRoot = function _neutralizeRoot2(root) {
-        _neutralizeSubtree(root);
-        const childNodes = getChildNodes(root);
-        if (childNodes) arrayForEach(arraySlice(childNodes), (child) => {
-          try {
-            removeChild(root, child);
-          } catch (_) {
-          }
-        });
-        if (_readNodeType(root) === NODE_TYPE.element) _stripAttributes(root, false);
-      };
-      const _removeAttribute = function _removeAttribute2(name, element, attr) {
-        if (!attr) try {
-          attr = element.getAttributeNode(name);
-        } catch (_) {
-          attr = null;
-        }
-        arrayPush(DOMPurify.removed, {
-          attribute: attr || null,
-          from: element
-        });
-        if (attr) _stripAttributeNode(element, attr, name);
-        else try {
-          element.removeAttribute(name);
-        } catch (_) {
-        }
-        if (name === "is") {
-          if (RETURN_DOM || RETURN_DOM_FRAGMENT) try {
-            _forceRemove(element);
-          } catch (_) {
-          }
-          else try {
-            element.setAttribute(name, "");
-          } catch (_) {
-          }
-        }
-      };
-      const _stripAttributes = function _stripAttributes2(element, keepAllowed) {
-        const attributes = getAttributes(element);
-        if (!attributes) return;
-        for (let i = attributes.length - 1; i >= 0; --i) {
-          const attribute = attributes[i];
-          const name = attribute && attribute.name;
-          if (typeof name === "string" && !(keepAllowed && ALLOWED_ATTR[transformCaseFunc(name)])) _stripAttributeNode(element, attribute, name);
-        }
-      };
-      const _walkTree = function _walkTree2(root, visit) {
-        let intoShadow = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
-        const stack = [root];
-        while (stack.length > 0) {
-          const node = stack.pop();
-          if (visit(node) === false) continue;
-          if (intoShadow && _readNodeType(node) === NODE_TYPE.element) {
-            const shadowRoot = getShadowRoot(node);
-            if (_isDocumentFragment(shadowRoot)) stack.push(shadowRoot);
-          }
-          const childNodes = getChildNodes(node);
-          if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push(childNodes[i]);
-        }
-      };
-      const _neutralizeSubtree = function _neutralizeSubtree2(root) {
-        _walkTree(root, (node) => {
-          if (_readNodeType(node) === NODE_TYPE.element) _stripAttributes(node, true);
-        });
-      };
-      const _collectLiveNodes = function _collectLiveNodes2(root) {
-        const nodes = [];
-        _walkTree(root, (node) => {
-          nodes.push(node);
-        }, true);
-        return nodes;
-      };
-      const _neutralizeEscapedElements = function _neutralizeEscapedElements2(root, before) {
-        const reachable = setCreate();
-        arrayForEach(_collectLiveNodes(root), (node) => {
-          if (_readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
-        });
-        arrayForEach(before, (node) => {
-          if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripAttributes(node, true);
-        });
-      };
-      const _neutralizeDiscarded = function _neutralizeDiscarded2(root, before) {
-        let rootRemoved = false;
-        arrayForEach(DOMPurify.removed, (entry) => {
-          if (entry.element) {
-            rootRemoved = rootRemoved || entry.element === root;
-            _neutralizeSubtree(entry.element);
-          }
-        });
-        _neutralizeEscapedElements(root, before);
-        return rootRemoved;
-      };
-      const _failClosed = function _failClosed2(root, before) {
-        _neutralizeRoot(root);
-        _neutralizeDiscarded(root, before);
-      };
-      const MAX_UNVISITED_ROUNDS = 8;
-      const _sanitizeUnvisitedNodes = function _sanitizeUnvisitedNodes2(root, before) {
-        const visited = IN_PLACE_VISITED;
-        let original = null;
-        const getOriginal = () => {
-          if (!original) {
-            original = setCreate();
-            arrayForEach(before, (beforeNode) => {
-              setAdd(original, beforeNode);
-            });
-          }
-          return original;
-        };
-        for (let round = 0; ; round++) {
-          const live = _collectLiveNodes(root);
-          const containers = [root];
-          let pending = false;
-          arrayForEach(live, (node) => {
-            if (_readNodeType(node) === NODE_TYPE.documentFragment) arrayPush(containers, node);
-            else if (!pending && !setHas(visited, node)) pending = setHas(getOriginal(), node);
-          });
-          if (!pending) return;
-          if (round >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-          arrayForEach(containers, (container, index) => {
-            _sanitizeUnvisitedIn(container, index > 0, root, getOriginal());
-          });
-        }
-      };
-      const _sanitizeUnvisitedIn = function _sanitizeUnvisitedIn2(container, inShadow, root, original) {
-        const iterator = _createNodeIterator(container);
-        let node;
-        while (node = iterator.nextNode()) {
-          if (!setHas(original, node) || setHas(IN_PLACE_VISITED, node)) continue;
-          if (inShadow) _executeHooks(hooks.uponSanitizeShadowNode, node, null);
-          _sanitizeNode(node, root);
-        }
-      };
-      const _markVisited = function _markVisited2(node) {
-        if (!IN_PLACE_VISITED) return;
-        setAdd(IN_PLACE_VISITED, node);
-        const returns = mapGet(IN_PLACE_RETURNS, node);
-        if (returns === void 0) return;
-        if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-        mapSet(IN_PLACE_RETURNS, node, returns + 1);
-      };
-      const _unmarkVisited = function _unmarkVisited2(node) {
-        if (!IN_PLACE_VISITED) return;
-        setDelete(IN_PLACE_VISITED, node);
-        if (mapGet(IN_PLACE_RETURNS, node) === void 0) mapSet(IN_PLACE_RETURNS, node, 0);
-      };
-      const _isPatchLinkageAttribute = function _isPatchLinkageAttribute2(lcName, lcTag) {
-        if (!SAFE_FOR_XML) return false;
-        if (lcName === "patchsrc") return true;
-        return lcName === "for" && lcTag !== "label" && lcTag !== "output";
-      };
-      const _neutralizePatchLinkage = function _neutralizePatchLinkage2(root) {
-        if (!SAFE_FOR_XML) return;
-        _walkTree(root, (node) => {
-          const nodeType = _readNodeType(node);
-          if (nodeType === NODE_TYPE.processingInstruction || nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, node.data)) {
-            try {
-              remove(node);
-            } catch (_) {
-            }
-            return false;
-          }
-          if (nodeType === NODE_TYPE.element) {
-            const element = node;
-            const lcTag = transformCaseFunc(_readNodeName(node));
-            try {
-              if (element.hasAttribute && element.hasAttribute("patchsrc")) element.removeAttribute("patchsrc");
-              if (element.hasAttribute && element.hasAttribute("for") && _isPatchLinkageAttribute("for", lcTag)) element.removeAttribute("for");
-            } catch (_) {
-            }
-          }
-          return true;
-        });
-      };
-      const _initDocument = function _initDocument2(dirty) {
-        let doc = null;
-        let leadingWhitespace = null;
-        if (FORCE_BODY) dirty = "<remove></remove>" + dirty;
-        else {
-          const matches = stringMatch(dirty, LEADING_WHITESPACE);
-          leadingWhitespace = matches && matches[0];
-        }
-        if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + "</body></html>";
-        const dirtyPayload = trustedTypesPolicy ? _createTrustedHTML(dirty) : dirty;
-        if (NAMESPACE === HTML_NAMESPACE) try {
-          doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
-        } catch (_) {
-        }
-        if (!doc || !doc.documentElement) {
-          doc = implementation.createDocument(NAMESPACE, "template", null);
-          try {
-            doc.documentElement.innerHTML = IS_EMPTY_INPUT ? emptyHTML : dirtyPayload;
-          } catch (_) {
-          }
-        }
-        const body = doc.body || doc.documentElement;
-        if (dirty && leadingWhitespace) body.insertBefore(document2.createTextNode(leadingWhitespace), body.childNodes[0] || null);
-        if (NAMESPACE === HTML_NAMESPACE) return getElementsByTagName.call(doc, WHOLE_DOCUMENT ? "html" : "body")[0];
-        return WHOLE_DOCUMENT ? doc.documentElement : body;
-      };
-      const _createNodeIterator = function _createNodeIterator2(root) {
-        let characterDataOnly = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
-        const doc = getOwnerDocument ? getOwnerDocument(root) : root.ownerDocument;
-        return createNodeIterator.call(doc || root, root, (characterDataOnly ? 0 : NodeFilter.SHOW_ELEMENT) | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
-      };
-      const _stripTemplateExpressions = function _stripTemplateExpressions2(value) {
-        value = stringReplace(value, MUSTACHE_EXPR$1, " ");
-        value = stringReplace(value, ERB_EXPR$1, " ");
-        value = stringReplace(value, TMPLIT_EXPR$1, " ");
-        return value;
-      };
-      const _scrubTemplateExpressions2 = function _scrubTemplateExpressions(node) {
-        var _node$querySelectorAl;
-        _scrubOwnCharacterData(node);
-        const templates = (_node$querySelectorAl = node.querySelectorAll) === null || _node$querySelectorAl === void 0 ? void 0 : _node$querySelectorAl.call(node, "template");
-        if (templates) arrayForEach(templates, (tmpl) => {
-          if (_isDocumentFragment(tmpl.content)) _scrubTemplateExpressions2(tmpl.content);
-        });
-      };
-      const TABLE_STRUCTURE = "table,tbody,thead,tfoot,tr,colgroup";
-      const TABLE_CONTENT = addToSet({}, [
-        "caption",
-        "colgroup",
-        "col",
-        "thead",
-        "tbody",
-        "tfoot",
-        "tr",
-        "td",
-        "th",
-        "style",
-        "script",
-        "template"
-      ]);
-      const _fosterTableContent = function _fosterTableContent2(root) {
-        var _root$querySelectorAl;
-        if (PARSER_MEDIA_TYPE === "application/xhtml+xml") return;
-        const structures = (_root$querySelectorAl = root.querySelectorAll) === null || _root$querySelectorAl === void 0 ? void 0 : _root$querySelectorAl.call(root, TABLE_STRUCTURE);
-        if (!structures || structures.length === 0) return;
-        arrayForEach(structures, (structure) => {
-          arrayForEach(arraySlice(getChildNodes(structure)), (child) => {
-            const nodeType = _readNodeType(child);
-            if (!(nodeType === NODE_TYPE.text ? regExpTest(NON_WHITESPACE, child.data) : nodeType === NODE_TYPE.element && !TABLE_CONTENT[stringToLowerCase(_readNodeName(child))])) return;
-            let table = structure;
-            while (table && stringToLowerCase(_readNodeName(table)) !== "table") table = table === root ? null : getParentNode(table);
-            const tableParent = table && table !== root ? getParentNode(table) : null;
-            if (tableParent) try {
-              tableParent.insertBefore(child, table);
-            } catch (_) {
-            }
-          });
-        });
-      };
-      const _scrubOwnCharacterData = function _scrubOwnCharacterData2(node) {
-        _fosterTableContent(node);
-        node.normalize();
-        const walker = _createNodeIterator(node, true);
-        let previousText = null;
-        let currentNode = walker.nextNode();
-        while (currentNode) {
-          let data = currentNode.data;
-          if (regExpTest(NUL, data)) {
-            data = stringReplace(data, NUL, "");
-            currentNode.data = data;
-          }
-          if (regExpTest(TMPL_MARKER, data)) {
-            data = _stripTemplateExpressions(data);
-            currentNode.data = data;
-          }
-          if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
-            if (previousText) {
-              const tail = previousText.data;
-              const boundary = tail[tail.length - 1] + data[0];
-              if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data[0]);
-            }
-            previousText = currentNode;
-          }
-          currentNode = walker.nextNode();
-        }
-      };
-      const _isClobbered = function _isClobbered2(element) {
-        const realTagName = getNodeName ? getNodeName(element) : null;
-        if (typeof realTagName !== "string") return false;
-        if (transformCaseFunc(realTagName) !== "form") return false;
-        return typeof element.nodeName !== "string" || typeof element.textContent !== "string" || typeof element.removeChild !== "function" || element.attributes !== getAttributes(element) || typeof element.removeAttribute !== "function" || typeof element.removeAttributeNode !== "function" || typeof element.getAttributeNode !== "function" || typeof element.setAttribute !== "function" || typeof element.namespaceURI !== "string" || typeof element.insertBefore !== "function" || typeof element.hasChildNodes !== "function" || element.nodeType !== getNodeType(element) || element.childNodes !== getChildNodes(element);
-      };
-      const _nodeTypeOf = function _nodeTypeOf2(value) {
-        if (!getNodeType || typeof value !== "object" || value === null) return null;
-        try {
-          const nodeType = getNodeType(value);
-          return typeof nodeType === "number" ? nodeType : null;
-        } catch (_) {
-          return null;
-        }
-      };
-      const _isDocumentFragment = function _isDocumentFragment2(value) {
-        return _nodeTypeOf(value) === NODE_TYPE.documentFragment;
-      };
-      const _isNode = function _isNode2(value) {
-        return _nodeTypeOf(value) !== null;
-      };
-      function _executeHooks(hooks2, currentNode, data) {
-        if (hooks2.length === 0) return;
-        arrayForEach(hooks2, (hook) => {
-          hook.call(DOMPurify, currentNode, data, CONFIG);
-        });
-      }
-      const _isMalformedElement = function _isMalformedElement2(currentNode, tagName) {
-        const isVoid = Boolean(VOID_ELEMENTS[tagName]);
-        const literal = Boolean(LITERAL_TEXT_ELEMENTS[tagName]);
-        if (!isVoid && !literal && !ESCAPABLE_TEXT_ELEMENTS[tagName]) return false;
-        if (_readNamespaceURI(currentNode) !== HTML_NAMESPACE) return false;
-        if (isVoid) return currentNode.hasChildNodes();
-        if (_isNode(currentNode.firstElementChild)) return true;
-        return literal && typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent);
-      };
-      const _isUnsafeNode = function _isUnsafeNode2(currentNode, tagName, nodeType) {
-        if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
-        if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && _isMalformedElement(currentNode, tagName)) return true;
-        if (nodeType === NODE_TYPE.processingInstruction) return true;
-        if (SAFE_FOR_XML && nodeType === NODE_TYPE.comment && regExpTest(COMMENT_UNSAFE, currentNode.data)) return true;
-        return false;
-      };
-      const _matchesNameCheck = function _matchesNameCheck2(check, name) {
-        if (check instanceof RegExp) return regExpTest(check, name);
-        if (check instanceof Function) {
-          for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
-          return Boolean(check(name, ...args));
-        }
-        return false;
-      };
-      const _sanitizeDisallowedNode = function _sanitizeDisallowedNode2(currentNode, tagName, root) {
-        if (!FORBID_TAGS[tagName] && _isBasicCustomElement(tagName) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, tagName)) return false;
-        if (KEEP_CONTENT && !FORBID_CONTENTS[tagName] && !FORBID_CONTENTS[stringToLowerCase(tagName)]) {
-          const parentNode = getParentNode(currentNode);
-          const childNodes = getChildNodes(currentNode);
-          if (childNodes && parentNode) {
-            const childCount = childNodes.length;
-            for (let i = childCount - 1; i >= 0; --i) {
-              const hoisted = currentNode === root ? cloneNode(childNodes[i], true) : childNodes[i];
-              parentNode.insertBefore(hoisted, getNextSibling(currentNode));
-            }
-          }
-        }
-        _forceRemove(currentNode);
-        return true;
-      };
-      const _forkSharedAllowlist = function _forkSharedAllowlist2(hookList, set, defaultSet, setConfigSet) {
-        if (hookList.length === 0) return set;
-        return set === defaultSet || set === setConfigSet ? cloneSet(set) : set;
-      };
-      const _handleHookDetachedNode = function _handleHookDetachedNode2(currentNode, root) {
-        if (currentNode === root || getParentNode(currentNode) !== null) return false;
-        if (IN_PLACE) _neutralizeSubtree(currentNode);
-        _unmarkVisited(currentNode);
-        return true;
-      };
-      const _sanitizeElements = function _sanitizeElements2(currentNode, root) {
-        _markVisited(currentNode);
-        _executeHooks(hooks.beforeSanitizeElements, currentNode, null);
-        if (_handleHookDetachedNode(currentNode, root)) return true;
-        if (_isClobbered(currentNode)) {
-          _forceRemove(currentNode);
-          return true;
-        }
-        const tagName = transformCaseFunc(_readNodeName(currentNode));
-        const nodeType = _readNodeType(currentNode);
-        ALLOWED_TAGS = _forkSharedAllowlist(hooks.uponSanitizeElement, ALLOWED_TAGS, DEFAULT_ALLOWED_TAGS, SET_CONFIG_ALLOWED_TAGS);
-        _executeHooks(hooks.uponSanitizeElement, currentNode, {
-          tagName,
-          allowedTags: ALLOWED_TAGS
-        });
-        if (_handleHookDetachedNode(currentNode, root)) return true;
-        if (_isUnsafeNode(currentNode, tagName, nodeType)) {
-          _forceRemove(currentNode);
-          return true;
-        }
-        if ((FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
-        if (nodeType === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
-          _forceRemove(currentNode);
-          return true;
-        }
-        if ((tagName === "noscript" || tagName === "noembed" || tagName === "noframes") && regExpTest(FALLBACK_TAG_CLOSE, currentNode.innerHTML)) {
-          _forceRemove(currentNode);
-          return true;
-        }
-        if (SAFE_FOR_TEMPLATES && nodeType === NODE_TYPE.text) {
-          const text2 = currentNode.textContent;
-          const content = _stripTemplateExpressions(text2);
-          if (text2 !== content) {
-            arrayPush(DOMPurify.removed, { element: currentNode.cloneNode() });
-            currentNode.textContent = content;
-          }
-        }
-        _executeHooks(hooks.afterSanitizeElements, currentNode, null);
-        return _handleHookDetachedNode(currentNode, root);
-      };
-      const _isValidAttribute = function _isValidAttribute2(lcTag, lcName, value) {
-        if (FORBID_ATTR[lcName]) return false;
-        if (_isPatchLinkageAttribute(lcName, lcTag)) return false;
-        if (SANITIZE_DOM && (lcName === "id" || lcName === "name") && (value in document2 || value in formElement)) return false;
-        const nameIsPermitted = ALLOWED_ATTR[lcName] || EXTRA_ELEMENT_HANDLING.attributeCheck instanceof Function && EXTRA_ELEMENT_HANDLING.attributeCheck(lcName, lcTag);
-        if (ALLOW_DATA_ATTR && regExpTest(DATA_ATTR$1, lcName)) return true;
-        if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR$1, lcName)) return true;
-        if (!nameIsPermitted) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
-        if (URI_SAFE_ATTRIBUTES[lcName]) return true;
-        const compactValue = stringReplace(value, ATTR_WHITESPACE$1, "");
-        if (regExpTest(IS_ALLOWED_URI$1, compactValue)) return true;
-        if ((lcName === "src" || lcName === "xlink:href" || lcName === "href") && lcTag !== "script" && stringIndexOf(value, "data:") === 0 && DATA_URI_TAGS[lcTag]) return true;
-        if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA$1, compactValue)) return true;
-        return !value;
-      };
-      const RESERVED_CUSTOM_ELEMENT_NAMES = addToSet({}, [
-        "annotation-xml",
-        "color-profile",
-        "font-face",
-        "font-face-format",
-        "font-face-name",
-        "font-face-src",
-        "font-face-uri",
-        "missing-glyph"
-      ]);
-      const _isBasicCustomElement = function _isBasicCustomElement2(tagName) {
-        return !RESERVED_CUSTOM_ELEMENT_NAMES[stringToLowerCase(tagName)] && regExpTest(CUSTOM_ELEMENT$1, tagName);
-      };
-      const _applyTrustedTypesToAttribute = function _applyTrustedTypesToAttribute2(lcTag, lcName, namespaceURI, value) {
-        if (trustedTypesPolicy && typeof trustedTypes === "object" && typeof trustedTypes.getAttributeType === "function" && !namespaceURI) switch (trustedTypes.getAttributeType(lcTag, lcName)) {
-          case "TrustedHTML":
-            return _createTrustedHTML(value);
-          case "TrustedScriptURL":
-            return _createTrustedScriptURL(value);
-        }
-        return value;
-      };
-      const _setAttributeValue = function _setAttributeValue2(currentNode, name, namespaceURI, value) {
-        try {
-          if (namespaceURI) currentNode.setAttributeNS(namespaceURI, name, value);
-          else currentNode.setAttribute(name, value);
-          if (_isClobbered(currentNode)) {
-            _forceRemove(currentNode);
-            return false;
-          }
-          return true;
-        } catch (_) {
-          _removeAttribute(name, currentNode);
-          return false;
-        }
-      };
-      const _isUnsafeAttributeValue = function _isUnsafeAttributeValue2(name, value) {
-        if (SAFE_FOR_XML && regExpTest(ATTR_VALUE_BREAKOUT, value)) return true;
-        return stringToLowerCase(name) === "attributename" && stringIndexOf(value, "href") !== -1;
-      };
-      const _sanitizeAttributes = function _sanitizeAttributes2(currentNode, root) {
-        _executeHooks(hooks.beforeSanitizeAttributes, currentNode, null);
-        if (_handleHookDetachedNode(currentNode, root)) return;
-        const attributes = _readAttributes(currentNode);
-        if (!attributes || _isClobbered(currentNode)) return;
-        ALLOWED_ATTR = _forkSharedAllowlist(hooks.uponSanitizeAttribute, ALLOWED_ATTR, DEFAULT_ALLOWED_ATTR, SET_CONFIG_ALLOWED_ATTR);
-        const hookEvent = {
-          attrName: "",
-          attrValue: "",
-          keepAttr: true,
-          allowedAttributes: ALLOWED_ATTR,
-          forceKeepAttr: void 0
-        };
-        let l = attributes.length;
-        const lcTag = transformCaseFunc(_readNodeName(currentNode));
-        while (l--) {
-          const attr = attributes[l];
-          if (!attr) continue;
-          const name = attr.name, namespaceURI = attr.namespaceURI, attrValue = attr.value;
-          const lcName = transformCaseFunc(name);
-          const initValue = attrValue;
-          let value = name === "value" ? initValue : stringTrim(initValue);
-          let recreatedNamedProp = false;
-          hookEvent.attrName = lcName;
-          hookEvent.attrValue = value;
-          hookEvent.keepAttr = true;
-          hookEvent.forceKeepAttr = void 0;
-          _executeHooks(hooks.uponSanitizeAttribute, currentNode, hookEvent);
-          value = hookEvent.attrValue;
-          if (SANITIZE_NAMED_PROPS && (lcName === "id" || lcName === "name") && stringIndexOf(value, SANITIZE_NAMED_PROPS_PREFIX) !== 0) {
-            _removeAttribute(name, currentNode, attr);
-            value = SANITIZE_NAMED_PROPS_PREFIX + value;
-            recreatedNamedProp = true;
-          }
-          if (_isUnsafeAttributeValue(name, value)) {
-            _removeAttribute(name, currentNode, attr);
-            continue;
-          }
-          if (hookEvent.forceKeepAttr) continue;
-          if (!hookEvent.keepAttr) {
-            _removeAttribute(name, currentNode, attr);
-            continue;
-          }
-          if (!ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value)) {
-            _removeAttribute(name, currentNode, attr);
-            continue;
-          }
-          if (SAFE_FOR_TEMPLATES) value = _stripTemplateExpressions(value);
-          if (!_isValidAttribute(lcTag, lcName, value)) {
-            _removeAttribute(name, currentNode, attr);
-            continue;
-          }
-          value = _applyTrustedTypesToAttribute(lcTag, lcName, namespaceURI, value);
-          if (value !== initValue) {
-            if (_setAttributeValue(currentNode, name, namespaceURI, value) && recreatedNamedProp) arrayPop(DOMPurify.removed);
-          }
-        }
-        _executeHooks(hooks.afterSanitizeAttributes, currentNode, null);
-        _handleHookDetachedNode(currentNode, root);
-      };
-      const _sanitizeNode = function _sanitizeNode2(node, root) {
-        _sanitizeElements(node, root);
-        _sanitizeAttributes(node, root);
-        if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
-      };
-      const _sanitizeShadowDOM2 = function _sanitizeShadowDOM(fragment) {
-        let shadowNode = null;
-        const shadowIterator = _createNodeIterator(fragment);
-        _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
-        while (shadowNode = shadowIterator.nextNode()) {
-          _executeHooks(hooks.uponSanitizeShadowNode, shadowNode, null);
-          _sanitizeNode(shadowNode, fragment);
-          if (_readNodeType(shadowNode) === NODE_TYPE.element) {
-            const innerSr = getShadowRoot(shadowNode);
-            if (_isDocumentFragment(innerSr)) {
-              _sanitizeAttachedShadowRoots(innerSr);
-              _sanitizeShadowDOM2(innerSr);
-            }
-          }
-        }
-        if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(fragment);
-        _executeHooks(hooks.afterSanitizeShadowDOM, fragment, null);
-      };
-      const _sanitizeAttachedShadowRoots = function _sanitizeAttachedShadowRoots2(root) {
-        const stack = [{
-          node: root,
-          shadow: null
-        }];
-        while (stack.length > 0) {
-          const item = stack.pop();
-          if (item.shadow) {
-            _sanitizeShadowDOM2(item.shadow);
-            continue;
-          }
-          const node = item.node;
-          const isElement = _readNodeType(node) === NODE_TYPE.element;
-          const childNodes = getChildNodes(node);
-          if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push({
-            node: childNodes[i],
-            shadow: null
-          });
-          if (isElement) {
-            const rootName = getNodeName ? getNodeName(node) : null;
-            if (typeof rootName === "string" && transformCaseFunc(rootName) === "template") {
-              const content = node.content;
-              if (_isDocumentFragment(content)) stack.push({
-                node: content,
-                shadow: null
-              });
-            }
-          }
-          if (isElement) {
-            const sr = getShadowRoot(node);
-            if (_isDocumentFragment(sr)) stack.push({
-              node: null,
-              shadow: sr
-            }, {
-              node: sr,
-              shadow: null
-            });
-          }
-        }
-      };
-      const _sanitize = function _sanitize2(dirty) {
-        let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-        let body = null;
-        let importedNode = null;
-        let currentNode = null;
-        let returnNode = null;
-        IS_EMPTY_INPUT = !dirty;
-        if (IS_EMPTY_INPUT) dirty = "<!-->";
-        if (typeof dirty !== "string" && !_isNode(dirty)) {
-          dirty = stringifyValue(dirty);
-          if (typeof dirty !== "string") throw typeErrorCreate("dirty is not a string, aborting");
-        }
-        if (!DOMPurify.isSupported) return dirty;
-        if (SET_CONFIG) {
-          ALLOWED_TAGS = SET_CONFIG_ALLOWED_TAGS;
-          ALLOWED_ATTR = SET_CONFIG_ALLOWED_ATTR;
-        } else _parseConfig(cfg);
-        ACTIVE_CONFIG = CONFIG;
-        DOMPurify.removed = [];
-        const inPlace = IN_PLACE && typeof dirty !== "string" && _isNode(dirty);
-        let inPlaceNodes = [];
-        const outerVisited = IN_PLACE_VISITED;
-        const outerReturns = IN_PLACE_RETURNS;
-        if (inPlace) {
-          _neutralizePatchLinkage(dirty);
-          inPlaceNodes = _collectLiveNodes(dirty);
-          const nn = _readNodeName(dirty);
-          if (typeof nn === "string") {
-            const tagName = transformCaseFunc(nn);
-            if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
-              _failClosed(dirty, inPlaceNodes);
-              throw typeErrorCreate("root node is forbidden and cannot be sanitized in-place");
-            }
-          }
-          if (_isClobbered(dirty)) {
-            _failClosed(dirty, inPlaceNodes);
-            throw typeErrorCreate("root node is clobbered and cannot be sanitized in-place");
-          }
-          IN_PLACE_VISITED = setCreate();
-          IN_PLACE_RETURNS = mapCreate();
-        } else if (_isNode(dirty)) {
-          body = _initDocument("<!---->");
-          importedNode = body.ownerDocument.importNode(dirty, true);
-          if (importedNode.nodeType === NODE_TYPE.element && importedNode.nodeName === "BODY") body = importedNode;
-          else if (importedNode.nodeName === "HTML") body = importedNode;
-          else body.appendChild(importedNode);
-          _sanitizeAttachedShadowRoots(body);
-        } else {
-          if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return _signOutput(dirty);
-          body = _initDocument(dirty);
-          if (!body) return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : "";
-        }
-        if (body && FORCE_BODY) _forceRemove(body.firstChild);
-        const walkRoot = inPlace ? dirty : body;
-        try {
-          if (inPlace) _sanitizeAttachedShadowRoots(dirty);
-          const nodeIterator = _createNodeIterator(walkRoot);
-          while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
-          if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
-        } catch (error) {
-          if (inPlace) _failClosed(dirty, inPlaceNodes);
-          throw error;
-        } finally {
-          IN_PLACE_VISITED = outerVisited;
-          IN_PLACE_RETURNS = outerReturns;
-        }
-        if (inPlace) {
-          if (_neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
-          if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(dirty);
-          return dirty;
-        }
-        if (RETURN_DOM) {
-          if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(body);
-          if (RETURN_DOM_FRAGMENT) {
-            returnNode = createDocumentFragment.call(body.ownerDocument);
-            while (body.firstChild) returnNode.appendChild(body.firstChild);
-          } else returnNode = body;
-          if (ALLOWED_ATTR.shadowroot || ALLOWED_ATTR.shadowrootmode) returnNode = importNode.call(originalDocument, returnNode, true);
-          return returnNode;
-        }
-        if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(body);
-        let serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;
-        if (WHOLE_DOCUMENT && ALLOWED_TAGS["!doctype"] && body.ownerDocument && body.ownerDocument.doctype && body.ownerDocument.doctype.name && regExpTest(DOCTYPE_NAME, body.ownerDocument.doctype.name)) serializedHTML = "<!DOCTYPE " + body.ownerDocument.doctype.name + ">\n" + serializedHTML;
-        return _signOutput(serializedHTML);
-      };
-      DOMPurify.sanitize = function(dirty) {
-        let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-        const outerConfig = ACTIVE_CONFIG;
-        const outerTags = ALLOWED_TAGS;
-        const outerAttr = ALLOWED_ATTR;
-        const outerRemoved = DOMPurify.removed;
-        ACTIVE_CONFIG = null;
-        try {
-          return _sanitize(dirty, cfg);
-        } finally {
-          ACTIVE_CONFIG = outerConfig;
-          if (outerConfig) {
-            if (!SET_CONFIG) _parseConfig(outerConfig);
-            ALLOWED_TAGS = outerTags;
-            ALLOWED_ATTR = outerAttr;
-            DOMPurify.removed = outerRemoved;
-          }
-        }
-      };
-      DOMPurify.setConfig = function() {
-        let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-        _parseConfig(cfg);
-        SET_CONFIG = true;
-        SET_CONFIG_ALLOWED_TAGS = ALLOWED_TAGS;
-        SET_CONFIG_ALLOWED_ATTR = ALLOWED_ATTR;
-      };
-      DOMPurify.clearConfig = function() {
-        CONFIG = null;
-        SET_CONFIG = false;
-        SET_CONFIG_ALLOWED_TAGS = null;
-        SET_CONFIG_ALLOWED_ATTR = null;
-        trustedTypesPolicy = defaultTrustedTypesPolicy;
-        emptyHTML = "";
-      };
-      DOMPurify.isValidAttribute = function(tag, attr, value) {
-        if (!CONFIG) _parseConfig({});
-        const lcTag = transformCaseFunc(tag);
-        const lcName = transformCaseFunc(attr);
-        if (typeof value === "string" && (_isUnsafeAttributeValue(attr, value) || !ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value))) return false;
-        return _isValidAttribute(lcTag, lcName, value);
-      };
-      DOMPurify.addHook = function(entryPoint, hookFunction) {
-        if (typeof hookFunction !== "function") return;
-        if (!objectHasOwnProperty(hooks, entryPoint)) return;
-        arrayPush(hooks[entryPoint], hookFunction);
-      };
-      DOMPurify.removeHook = function(entryPoint, hookFunction) {
-        if (!objectHasOwnProperty(hooks, entryPoint)) return;
-        if (hookFunction !== void 0) {
-          const index = arrayLastIndexOf(hooks[entryPoint], hookFunction);
-          return index === -1 ? void 0 : arraySplice(hooks[entryPoint], index, 1)[0];
-        }
-        return arrayPop(hooks[entryPoint]);
-      };
-      DOMPurify.removeHooks = function(entryPoint) {
-        if (!objectHasOwnProperty(hooks, entryPoint)) return;
-        hooks[entryPoint] = [];
-      };
-      DOMPurify.removeAllHooks = function() {
-        hooks = _createHooksMap();
-      };
-      return DOMPurify;
-    }
-    var purify_default = createDOMPurify();
-    module2.exports = purify_default;
-  }
-});
-
-// src/client/markdown.cjs
-var require_markdown = __commonJS({
-  "src/client/markdown.cjs"(exports2, module2) {
-    "use strict";
-    var { marked } = require_marked();
-    var createDOMPurify = require_purify_cjs();
-    var purifier = typeof createDOMPurify === "function" && typeof createDOMPurify.sanitize !== "function" ? createDOMPurify(window) : createDOMPurify;
-    marked.setOptions({ gfm: true, breaks: false });
-    function renderMarkdown(source) {
-      return purifier.sanitize(marked.parse(source));
-    }
-    module2.exports = { renderMarkdown };
-  }
-});
-
-// locale/en.json
-var require_en = __commonJS({
-  "locale/en.json"(exports2, module2) {
-    module2.exports = {
-      meta: {
-        title: "SDD workbench",
-        description: "Browse mai-specs features, read their spec documents, and copy the next stage command.",
-        detail: "docs/DETAIL.md"
+        STAGE_COMMANDS.map((id) => (0, import_react2.createElement)("option", { key: id, value: id }, t("stage." + id) + " \xB7 " + id))
+      ),
+      (0, import_react2.createElement)("button", { type: "button", className: "sddwb-button", "data-primary": "true", onClick: copy }, t(copyState)),
+      (0, import_react2.createElement)("code", { className: "sddwb-command-code" }, command)
+    ),
+    (0, import_react2.createElement)("p", { className: "sddwb-note" }, t("note")),
+    (0, import_react2.createElement)("div", { className: "sddwb-tabs", role: "tablist" }, DOC_TABS.map((key) => (0, import_react2.createElement)(
+      "button",
+      {
+        key,
+        type: "button",
+        role: "tab",
+        className: "sddwb-tab",
+        "aria-selected": key === docKey,
+        "data-active": key === docKey,
+        onClick: () => setDocKey(key)
       },
-      ui: {
-        title: "SDD workbench",
-        subtitle: "Read-only \xB7 Selected workspace\u2019s mai-specs",
-        loading: "Loading\u2026",
-        refresh: "Refresh",
-        refreshing: "Refreshing\u2026",
-        retry: "Retry",
-        chooseWorkspace: "Select a workspace to view its features.",
-        chooseFeature: "Select a feature.",
-        empty: "This workspace has no features to display.",
-        emptyHint: "Create a feature with my-create-feature, then refresh.",
-        scanPath: "Scan path",
-        list: "Features",
-        noSummary: "No summary",
-        unspecified: "Unspecified",
-        profile: "Profile {value}",
-        phase: "Phase {value}",
-        priority: "Priority {value}",
-        owner: "Owner {value}",
-        stage: "Stage command",
-        selectStage: "Select a stage command",
-        copy: "Copy command",
-        copied: "Copied",
-        copyFailed: "Copy failed. Retry",
-        note: "The suggested command uses the files present. Review approval is recorded separately. Paste the command into the conversation to run it.",
-        missing: "Not generated",
-        layoutWarning: "Invalid or unreadable FEATURE_LAYOUT.json. Using the default document paths.",
-        "tab.brief": "BRIEF",
-        "tab.prd": "PRD",
-        "tab.design": "Technical design",
-        "tab.testPlan": "Test plan",
-        "tab.designReview": "Design review",
-        "tab.codeReview": "Code review",
-        "stage.my-auto-feature": "Full workflow",
-        "stage.my-create-prd": "PRD",
-        "stage.my-create-design": "Technical design",
-        "stage.my-review-design": "Design review",
-        "stage.my-create-test-plan": "Test plan",
-        "stage.my-implement-code": "Implementation",
-        "stage.my-review-code": "Code review",
-        "error.network": "Unable to load workspace data. Retry the request.",
-        "error.http": "Request failed (HTTP {status}).",
-        "error.forbidden": "Owner access is required.",
-        "error.workspace-not-found": "This workspace is no longer registered.",
-        "error.missing-parameter": "The workspace request is incomplete.",
-        "error.invalid-feature": "Invalid feature name.",
-        "error.unknown-doc": "Unknown document key.",
-        "error.invalid-path": "The workspace path is not a permitted local path.",
-        "error.feature-not-found": "Feature not found. Refresh the list.",
-        "error.doc-not-generated": "This document is unavailable. Refresh the list.",
-        "error.doc-too-large": "The file exceeds 1 MiB.",
-        "error.file-changed": "The file changed while reading. Retry the request.",
-        "error.internal-error": "Unable to read the workspace files.",
-        "error.workspace-unavailable": "The workspace directory is unavailable."
-      }
-    };
-  }
-});
-
-// src/client/workbench.cjs
-var require_workbench = __commonJS({
-  "src/client/workbench.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    var { createElement: h, useEffect, useState } = React;
-    var { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage } = require_styles();
-    var { renderMarkdown } = require_markdown();
-    var messages = require_en().ui;
-    function endpoint(route, params) {
-      const url = new URL("sdd-workbench/" + route, document.baseURI);
-      url.search = new URLSearchParams(params).toString();
-      return url.href;
-    }
-    function useJson(url, revision) {
-      const [state, setState] = useState(null);
-      useEffect(() => {
-        const controller = new AbortController();
-        setState((previous) => ({ url, status: "loading", data: previous?.url === url ? previous.data : null }));
-        async function load() {
-          const response = await fetch(url, { signal: controller.signal, headers: { accept: "application/json" } });
-          if (!response.ok) {
-            const body = await response.json().catch(() => null);
-            const key = "error." + body?.code;
-            throw Object.assign(new Error("Workspace request failed"), {
-              key: Object.hasOwn(messages, key) ? key : "error.http",
-              status: response.status
-            });
-          }
-          const data = await response.json();
-          if (!controller.signal.aborted) setState({ url, status: "ready", data });
-        }
-        load().catch((error) => {
-          if (!controller.signal.aborted) setState({ url, status: "error", error, data: null });
-        });
-        return () => controller.abort();
-      }, [url, revision]);
-      return state?.url === url ? state : { status: "loading", data: null };
-    }
-    function errorText(t, error) {
-      return t(error.key ?? "error.network", { status: error.status });
-    }
-    async function copyText(text) {
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return;
-        } catch (clipboardDenied) {
-        }
-      }
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.readOnly = true;
-      area.style.cssText = "position:fixed;opacity:0";
-      document.body.appendChild(area);
-      try {
-        area.select();
-        if (!document.execCommand("copy")) throw new Error("Clipboard unavailable");
-      } finally {
-        area.remove();
-      }
-    }
-    function linkedTab(href, currentPath, paths) {
-      if (/^(?:[#/\\]|[a-z][a-z\d+.-]*:)/i.test(href)) return void 0;
-      try {
-        const base = new URL(currentPath.split("/").map(encodeURIComponent).join("/"), "https://sdd.invalid/feature/");
-        const target = new URL(href, base);
-        const pathname = decodeURIComponent(target.pathname);
-        return DOC_TABS.find((key) => pathname === "/feature/" + paths[key]);
-      } catch (invalidLink) {
-        return void 0;
-      }
-    }
-    function chip(text) {
-      return h("span", { className: "sddwb-chip" }, text);
-    }
-    function DocumentPane({ workspaceId, featureName, docKey, paths, revision, onSelect, t }) {
-      const [retry, setRetry] = useState(0);
-      const url = endpoint("doc", { workspaceId, feature: featureName, doc: docKey });
-      const result = useJson(url, revision + retry);
-      if (result.status === "loading") return h("div", { className: "sddwb-state" }, t("loading"));
-      if (result.status === "error") {
-        return h(
-          "div",
-          { className: "sddwb-state", "data-kind": "error" },
-          h("p", null, errorText(t, result.error)),
-          h("button", { type: "button", className: "sddwb-button", onClick: () => setRetry((n) => n + 1) }, t("retry"))
-        );
-      }
-      function follow(event) {
-        const anchor = event.target.closest?.("a");
-        if (!anchor) return;
-        const href = anchor.getAttribute("href") ?? "";
-        if (/^(mailto:|tel:)/i.test(href)) return;
-        event.preventDefault();
-        if (/^https?:\/\//i.test(href)) {
-          window.open(href, "_blank", "noopener,noreferrer");
-          return;
-        }
-        const key = linkedTab(href, result.data.path, paths);
-        if (key) onSelect(key);
-      }
-      return h("div", {
-        className: "sddwb-doc",
-        onClick: follow,
-        dangerouslySetInnerHTML: { __html: renderMarkdown(result.data.content) }
-      });
-    }
-    function FeatureDetail({ feature, workspaceId, paths, revision, t }) {
-      const [docKey, setDocKey] = useState("brief");
-      const [manualStage, setManualStage] = useState(null);
-      const [copyState, setCopyState] = useState("copy");
-      const stage = manualStage ?? suggestStage(feature.docs);
-      const command = "/" + stage + " " + feature.name;
-      useEffect(() => {
-        if (copyState === "copy") return;
-        const timer = setTimeout(() => setCopyState("copy"), 3e3);
-        return () => clearTimeout(timer);
-      }, [copyState]);
-      async function copy() {
-        try {
-          await copyText(command);
-          setCopyState("copied");
-        } catch (clipboardUnavailable) {
-          setCopyState("copyFailed");
-        }
-      }
-      const value = (text) => text || t("unspecified");
-      return h(
-        React.Fragment,
-        null,
-        h("h2", { className: "sddwb-detail-title" }, feature.id + " \xB7 " + feature.title),
-        h("p", { className: "sddwb-detail-summary" }, feature.summary || t("noSummary")),
-        h(
-          "div",
-          { className: "sddwb-detail-meta" },
-          chip(t("profile", { value: value(feature.profile) })),
-          chip(t("phase", { value: value(feature.phase) })),
-          chip(t("priority", { value: value(feature.priority) })),
-          chip(t("owner", { value: value(feature.owner) }))
-        ),
-        h(
-          "div",
-          { className: "sddwb-command" },
-          h("span", { className: "sddwb-command-label" }, t("stage")),
-          h(
-            "select",
-            {
-              className: "sddwb-select",
-              "aria-label": t("selectStage"),
-              value: stage,
-              onChange: (event) => {
-                setManualStage(event.target.value);
-                setCopyState("copy");
-              }
-            },
-            STAGE_COMMANDS.map((id) => h("option", { key: id, value: id }, t("stage." + id) + " \xB7 " + id))
-          ),
-          h("button", { type: "button", className: "sddwb-button", "data-primary": "true", onClick: copy }, t(copyState)),
-          h("code", { className: "sddwb-command-code" }, command)
-        ),
-        h("p", { className: "sddwb-note" }, t("note")),
-        h("div", { className: "sddwb-tabs", role: "tablist" }, DOC_TABS.map((key) => h(
+      t("tab." + key),
+      (0, import_react2.createElement)("span", { className: "sddwb-tab-dot", "data-on": feature.docs[key], "aria-hidden": true })
+    ))),
+    feature.docs[docKey] ? (0, import_react2.createElement)(DocumentPane, { workspaceId, featureName: feature.name, docKey, paths, revision, onSelect: setDocKey, t }) : (0, import_react2.createElement)("div", { className: "sddwb-missing" }, t("missing"), " \xB7 ", (0, import_react2.createElement)("code", null, paths[docKey]))
+  );
+}
+function WorkspaceView({ workspace, t }) {
+  const [revision, setRevision] = (0, import_react2.useState)(0);
+  const [name, setName] = (0, import_react2.useState)(null);
+  const { status, data, error } = useJson(endpoint("features", { workspaceId: workspace.workspaceId }), revision);
+  const refresh = () => setRevision((n) => n + 1);
+  const header = (0, import_react2.createElement)(
+    "header",
+    { className: "sddwb-header" },
+    (0, import_react2.createElement)(
+      "div",
+      null,
+      (0, import_react2.createElement)("h1", { className: "sddwb-heading" }, t("title")),
+      (0, import_react2.createElement)("p", { className: "sddwb-subtitle" }, t("subtitle"))
+    ),
+    (0, import_react2.createElement)(
+      "button",
+      { type: "button", className: "sddwb-button", disabled: status === "loading", onClick: refresh },
+      t(status === "loading" ? "refreshing" : "refresh")
+    )
+  );
+  const features = data?.features ?? [];
+  const selected = features.find((row) => row.name === name) ?? features[0];
+  const unreadable = data?.unreadable?.length ? (0, import_react2.createElement)("p", { className: "sddwb-warning" }, t("unreadable", { names: data.unreadable.join(", ") })) : null;
+  let body;
+  if (status === "loading" && !data) {
+    body = (0, import_react2.createElement)("div", { className: "sddwb-state" }, t("loading"));
+  } else if (status === "error" || !selected) {
+    const path = data?.specsRoot ?? workspace.path.replace(/[\\/]$/, "") + "/mai-specs";
+    body = (0, import_react2.createElement)(
+      "div",
+      { className: "sddwb-state", "data-kind": status },
+      (0, import_react2.createElement)("p", null, error ? errorText(t, error) : t("empty")),
+      error ? null : unreadable,
+      (0, import_react2.createElement)("p", null, t("scanPath"), " \xB7 ", (0, import_react2.createElement)("code", null, path)),
+      error ? null : (0, import_react2.createElement)("p", null, t("emptyHint")),
+      (0, import_react2.createElement)("button", { type: "button", className: "sddwb-button", onClick: refresh }, t("retry"))
+    );
+  } else {
+    body = (0, import_react2.createElement)(
+      "div",
+      { className: "sddwb-body" },
+      (0, import_react2.createElement)(
+        "aside",
+        { className: "sddwb-list", "aria-label": t("list") },
+        features.map((feature) => (0, import_react2.createElement)(
           "button",
           {
-            key,
+            key: feature.name,
             type: "button",
-            role: "tab",
-            className: "sddwb-tab",
-            "aria-selected": key === docKey,
-            "data-active": key === docKey,
-            onClick: () => setDocKey(key)
+            className: "sddwb-feature",
+            "data-active": feature === selected,
+            "aria-current": feature === selected || void 0,
+            onClick: () => setName(feature.name)
           },
-          t("tab." + key),
-          h("span", { className: "sddwb-tab-dot", "data-on": feature.docs[key], "aria-hidden": true })
-        ))),
-        feature.docs[docKey] ? h(DocumentPane, { workspaceId, featureName: feature.name, docKey, paths, revision, onSelect: setDocKey, t }) : h("div", { className: "sddwb-missing" }, t("missing"), " \xB7 ", h("code", null, paths[docKey]))
-      );
-    }
-    function WorkspaceView({ workspace, t }) {
-      const [revision, setRevision] = useState(0);
-      const [name, setName] = useState(null);
-      const { status, data, error } = useJson(endpoint("features", { workspaceId: workspace.workspaceId }), revision);
-      const refresh = () => setRevision((n) => n + 1);
-      const header = h(
-        "header",
-        { className: "sddwb-header" },
-        h(
-          "div",
-          null,
-          h("h1", { className: "sddwb-heading" }, t("title")),
-          h("p", { className: "sddwb-subtitle" }, t("subtitle"))
-        ),
-        h(
-          "button",
-          { type: "button", className: "sddwb-button", disabled: status === "loading", onClick: refresh },
-          t(status === "loading" ? "refreshing" : "refresh")
-        )
-      );
-      const features = data?.features ?? [];
-      const selected = features.find((row) => row.name === name) ?? features[0];
-      let body;
-      if (status === "loading" && !data) {
-        body = h("div", { className: "sddwb-state" }, t("loading"));
-      } else if (status === "error" || !selected) {
-        const path = data?.specsRoot ?? workspace.path.replace(/[\\/]$/, "") + "/mai-specs";
-        body = h(
-          "div",
-          { className: "sddwb-state", "data-kind": status },
-          h("p", null, error ? errorText(t, error) : t("empty")),
-          h("p", null, t("scanPath"), " \xB7 ", h("code", null, path)),
-          error ? null : h("p", null, t("emptyHint")),
-          h("button", { type: "button", className: "sddwb-button", onClick: refresh }, t("retry"))
-        );
-      } else {
-        body = h(
-          "div",
-          { className: "sddwb-body" },
-          h(
-            "aside",
-            { className: "sddwb-list", "aria-label": t("list") },
-            features.map((feature) => h(
-              "button",
-              {
-                key: feature.name,
-                type: "button",
-                className: "sddwb-feature",
-                "data-active": feature === selected,
-                "aria-current": feature === selected || void 0,
-                onClick: () => setName(feature.name)
-              },
-              h("span", { className: "sddwb-feature-title" }, feature.id + " \xB7 " + feature.title),
-              feature.summary && h("span", { className: "sddwb-feature-summary" }, feature.summary),
-              h(
-                "span",
-                { className: "sddwb-feature-meta" },
-                chip(feature.profile || t("unspecified")),
-                chip(feature.phase || t("unspecified")),
-                chip(feature.priority || t("unspecified"))
-              ),
-              h(
-                "span",
-                { className: "sddwb-dots", "aria-hidden": true },
-                DOC_TABS.map((key) => h("span", { key, className: "sddwb-dot", "data-on": feature.docs[key] }))
-              )
-            ))
+          (0, import_react2.createElement)("span", { className: "sddwb-feature-title" }, feature.id + " \xB7 " + feature.title),
+          feature.summary && (0, import_react2.createElement)("span", { className: "sddwb-feature-summary" }, feature.summary),
+          (0, import_react2.createElement)(
+            "span",
+            { className: "sddwb-feature-meta" },
+            chip(feature.profile || t("unspecified")),
+            chip(feature.phase || t("unspecified")),
+            chip(feature.priority || t("unspecified"))
           ),
-          h(
-            "section",
-            { className: "sddwb-detail" },
-            data.layoutWarning && h("p", { className: "sddwb-warning" }, t("layoutWarning")),
-            h(FeatureDetail, {
-              key: selected.name,
-              feature: selected,
-              workspaceId: workspace.workspaceId,
-              paths: data.paths,
-              revision,
-              t
-            })
+          (0, import_react2.createElement)(
+            "span",
+            { className: "sddwb-dots", "aria-hidden": true },
+            DOC_TABS.map((key) => (0, import_react2.createElement)("span", { key, className: "sddwb-dot", "data-on": feature.docs[key] }))
           )
-        );
-      }
-      return h(React.Fragment, null, header, body);
-    }
-    function WorkbenchPage2({ useSessions, useWorkspaces, t }) {
-      const sessionId = useSessions((state) => Object.values(state.byId).find((row) => row.retainedBy.mainView > 0)?.id);
-      const workspaces = useWorkspaces((state) => state);
-      const workspace = workspaces.items.find((row) => row.sessionIds.includes(sessionId));
-      return h(
-        "div",
-        { className: "sddwb-root" },
-        h("style", null, CSS),
-        workspace ? h(WorkspaceView, { key: workspace.workspaceId, workspace, t }) : h("div", { className: "sddwb-state" }, t(workspaces.phase === "ready" ? "chooseWorkspace" : "loading"))
-      );
-    }
-    module2.exports = { WorkbenchPage: WorkbenchPage2 };
-  }
-});
-
-// src/client/icon.cjs
-var require_icon = __commonJS({
-  "src/client/icon.cjs"(exports2, module2) {
-    "use strict";
-    var React = require("react");
-    function NavIcon2({ size = 20 }) {
-      return React.createElement(
-        "svg",
-        {
-          width: size,
-          height: size,
-          viewBox: "0 0 24 24",
-          fill: "none",
-          "aria-hidden": true,
-          focusable: false
-        },
-        React.createElement("path", {
-          d: "M6 3.75h8.25L18 7.5v12.75H6z",
-          stroke: "currentColor",
-          strokeWidth: 1.5,
-          strokeLinejoin: "round"
-        }),
-        React.createElement("path", {
-          d: "M14.25 3.75V7.5H18",
-          stroke: "currentColor",
-          strokeWidth: 1.5,
-          strokeLinejoin: "round"
-        }),
-        React.createElement("path", {
-          d: "M9 11.25h6M9 14.25h6M9 17.25h3.5",
-          stroke: "currentColor",
-          strokeWidth: 1.5,
-          strokeLinecap: "round"
+        ))
+      ),
+      (0, import_react2.createElement)(
+        "section",
+        { className: "sddwb-detail" },
+        data.layoutWarning && (0, import_react2.createElement)("p", { className: "sddwb-warning" }, t("layoutWarning")),
+        unreadable,
+        (0, import_react2.createElement)(FeatureDetail, {
+          key: selected.name,
+          feature: selected,
+          workspaceId: workspace.workspaceId,
+          paths: data.paths,
+          revision,
+          t
         })
-      );
-    }
-    module2.exports = { NavIcon: NavIcon2 };
+      )
+    );
   }
-});
+  return (0, import_react2.createElement)(import_react2.default.Fragment, null, header, body);
+}
+function WorkbenchPage({ useSessions, useWorkspaces, t }) {
+  const sessionId = useSessions((state) => Object.values(state.byId).find((row) => row.retainedBy.mainView > 0)?.id);
+  const workspaces = useWorkspaces((state) => state);
+  const workspace = workspaces.items.find((row) => row.sessionIds.includes(sessionId));
+  return (0, import_react2.createElement)(
+    "div",
+    { className: "sddwb-root" },
+    (0, import_react2.createElement)("style", null, CSS),
+    workspace ? (0, import_react2.createElement)(WorkspaceView, { key: workspace.workspaceId, workspace, t }) : (0, import_react2.createElement)("div", { className: "sddwb-state" }, t(workspaces.phase === "ready" ? "chooseWorkspace" : "loading"))
+  );
+}
 
-// locale/zh.json
-var require_zh = __commonJS({
-  "locale/zh.json"(exports2, module2) {
-    module2.exports = {
-      meta: {
-        title: "SDD \u5DE5\u4F5C\u53F0",
-        description: "\u6D4F\u89C8\u5F53\u524D\u5DE5\u4F5C\u533A\u7684 mai-specs Feature\u3001\u67E5\u770B\u89C4\u683C\u6587\u6863\u5E76\u590D\u5236\u9636\u6BB5\u542F\u52A8\u547D\u4EE4\u3002",
-        detail: "docs/DETAIL.zh.md"
-      },
-      ui: {
-        title: "SDD \u5DE5\u4F5C\u53F0",
-        subtitle: "\u53EA\u8BFB \xB7 \u5DF2\u9009\u5DE5\u4F5C\u533A\u7684 mai-specs",
-        loading: "\u52A0\u8F7D\u4E2D\u2026",
-        refresh: "\u5237\u65B0",
-        refreshing: "\u5237\u65B0\u4E2D\u2026",
-        retry: "\u91CD\u8BD5",
-        chooseWorkspace: "\u8BF7\u5148\u9009\u62E9\u5DE5\u4F5C\u533A\uFF0C\u518D\u67E5\u770B\u5176\u4E2D\u7684 Feature\u3002",
-        chooseFeature: "\u9009\u62E9\u4E00\u4E2A Feature\u3002",
-        empty: "\u5F53\u524D\u5DE5\u4F5C\u533A\u6CA1\u6709\u53EF\u5C55\u793A\u7684 Feature\u3002",
-        emptyHint: "\u4F7F\u7528 my-create-feature \u521B\u5EFA Feature \u540E\u5237\u65B0\u3002",
-        scanPath: "\u626B\u63CF\u8DEF\u5F84",
-        list: "Feature \u5217\u8868",
-        noSummary: "\u65E0\u4E00\u53E5\u8BDD\u63CF\u8FF0",
-        unspecified: "\u672A\u6807\u6CE8",
-        profile: "\u89C4\u683C {value}",
-        phase: "\u9636\u6BB5 {value}",
-        priority: "\u4F18\u5148\u7EA7 {value}",
-        owner: "\u8D1F\u8D23\u4EBA {value}",
-        stage: "\u9636\u6BB5\u547D\u4EE4",
-        selectStage: "\u9009\u62E9\u9636\u6BB5\u547D\u4EE4",
-        copy: "\u590D\u5236\u547D\u4EE4",
-        copied: "\u5DF2\u590D\u5236",
-        copyFailed: "\u590D\u5236\u5931\u8D25\uFF0C\u91CD\u8BD5",
-        note: "\u63A8\u8350\u547D\u4EE4\u6839\u636E\u5DF2\u6709\u4EA7\u7269\u63A8\u65AD\u3002\u8BC4\u5BA1\u7ED3\u8BBA\u4EE5\u8BC4\u5BA1\u8BB0\u5F55\u4E3A\u51C6\u3002\u590D\u5236\u540E\u7C98\u8D34\u5230\u5BF9\u8BDD\u8F93\u5165\u6846\u6267\u884C\u3002",
-        missing: "\u5C1A\u672A\u751F\u6210",
-        layoutWarning: "FEATURE_LAYOUT.json \u65E0\u6CD5\u4F7F\u7528\uFF0C\u5DF2\u91C7\u7528\u9ED8\u8BA4\u6587\u6863\u8DEF\u5F84\u3002",
-        "tab.brief": "BRIEF",
-        "tab.prd": "PRD",
-        "tab.design": "\u6280\u672F\u8BBE\u8BA1",
-        "tab.testPlan": "\u6D4B\u8BD5\u8BA1\u5212",
-        "tab.designReview": "\u8BBE\u8BA1\u8BC4\u5BA1",
-        "tab.codeReview": "\u4EE3\u7801\u8BC4\u5BA1",
-        "stage.my-auto-feature": "\u6574\u6761\u6D41\u7A0B",
-        "stage.my-create-prd": "PRD",
-        "stage.my-create-design": "\u6280\u672F\u8BBE\u8BA1",
-        "stage.my-review-design": "\u8BBE\u8BA1\u8BC4\u5BA1",
-        "stage.my-create-test-plan": "\u6D4B\u8BD5\u8BA1\u5212",
-        "stage.my-implement-code": "\u5B9E\u73B0",
-        "stage.my-review-code": "\u4EE3\u7801\u8BC4\u5BA1",
-        "error.network": "\u65E0\u6CD5\u52A0\u8F7D\u5DE5\u4F5C\u533A\u6570\u636E\uFF0C\u8BF7\u91CD\u8BD5\u3002",
-        "error.http": "\u8BF7\u6C42\u5931\u8D25\uFF08HTTP {status}\uFF09\u3002",
-        "error.forbidden": "\u9700\u8981\u6240\u6709\u8005\u6743\u9650\u3002",
-        "error.workspace-not-found": "\u8BE5\u5DE5\u4F5C\u533A\u5DF2\u4E0D\u5728\u767B\u8BB0\u5217\u8868\u4E2D\u3002",
-        "error.missing-parameter": "\u5DE5\u4F5C\u533A\u8BF7\u6C42\u7F3A\u5C11\u53C2\u6570\u3002",
-        "error.invalid-feature": "Feature \u540D\u79F0\u65E0\u6548\u3002",
-        "error.unknown-doc": "\u672A\u77E5\u6587\u6863\u952E\u3002",
-        "error.invalid-path": "\u5DE5\u4F5C\u533A\u8DEF\u5F84\u4E0D\u7B26\u5408\u8BFB\u53D6\u8981\u6C42\u3002",
-        "error.feature-not-found": "\u627E\u4E0D\u5230 Feature\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
-        "error.doc-not-generated": "\u6587\u6863\u4E0D\u53EF\u7528\uFF0C\u8BF7\u5237\u65B0\u5217\u8868\u3002",
-        "error.doc-too-large": "\u6587\u4EF6\u8D85\u8FC7 1 MiB\u3002",
-        "error.file-changed": "\u8BFB\u53D6\u671F\u95F4\u6587\u4EF6\u53D1\u751F\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5\u3002",
-        "error.internal-error": "\u65E0\u6CD5\u8BFB\u53D6\u5DE5\u4F5C\u533A\u6587\u4EF6\u3002",
-        "error.workspace-unavailable": "\u5DE5\u4F5C\u533A\u76EE\u5F55\u4E0D\u53EF\u7528\u3002"
-      }
-    };
-  }
-});
-
-// src/client/index.cjs
-var { WorkbenchPage } = require_workbench();
-var { NavIcon } = require_icon();
-var en = require_en().ui;
-var zh = require_zh().ui;
+// src/client/index.js
+var en = en_default.ui;
+var zh = zh_default.ui;
 var NS = "sddWorkbench";
-module.exports = {
-  inject: ["slots", "locale"],
-  /** @param {object} ctx - Client context with the slot and locale registries. */
-  apply(ctx) {
-    ctx.effect(() => ctx.locale.register(NS, { en, zh }), "SDD workbench translations");
-    const t = ctx.locale.bind(NS);
-    ctx.slots.inject("main", () => ctx.slots.register({
-      name: "main",
-      key: "sdd-workbench",
-      locale: NS
-    }, WorkbenchPage));
-    ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
-      name: "sidebar.panellist",
-      id: "sdd-workbench",
-      order: 30,
-      locale: NS,
-      label: () => t("title")
-    }, NavIcon));
-  }
-};
+var inject = ["slots", "locale"];
+function apply3(ctx) {
+  ctx.effect(() => ctx.locale.register(NS, { en, zh }), "SDD workbench translations");
+  const t = ctx.locale.bind(NS);
+  ctx.slots.inject("main", () => ctx.slots.register({
+    name: "main",
+    key: "sdd-workbench",
+    locale: NS
+  }, WorkbenchPage));
+  ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+    name: "sidebar.panellist",
+    id: "sdd-workbench",
+    order: 30,
+    locale: NS,
+    label: () => t("title")
+  }, NavIcon));
+}
 /*! Bundled license information:
 
-dompurify/dist/purify.cjs.js:
+dompurify/dist/purify.es.mjs:
   (*! @license DOMPurify 3.5.0 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.0/LICENSE *)
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
 */

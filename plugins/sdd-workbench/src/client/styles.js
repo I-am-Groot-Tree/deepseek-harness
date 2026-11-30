@@ -7,7 +7,10 @@ const STAGE_COMMANDS = [
 
 /**
  * Suggest the next command from artifact presence. This is a hint, never a
- * stage verdict: a present file does not mean its review passed.
+ * stage verdict: a present file does not mean its review passed. No artifact
+ * records finished implementation, so a Feature without a code review gets
+ * `my-implement-code`; once the code review exists, the suggestion stays on
+ * `my-review-code` for follow-up reviews instead of restarting the workflow.
  *
  * @param {Record<string, boolean>} docs - Artifact presence by tab key.
  * @returns {string} Suggested my-ai-infra command id.
@@ -18,7 +21,7 @@ function suggestStage(docs) {
   if (!docs.designReview) return 'my-review-design'
   if (!docs.testPlan) return 'my-create-test-plan'
   if (!docs.codeReview) return 'my-implement-code'
-  return 'my-auto-feature'
+  return 'my-review-code'
 }
 
 const CSS = `
@@ -220,4 +223,4 @@ const CSS = `
 }
 `
 
-module.exports = { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage }
+export { CSS, DOC_TABS, STAGE_COMMANDS, suggestStage }

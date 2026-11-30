@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 
-import { apply } from '../index.js'
+import { apply, Config } from '../index.js'
 
 /**
  * @param {import('node:test').TestContext} t - Test context that owns cleanup.
@@ -40,7 +40,7 @@ function mount(root) {
     },
     logger: { warn: () => {} },
   }
-  apply(ctx)
+  apply(ctx, Config['~standard'].validate(undefined).value)
   return { routes, ctx }
 }
 
@@ -151,5 +151,14 @@ test('requires a registered workspace for both routes', async (t) => {
       assert.equal(res.statusCode, status)
       assert.equal(JSON.parse(res.body).code, code)
     }
+  }
+})
+
+test('resolves the document size limit from the plugin config', () => {
+  const { validate } = Config['~standard']
+  assert.deepEqual(validate(undefined).value, { maxDocBytes: 1024 * 1024 })
+  assert.deepEqual(validate({ maxDocBytes: 2048 }).value, { maxDocBytes: 2048 })
+  for (const invalid of [{ maxDocBytes: 0 }, { maxDocBytes: 1.5 }, { maxDocBytes: '1' }, { other: 1 }, []]) {
+    assert.ok(validate(invalid).issues?.length, JSON.stringify(invalid))
   }
 })

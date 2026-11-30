@@ -1,7 +1,7 @@
 /** Workspace-relative, bounded reads for the SDD workbench. */
 import { constants } from 'node:fs'
 import { lstat, open, readdir, realpath } from 'node:fs/promises'
-import { join, posix, relative, win32 } from 'node:path'
+import { dirname, join, posix, relative, win32 } from 'node:path'
 
 /** Registered artifact keys and default paths relative to a Feature. */
 export const DEFAULT_DOC_PATHS = Object.freeze({
@@ -14,8 +14,8 @@ export const DEFAULT_DOC_PATHS = Object.freeze({
 })
 /** Document keys accepted by the Host. */
 export const DOC_KEYS = Object.freeze(Object.keys(DEFAULT_DOC_PATHS))
-/** Maximum UTF-8 input bytes for a layout, summary or document. */
-export const MAX_DOC_BYTES = 1024 * 1024
+/** Default maximum UTF-8 input bytes for a layout, summary or document; the plugin `Config` resolves the effective limit. */
+export const DEFAULT_MAX_DOC_BYTES = 1024 * 1024
 
 const FEATURE_NAME = /^\d{3}-[a-z0-9][a-z0-9-]*$/
 const LAYOUT_IDS = { prd: 'prd', design: 'design', 'test-plan': 'testPlan', 'design-review': 'designReview', 'code-review': 'codeReview' }
@@ -60,13 +60,24 @@ function invalidPath() {
   return new SddError(400, 'invalid-path', 'The path must remain inside the registered workspace without symbolic links.')
 }
 
-function tooLarge() {
-  return new SddError(413, 'doc-too-large', 'The file exceeds 1 MiB.')
+function tooLarge(maxDocBytes) {
+  return new SddError(413, 'doc-too-large', `The file exceeds the ${maxDocBytes}-byte limit.`)
 }
 
-/** All callers construct the expected path below the registry's canonical workspace root. */
+/**
+ * Reject a path that resolves through a symbolic link. All callers construct the expected path
+ * below the registry's canonical workspace root. On a case-insensitive volume `realpath` returns
+ * the stored spelling, so a case-only difference is accepted after checking that no component of
+ * the path is a link.
+ */
 async function checkLocation(path) {
-  if (relative(path, await realpath(path)) !== '') throw invalidPath()
+  const real = await realpath(path)
+  if (relative(path, real) === '') return
+  if (real.length !== path.length || real.toLowerCase() !== path.toLowerCase()) throw invalidPath()
+  for (let current = path, parent = dirname(path); ; current = parent, parent = dirname(parent)) {
+    if ((await lstat(current)).isSymbolicLink()) throw invalidPath()
+    if (parent === current) return
+  }
 }
 
 async function checkDirectory(path) {
@@ -92,7 +103,7 @@ async function fileEntry(path) {
 }
 
 /** Read and measure the same open file; one extra byte detects growth without an unbounded read. */
-async function readText(path) {
+async function readText(path, maxDocBytes) {
   const before = await fileEntry(path)
   const file = await open(path, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0) | (constants.O_NONBLOCK ?? 0))
   try {
@@ -101,7 +112,7 @@ async function readText(path) {
     const current = await lstat(path, { bigint: true })
     if (!info.isFile() || before.dev !== info.dev || before.ino !== info.ino ||
       current.dev !== info.dev || current.ino !== info.ino) throw invalidPath()
-    if (info.size > BigInt(MAX_DOC_BYTES)) throw tooLarge()
+    if (info.size > BigInt(maxDocBytes)) throw tooLarge(maxDocBytes)
     const buffer = Buffer.alloc(Number(info.size) + 1)
     let bytes = 0
     while (bytes < buffer.length) {
@@ -110,7 +121,7 @@ async function readText(path) {
       bytes += read.bytesRead
     }
     const after = await file.stat({ bigint: true })
-    if (bytes > MAX_DOC_BYTES || after.size > BigInt(MAX_DOC_BYTES)) throw tooLarge()
+    if (bytes > maxDocBytes || after.size > BigInt(maxDocBytes)) throw tooLarge(maxDocBytes)
     if (bytes !== Number(info.size) || after.size !== info.size || after.mtimeNs !== info.mtimeNs || after.ctimeNs !== info.ctimeNs) {
       throw new SddError(409, 'file-changed', 'The file changed while reading. Refresh to try again.')
     }
@@ -120,10 +131,10 @@ async function readText(path) {
   }
 }
 
-async function layoutFor(specsRoot) {
+async function layoutFor(specsRoot, maxDocBytes) {
   const defaults = { paths: DEFAULT_DOC_PATHS, source: 'default' }
   try {
-    const { content } = await readText(join(specsRoot, 'FEATURE_LAYOUT.json'))
+    const { content } = await readText(join(specsRoot, 'FEATURE_LAYOUT.json'), maxDocBytes)
     const layout = JSON.parse(content)
     if (layout?.version !== 1 || !Array.isArray(layout.artifacts)) throw new TypeError('Invalid layout')
     const paths = { ...DEFAULT_DOC_PATHS }
@@ -157,12 +168,12 @@ async function artifactExists(path) {
   }
 }
 
-async function readFeatureSummary(specsRoot, name, paths) {
+async function readFeatureSummary(specsRoot, name, paths, maxDocBytes) {
   const dir = join(specsRoot, name)
   let brief
   try {
     await checkDirectory(dir)
-    brief = (await readText(join(dir, paths.brief))).content
+    brief = (await readText(join(dir, paths.brief), maxDocBytes)).content
   } catch (error) {
     if (missing(error) || permissionDenied(error) || error instanceof SddError) return undefined
     throw error
@@ -181,9 +192,11 @@ async function readFeatureSummary(specsRoot, name, paths) {
 
 /**
  * @param {string} workspaceRoot - Canonical directory supplied by the Workspace registry.
- * @returns {Promise<object>} Feature summaries and the relative document paths used for this list.
+ * @param {{ maxDocBytes: number }} limits - Resolved read limits from the plugin `Config`.
+ * @returns {Promise<object>} Feature summaries, names of Feature directories that failed to read,
+ *   and the relative document paths used for this list.
  */
-export async function listFeatures(workspaceRoot) {
+export async function listFeatures(workspaceRoot, { maxDocBytes }) {
   const specsRoot = await specsDirectory(workspaceRoot)
   let entries
   try {
@@ -192,26 +205,39 @@ export async function listFeatures(workspaceRoot) {
     await checkDirectory(specsRoot)
   } catch (error) {
     if (!missing(error)) throw error
-    return { root: workspaceRoot, specsRoot, features: [], paths: DEFAULT_DOC_PATHS, layout: 'default', layoutWarning: 'missing-mai-specs' }
+    return { root: workspaceRoot, specsRoot, features: [], unreadable: [], paths: DEFAULT_DOC_PATHS, layout: 'default', layoutWarning: 'missing-mai-specs' }
   }
-  const layout = await layoutFor(specsRoot)
+  const layout = await layoutFor(specsRoot, maxDocBytes)
   const features = []
+  const unreadable = []
   for (const entry of entries) {
     if (!entry.isDirectory() || !FEATURE_NAME.test(entry.name)) continue
-    const feature = await readFeatureSummary(specsRoot, entry.name, layout.paths)
+    let feature
+    try {
+      feature = await readFeatureSummary(specsRoot, entry.name, layout.paths, maxDocBytes)
+    } catch (featureReadFailed) {
+      // One Feature's I/O failure is reported by name instead of failing the whole list.
+      unreadable.push(entry.name)
+      continue
+    }
     if (feature) features.push(feature)
   }
   features.sort((left, right) => Number(right.id) - Number(left.id) || left.name.localeCompare(right.name))
-  return { root: workspaceRoot, specsRoot, features, paths: layout.paths, layout: layout.source, layoutWarning: layout.warning }
+  unreadable.sort()
+  return {
+    root: workspaceRoot, specsRoot, features, unreadable,
+    paths: layout.paths, layout: layout.source, layoutWarning: layout.warning,
+  }
 }
 
 /**
  * @param {string} workspaceRoot - Canonical directory supplied by the Workspace registry.
  * @param {string} featureName - Registered Feature directory name.
  * @param {string} docKey - One of the workbench's fixed document keys.
+ * @param {{ maxDocBytes: number }} limits - Resolved read limits from the plugin `Config`.
  * @returns {Promise<object>} UTF-8 content, effective path, modification time and bytes read.
  */
-export async function readFeatureDoc(workspaceRoot, featureName, docKey) {
+export async function readFeatureDoc(workspaceRoot, featureName, docKey, { maxDocBytes }) {
   if (!FEATURE_NAME.test(featureName)) throw new SddError(400, 'invalid-feature', 'Invalid Feature name.')
   if (!DOC_KEYS.includes(docKey)) throw new SddError(400, 'unknown-doc', 'Unknown document key.')
   const specsRoot = await specsDirectory(workspaceRoot)
@@ -223,10 +249,10 @@ export async function readFeatureDoc(workspaceRoot, featureName, docKey) {
     if (missing(error)) throw new SddError(404, 'feature-not-found', 'Feature not found.')
     throw error
   }
-  const layout = await layoutFor(specsRoot)
+  const layout = await layoutFor(specsRoot, maxDocBytes)
   const path = layout.paths[docKey]
   try {
-    return { feature: featureName, doc: docKey, path, ...await readText(join(dir, path)) }
+    return { feature: featureName, doc: docKey, path, ...await readText(join(dir, path), maxDocBytes) }
   } catch (error) {
     if (missing(error)) throw unavailable()
     throw error

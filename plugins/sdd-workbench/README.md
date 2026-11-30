@@ -22,9 +22,9 @@ A local installation links to this checkout. The agent can also invoke `plugin_m
 
 The workbench displays the title, phase, profile, priority, owner and summary from each `BRIEF.md`. The document indicators show which files exist. Consult the review document for its verdict.
 
-Select a stage and click **Copy command** to place the command on the clipboard. Paste it into the conversation when ready. **Refresh** reloads the list and current document. It updates an automatic suggestion when artifacts change and preserves a stage you chose yourself.
+Select a stage and click **Copy command** to place the command on the clipboard. Paste it into the conversation when ready. **Refresh** reloads the list and current document. It updates an automatic suggestion when artifacts change and preserves a stage you chose yourself. The suggestion is the first missing artifact's stage; without a code review it is implementation, and with one it is a follow-up code review.
 
-Both the document tabs and relative links use the effective paths from `FEATURE_LAYOUT.json`. An invalid layout produces a warning and uses the complete default path table.
+Both the document tabs and relative links use the effective paths from `FEATURE_LAYOUT.json`. A `#heading` link scrolls to that heading. A link that names neither a heading nor a registered document shows a notice. An invalid layout produces a warning and uses the complete default path table.
 
 ## Host API
 
@@ -33,7 +33,7 @@ The authenticated owner can call these GET routes relative to the DSH Web applic
 - `sdd-workbench/features?workspaceId=<id>` returns feature summaries, document presence and the effective relative path for each document key.
 - `sdd-workbench/doc?workspaceId=<id>&feature=<name>&doc=<key>` returns the document content, relative path, modification time and byte count.
 
-The Host resolves the Workspace ID through its registry. An unknown ID returns 404. The reader accepts regular files within the selected workspace and rejects symbolic links. Layout, brief and document reads each have a 1 MiB limit. The list omits features with an unreadable or oversized brief. A direct request for an oversized document returns 413.
+The Host resolves the Workspace ID through its registry. An unknown ID returns 404. The reader accepts regular files within the selected workspace and rejects symbolic links. On a case-insensitive volume, a layout path that differs from the stored name only by case is accepted. Layout, brief and document reads share the `maxDocBytes` limit from the plugin config, 1 MiB by default; the value must be a positive integer. The list omits features with a missing, linked or oversized brief. A feature whose files fail to read is listed by name in `unreadable`, and the workbench shows a warning instead of failing the list. A direct request for an oversized document returns 413.
 
 ## Development and verification
 
@@ -45,6 +45,8 @@ npm install
 node build-client.mjs
 node --test tests/*.test.mjs
 ```
+
+From the repository root, `pnpm run test:sdd-workbench` runs the same tests, and the CI static gates run it on every change.
 
 The browser regression covers workspace switching, a Web deployment under a path prefix, custom document links, refreshing stage commands, localization and dark theme contrast. [Browser test](../../apps/web/tests/sdd-workbench.e2e.ts)
 

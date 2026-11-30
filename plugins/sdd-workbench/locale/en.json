@@ -30,6 +30,8 @@
     "copyFailed": "Copy failed. Retry",
     "note": "The suggested command uses the files present. Review approval is recorded separately. Paste the command into the conversation to run it.",
     "missing": "Not generated",
+    "unreadable": "Unable to read {names}. Refresh to try again.",
+    "unsupportedLink": "This link does not open a workbench document: {href}",
     "layoutWarning": "Invalid or unreadable FEATURE_LAYOUT.json. Using the default document paths.",
     "tab.brief": "BRIEF",
     "tab.prd": "PRD",
@@ -54,7 +56,7 @@
     "error.invalid-path": "The workspace path is not a permitted local path.",
     "error.feature-not-found": "Feature not found. Refresh the list.",
     "error.doc-not-generated": "This document is unavailable. Refresh the list.",
-    "error.doc-too-large": "The file exceeds 1 MiB.",
+    "error.doc-too-large": "The file exceeds the size limit.",
     "error.file-changed": "The file changed while reading. Retry the request.",
     "error.internal-error": "Unable to read the workspace files.",
     "error.workspace-unavailable": "The workspace directory is unavailable."

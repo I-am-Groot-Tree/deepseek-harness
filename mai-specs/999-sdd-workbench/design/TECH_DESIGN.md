@@ -124,7 +124,7 @@ interface FeatureSummary {
 
 ### 2.2 配置变更
 
-无新增配置项。`maxDocBytes = 1 MiB`、feature 名正则、文档键表属于安全/协议常量，不随部署变化；工作区根来自 Workspace 注册表中对应 ID 的规范路径。
+插件配置 `maxDocBytes` 设定单文件读取上限，默认 1 MiB，由 `Config` 校验为正整数。feature 名正则、文档键表属于协议常量，不随部署变化；工作区根来自 Workspace 注册表中对应 ID 的规范路径。
 
 ### 2.3 分模块详细设计
 
@@ -140,14 +140,14 @@ interface FeatureSummary {
 
 #### 2.3.3 Client 注册与页面（`src/client/`）
 
-- `index.cjs` 注册中英文字典、主面板和侧栏入口。
-- `workbench.cjs` 使用主会话所属 Workspace 的 ID 请求列表与文档。切换工作区时重置选择并取消旧请求。自动阶段建议随产物更新，手动选择在同一 Feature 内保留。
-- `markdown.cjs` 渲染并清洗 Markdown。工作台根据 Host 返回的文档路径表处理相对链接和缺失提示。
-- `styles.cjs` 使用 DSH 主题变量，`icon.cjs` 提供侧栏图标。
+- `index.js` 注册中英文字典、主面板和侧栏入口。
+- `workbench.js` 使用主会话所属 Workspace 的 ID 请求列表与文档。切换工作区时重置选择并取消旧请求。自动阶段建议随产物更新，手动选择在同一 Feature 内保留。
+- `markdown.js` 渲染并清洗 Markdown，`anchors.js` 生成标题锚点 ID。工作台根据 Host 返回的文档路径表处理相对链接和缺失提示。
+- `styles.js` 使用 DSH 主题变量，`icon.js` 提供侧栏图标。
 
 #### 2.3.4 构建（`build-client.mjs`）
 
-`esbuild` 以 CJS 打包 `src/client/index.cjs`，`external: ['react']`，`marked`/`dompurify` 打入包内；构建结果包进 `window.__ModuleLoader__.load({ id, factory(require) { ... return module.exports } })` 的外壳，输出 `client.js`。React 由宿主模块表提供。
+`esbuild` 将 ESM 源码 `src/client/index.js` 打包为 CJS，`external: ['react']`，`marked`/`dompurify` 打入包内；构建结果包进 `window.__ModuleLoader__.load({ id, factory(require) { ... return module.exports } })` 的外壳，输出 `client.js`。React 由宿主模块表提供。
 
 ### 2.4 实现与验证
 
@@ -178,7 +178,7 @@ interface FeatureSummary {
 | ---- | ------------- | -------------------------- | -------- | ---------------- |
 | T1 插件骨架与元数据 | 1.2、1.3 | `plugins/sdd-workbench/package.json`、`cordis.patch.yml`、`locale/*.json`、`icon.svg`、`docs/DETAIL.md` | 无 | 可被 `install_bundle` 识别，显示标题/图标/详情 |
 | T2 Host 扫描与路由 | 2.3.1、2.3.2 | `plugins/sdd-workbench/index.js`、`lib/sdd.js` | T1 | `GET /sdd-workbench/features`、`doc` 返回正确 JSON；安全用例通过 |
-| T3 Client 页面 | 2.3.3 | `src/client/index.cjs`、`workbench.cjs`、`markdown.cjs`、`styles.cjs`、`icon.cjs` | T1 | 侧栏入口、Feature 列表、标签、复制命令可用 |
+| T3 Client 页面 | 2.3.3 | `src/client/index.js`、`workbench.js`、`markdown.js`、`styles.js`、`icon.js` | T1 | 侧栏入口、Feature 列表、标签、复制命令可用 |
 | T4 构建与安装 | 2.3.4 | `build-client.mjs`、`client.js` | T2、T3 | `install_bundle` 成功；slot 注册可见 |
 | T5 测试与验收 | 3 | `tests/sdd.test.mjs`、`test/TEST_PLAN.md`、`test/ACCEPTANCE.md` | T2、T3、T4 | 单元测试通过；页面人工验证；验收结果落盘 |
 | T6 文档与提交 | 作业要求 | 根 `README.md`、`plugins/sdd-workbench/README.md`、`mai-specs/999-sdd-workbench/**` | T5 | README 可复现；分支提交并推送 |

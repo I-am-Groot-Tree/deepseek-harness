@@ -8,7 +8,7 @@ import { build } from 'esbuild'
 import { writeFile } from 'node:fs/promises'
 
 const result = await build({
-  entryPoints: ['src/client/index.cjs'],
+  entryPoints: ['src/client/index.js'],
   bundle: true,
   write: false,
   format: 'cjs',
