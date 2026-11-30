@@ -385,6 +385,7 @@ export function gatesForMode(selected: Mode): Gate[] {
         pnpmScript('approval-policy', 'test:approval-policy', { label: 'Weighted approval policy' }),
         pnpmScript('issue-management', 'test:issue-management', { label: 'Issue management policy' }),
         pnpmScript('stale-pull-requests', 'test:stale-pull-requests', { label: 'Stale pull-request reminders' }),
+        pnpmScript('sdd-workbench', 'test:sdd-workbench', { label: 'SDD workbench plugin' }),
         pnpmScript('duplication', 'duplication'),
         snapshotGate(),
         expectedOutputGate(),
@@ -430,6 +431,7 @@ function ciSharedStaticGates(): Gate[] {
     pnpmScript('approval-policy', 'test:approval-policy', { label: 'Weighted approval policy' }),
     pnpmScript('issue-management', 'test:issue-management', { label: 'Issue management policy' }),
     pnpmScript('stale-pull-requests', 'test:stale-pull-requests', { label: 'Stale pull-request reminders' }),
+    pnpmScript('sdd-workbench', 'test:sdd-workbench', { label: 'SDD workbench plugin' }),
   ]
 }
 

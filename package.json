@@ -72,6 +72,7 @@
     "test:approval-policy": "node --test .github/review-ownership/check-approval.test.mjs .github/review-ownership/blame-ownership.test.mjs .github/review-ownership/author-weight.test.mjs",
     "test:issue-management": "node .github/issue-management/policy.test.mjs",
     "test:stale-pull-requests": "node --test .github/stale-pull-requests/remind.test.mjs",
+    "test:sdd-workbench": "node --test plugins/sdd-workbench/tests/sdd.test.mjs plugins/sdd-workbench/tests/routes.test.mjs plugins/sdd-workbench/tests/stage.test.mjs plugins/sdd-workbench/tests/anchors.test.mjs",
     "test:snapshot": "vitest run --config vitest.snapshot.config.ts",
     "test:snapshot:record": "DSH_SNAPSHOT=record vitest run --config vitest.snapshot.config.ts --update",
     "test:snapshot:refresh": "DSH_SNAPSHOT=refresh vitest run --config vitest.snapshot.config.ts",

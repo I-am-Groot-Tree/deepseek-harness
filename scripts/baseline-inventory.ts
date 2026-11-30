@@ -48,15 +48,19 @@ export interface InventoryGate<T extends InventoryFinding> {
   success: (count: number) => string
 }
 
+/** Committed bundles generated from first-party sources that the corpus already scans; they embed third-party code. */
+const GENERATED_BUNDLES = new Set(['plugins/sdd-workbench/client.js'])
+
 /**
  * Whether a repository path belongs to an inventory gate's corpus.
  * @param file - repository-relative path with forward slashes.
- * @returns `true` for first-party source outside vendored code and frozen archived notes.
+ * @returns `true` for first-party source outside vendored code, generated bundles and frozen archived notes.
  */
 export function isInventorySource(file: string): boolean {
   return SOURCE_EXTENSIONS.test(file)
     && !file.startsWith('vendor/')
     && !file.startsWith('.agents/notes/archived/')
+    && !GENERATED_BUNDLES.has(file)
 }
 
 /**
