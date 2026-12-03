@@ -128,7 +128,7 @@
 - 插件已通过 `install_bundle` 安装并启用；构建后的 `client.js` 已提交。
 - 测试数据为仓库内真实 SDD 产物；不引入外部账号、网络或生产数据。
 
-## 5. 执行结果
+## 5. 执行结果（2026-11-27 首次验收，历史）
 
 | 用例 | 状态 | 实际观察与证据 | 执行时间 |
 |---|---|---|---|
@@ -143,7 +143,7 @@
 | TC-09 | 通过 | `client.js` 190,997 字节，构建无警告；安装成功；插件详情页视觉待确认 | 2026-11-27 |
 | TC-10 | 通过（代码审查） | 插件未注册工具、未写 prompt、未写 session 事件；仅 UI 与只读路由 | 2026-11-27 |
 
-### 2026-11-30 交付复验（代码提交 42ce9cc8）
+### 2026-11-30 交付复验（历史，代码提交 42ce9cc8）
 
 | 检查 | 结果 |
 |---|---|
@@ -155,6 +155,32 @@
 | 浏览器回归 | [e2e](../../../apps/web/tests/sdd-workbench.e2e.ts) 覆盖工作区切换、路径前缀、文档链接、阶段刷新、中英文与明暗主题 |
 
 首次验收表（2026-11-27）保留为历史快照；当前状态以本节为准。
+
+## 5.2 2026-12-03 当前执行结果（代码基线 21bd172）
+
+| 检查 | 结果 |
+|---|---|
+| Node 测试 | 29 pass / 0 fail |
+| keyless 浏览器回归 | 1 test passed / `EXIT=0` / 3.76s |
+| 证据 | [日志](evidence/browser-e2e-21bd172.log)、[Feature](evidence/sdd-workbench-feature.png)、[Empty](evidence/sdd-workbench-empty.png)、[503](evidence/sdd-workbench-error.png)、[Recovered](evidence/sdd-workbench-recovered.png) |
+| 构建复现 | `npm ci && node build-client.mjs` → 177091 bytes / SHA-256 `7553...`；见 [BUILD.md](../../../plugins/sdd-workbench/BUILD.md) |
+
+当前逐项：
+
+| TC | 当前状态 | 证据 |
+|---|---|---|
+| TC-01 | 通过 | e2e 侧栏入口/主面板 |
+| TC-02 | 通过 | e2e Feature 列表 + Host 单测 |
+| TC-03 | 通过 | e2e 文档标签/链接/缺失路径 |
+| TC-04 | 通过 | e2e 复制 `/my-review-code 001-example` |
+| TC-05 | 通过 | e2e 刷新后显示更新设计 |
+| TC-06 | 通过 | e2e 空工作区、503、重试恢复 |
+| TC-07 | 通过 | 29 项单测/路由安全 |
+| TC-08 | 通过 | 安装 applied、engines、干净克隆 29 项 |
+| TC-09 | 部分通过 | 构建/安装通过；Plugins 详情页未单独截图 |
+| TC-10 | 通过 | 代码审查：无工具/prompt/session 写入 |
+
+上游 real-API e2e 与插件 keyless 回归分开：前者需要 `DEEPSEEK_API_KEY_EXTERNAL`，fork 未配置并已禁用；本表只报告插件 keyless 回归。
 
 ## 6. 缺陷与风险
 

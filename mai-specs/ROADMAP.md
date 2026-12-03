@@ -9,9 +9,9 @@
 
 | 需求 | 标题 | 规格 | 优先级 | 说明 |
 |---|---|---|---|---|
-| 999 | [SDD 工作台](999-sdd-workbench/BRIEF.md) | standard | P1 | 在 DSH 侧栏浏览 mai-specs Feature、查看规格文档并复制阶段启动命令；核心链路已验证，待目视确认 |
 
 ## 已完成
 
 | 需求 | 标题 | 规格 | 优先级 | 说明 |
 |---|---|---|---|---|
+| 999 | [SDD 工作台](999-sdd-workbench/BRIEF.md) | standard | P1 | AC-01..08 通过；29 项 Node + keyless 浏览器回归通过，证据见 test/ACCEPTANCE.md |
