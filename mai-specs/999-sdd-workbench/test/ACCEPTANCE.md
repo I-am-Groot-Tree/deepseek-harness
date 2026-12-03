@@ -20,6 +20,7 @@
 ### 浏览器回归证据
 
 - 命令：`SDD_EVIDENCE_DIR=mai-specs/999-sdd-workbench/test/evidence node_modules/.bin/vitest run --config vitest.web.config.ts apps/web/tests/sdd-workbench.e2e.ts --reporter=verbose`
+- 前置：根目录 `pnpm install`、`pnpm run build`；首次运行 `apps/web/node_modules/.bin/playwright install chromium-headless-shell`。
 - 结果：1 test passed / `EXIT=0` / 3.76s；日志 [browser-e2e-21bd172.log](evidence/browser-e2e-21bd172.log)。
 - 截图：[Feature](evidence/sdd-workbench-feature.png)、[Empty](evidence/sdd-workbench-empty.png)、[503 Error](evidence/sdd-workbench-error.png)、[Recovered](evidence/sdd-workbench-recovered.png)。
 - 首次尝试因本机缺少 Playwright headless shell 失败（与插件无关），安装后同一测试通过；失败日志见 [attempt1](evidence/browser-e2e-21bd172-attempt1-missing-browser.log)。
