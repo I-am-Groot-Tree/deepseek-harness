@@ -10,6 +10,7 @@ import { openSettings } from './support.ts'
 const plugin = fileURLToPath(new URL('../../../plugins/sdd-workbench/', import.meta.url))
 const expected = fileURLToPath(new URL('./expected/sdd-workbench/requirements.expected.md', import.meta.url))
 const mode = webSnapshotMode()
+const evidenceDir = process.env.SDD_EVIDENCE_DIR
 
 async function selectWorkspace(page: Page, title: string): Promise<void> {
   const row = page.getByRole('treeitem', { name: title, exact: true })
@@ -91,6 +92,10 @@ it.skipIf(mode === 'record')('opens selected workspace documents and updates sta
     await copy.click()
     await page.getByRole('button', { name: 'Copied', exact: true }).waitFor()
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/my-review-code 001-example')
+    if (evidenceDir !== undefined) {
+      await mkdir(evidenceDir, { recursive: true })
+      await page.screenshot({ path: join(evidenceDir, 'sdd-workbench-feature.png'), fullPage: true })
+    }
 
     await selectWorkspace(page, second.title)
     await page.getByRole('button', { name: 'SDD workbench', exact: true }).click()
@@ -98,6 +103,10 @@ it.skipIf(mode === 'record')('opens selected workspace documents and updates sta
     expect(await page.locator('.sddwb-state code').innerText()).toBe(join(scaffold.workspaceCwd, 'empty', 'mai-specs'))
     expect(new Set(requests.map(url => url.searchParams.get('workspaceId')))).toEqual(new Set([first.id, second.id]))
     expect(requests.every(url => url.pathname.startsWith('/tools/dsh/') && url.searchParams.has('workspaceId'))).toBe(true)
+    if (evidenceDir !== undefined) {
+      await mkdir(evidenceDir, { recursive: true })
+      await page.screenshot({ path: join(evidenceDir, 'sdd-workbench-empty.png'), fullPage: true })
+    }
 
     await openSettings(page, 'en')
     await page.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: 'English' }).click()
@@ -108,8 +117,14 @@ it.skipIf(mode === 'record')('opens selected workspace documents and updates sta
     await page.route('**/sdd-workbench/features?*', route => route.fulfill({ status: 503 }), { times: 1 })
     await page.getByRole('button', { name: '刷新', exact: true }).click()
     await page.getByText('请求失败（HTTP 503）。', { exact: true }).waitFor()
+    if (evidenceDir !== undefined) {
+      await page.screenshot({ path: join(evidenceDir, 'sdd-workbench-error.png'), fullPage: true })
+    }
     await page.getByRole('button', { name: '重试', exact: true }).click()
     await page.getByText('当前工作区没有可展示的 Feature。').waitFor()
+    if (evidenceDir !== undefined) {
+      await page.screenshot({ path: join(evidenceDir, 'sdd-workbench-recovered.png'), fullPage: true })
+    }
   } finally {
     try { await browser?.close() } finally { await scaffold.close() }
   }
