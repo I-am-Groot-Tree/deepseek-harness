@@ -143,11 +143,11 @@
 | TC-09 | 通过 | `client.js` 190,997 字节，构建无警告；安装成功；插件详情页视觉待确认 | 2026-11-27 |
 | TC-10 | 通过（代码审查） | 插件未注册工具、未写 prompt、未写 session 事件；仅 UI 与只读路由 | 2026-11-27 |
 
-### 2026-11-30 交付复验（历史，代码提交 42ce9cc8）
+### 2026-11-30 交付复验（历史，提交 `ci: run the SDD workbench plugin tests in the static gates`）
 
 | 检查 | 结果 |
 |---|---|
-| 干净克隆 `feat/sdd-workbench@42ce9cc8` 后 `git ls-files plugins/sdd-workbench/lib/sdd.js` | 已跟踪 |
+| 干净克隆 `feat/sdd-workbench`（提交 `ci: run the SDD workbench plugin tests in the static gates`）后 `git ls-files plugins/sdd-workbench/lib/sdd.js` | 已跟踪 |
 | `git check-ignore -v --no-index plugins/sdd-workbench/lib/sdd.js` | 命中插件内 `!/lib/sdd.js` 精确例外，未被根 `lib/` 规则吞掉 |
 | `node --test tests/*.test.mjs`（干净克隆） | 29 pass / 0 fail |
 | `node --input-type=module -e "import './index.js'"` | 成功，无 `ERR_MODULE_NOT_FOUND` |
@@ -156,13 +156,15 @@
 
 首次验收表（2026-11-27）保留为历史快照；当前状态以本节为准。
 
-## 5.2 2026-12-03 当前执行结果（代码基线 21bd172）
+## 5.2 2026-12-03 当前执行结果
+
+版本说明见 [验收结果](ACCEPTANCE.md#浏览器回归证据)：证据与首轮超时修复在同一提交中，插件代码自提交 `fix(sdd-workbench): address review findings` 后未变。
 
 | 检查 | 结果 |
 |---|---|
-| Node 测试 | 29 pass / 0 fail |
-| keyless 浏览器回归 | 1 test passed / `EXIT=0` / 3.76s |
-| 证据 | [日志](evidence/browser-e2e-21bd172.log)、[Feature](evidence/sdd-workbench-feature.png)、[Empty](evidence/sdd-workbench-empty.png)、[503](evidence/sdd-workbench-error.png)、[Recovered](evidence/sdd-workbench-recovered.png) |
+| Node 测试 | 29 pass / 0 fail（`sdd` 17、`routes` 8、`anchors` 2、`stage` 2） |
+| keyless 浏览器回归 | 连续 5 次 1 test passed / `EXIT=0` |
+| 证据 | 日志 [run1](evidence/2026-12-03-run1.log)–[run5](evidence/2026-12-03-run5.log)、[Feature](evidence/sdd-workbench-feature.png)、[Empty](evidence/sdd-workbench-empty.png)、[503](evidence/sdd-workbench-error.png)、[Recovered](evidence/sdd-workbench-recovered.png) |
 | 构建复现 | `npm ci && node build-client.mjs` → 177091 bytes / SHA-256 `7553...`；见 [BUILD.md](../../../plugins/sdd-workbench/BUILD.md) |
 
 当前逐项：
@@ -180,7 +182,7 @@
 | TC-09 | 部分通过 | 构建/安装通过；Plugins 详情页未单独截图 |
 | TC-10 | 通过 | 代码审查：无工具/prompt/session 写入 |
 
-上游 real-API e2e 与插件 keyless 回归分开：前者需要 `DEEPSEEK_API_KEY_EXTERNAL`，fork 未配置并已禁用；本表只报告插件 keyless 回归。
+上游 real-API e2e 与插件 keyless 回归分开：前者需要 `DEEPSEEK_API_KEY_EXTERNAL`，fork 未配置；本表只报告插件 keyless 回归。
 
 ## 6. 缺陷与风险
 

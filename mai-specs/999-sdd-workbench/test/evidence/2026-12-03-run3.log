@@ -1,0 +1,12 @@
+$ SDD_EVIDENCE_DIR=mai-specs/999-sdd-workbench/test/evidence node_modules/.bin/vitest run --config vitest.web.config.ts apps/web/tests/sdd-workbench.e2e.ts --reporter=verbose
+
+ RUN  v4.1.11 /Users/groot/personalProjects/deepseek-harness
+
+ ✓ |web| apps/web/tests/sdd-workbench.e2e.ts > opens selected workspace documents and updates stage commands under a public mount 3030ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:19:25
+   Duration  3.80s (transform 434ms, setup 0ms, import 702ms, tests 3.03s, environment 0ms)
+
+EXIT=0

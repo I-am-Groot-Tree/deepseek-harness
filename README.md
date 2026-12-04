@@ -18,8 +18,6 @@ Review the [safety notice](SAFETY.md) before running the project.
 
 `plugins/sdd-workbench` adds a read-only DSH Web panel that lists the selected workspace’s `mai-specs/` features, shows their documents and copies each feature’s next stage command. [Plugin guide](plugins/sdd-workbench/README.md)
 
-> CI note: the inherited real-API E2E workflow requires the upstream `DEEPSEEK_API_KEY_EXTERNAL` secret and is disabled on this fork. The plugin’s keyless tests run with `pnpm run test:sdd-workbench` (29 tests). SDD artifacts live in `mai-specs/999-sdd-workbench/` on branch `feat/sdd-workbench`.
-
 ## Run
 
 ### Run from `npm`

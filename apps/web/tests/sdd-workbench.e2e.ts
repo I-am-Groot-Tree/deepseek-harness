@@ -13,7 +13,9 @@ const mode = webSnapshotMode()
 const evidenceDir = process.env.SDD_EVIDENCE_DIR
 
 async function selectWorkspace(page: Page, title: string): Promise<void> {
-  const row = page.getByRole('treeitem', { name: title, exact: true })
+  // An expanded row's accessible name also includes its session rows, so locate it from its title.
+  const row = page.getByText(title, { exact: true }).first().locator('xpath=ancestor::*[@role="treeitem"][1]')
+  await row.waitFor()
   if (await row.getAttribute('aria-expanded') !== 'true') await row.click()
   await row.hover()
   await page.getByRole('button', { name: 'New session in ' + title, exact: true }).click()
